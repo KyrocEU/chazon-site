@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Chazon favicon: Hebrew letter ח in gold on navy (Wave 5) -->
+  <rect width="64" height="64" rx="4" fill="#0a1628" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="2" fill="none" stroke="#c9a227" stroke-opacity="0.5" />
+  <text
+    x="32"
+    y="45"
+    font-family="Arial, 'DejaVu Sans', sans-serif"
+    font-size="40"
+    font-weight="bold"
+    fill="#c9a227"
+    text-anchor="middle"
+  >ח</text>
+</svg>
