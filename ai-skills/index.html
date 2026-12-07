@@ -38,6 +38,8 @@
     .button:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(214,183,121,.10)}
     .button.primary{background:var(--gold);border-color:var(--gold);color:#17120b}
     .button.primary:hover{background:#e6ca94}
+    .button.follow{border-color:rgba(145,202,255,.58);background:rgba(91,160,235,.14);color:#e7f3ff}
+    .button.follow:hover{border-color:#91caff;background:rgba(91,160,235,.22)}
     .intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
     h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
     .intro p{color:var(--muted);margin:0;font-size:.86rem}
@@ -52,7 +54,7 @@
     .note strong{color:#f5e1b4}
     footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
     footer a{text-underline-offset:4px}
-    @media(max-width:650px){header{padding:18px 0}.hero{padding:59px 0 48px}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
+    @media(max-width:650px){header{padding:18px 0}.hero{padding:59px 0 48px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .follow{grid-column:1/-1}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
   </style>
 </head>
@@ -67,7 +69,7 @@
         <div class="eyebrow">AI SKILLS / OPEN SOURCE</div>
         <h1>ראיתם סקיל בסרטון?<br><span>הנה המקור.</span></h1>
         <p class="lede">קישורים ישירים לריפו של הכלים בסדרה, כולל פרקים שבדרך. פותחים, בודקים ומנסים בקצב שלכם. אין הרשמה כדי לקבל את הקישור.</p>
-        <div class="hero-actions"><a class="button primary" href="#skills">לכל הסקילים ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">להצטרפות לקהילה ↗</a></div>
+        <div class="hero-actions"><a class="button primary" href="#skills">לכל הסקילים ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">להצטרפות לקהילה ↗</a><a class="button follow" href="https://www.instagram.com/chazon.ai/">לעקוב אחרי הפרק הבא באינסטגרם ↗</a></div>
       </section>
       <section id="skills" aria-labelledby="skills-title">
         <div class="intro"><h2 id="skills-title">הסקילים בסדרה</h2><p>קישור ישיר ליוצרים המקוריים ב־GitHub</p></div>
