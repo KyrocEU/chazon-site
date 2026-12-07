@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="הסקילים המקוריים מסדרת Chazon Assistant: קישורי GitHub ישירים, הסבר קצר בעברית וקהילה לשאלות.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="Chazon Assistant — מאגר הסקילים">
+  <meta property="og:description" content="הכלים שמופיעים בסרטונים, עם קישור ישיר לריפו המקורי. פתוח לכולם.">
+  <meta property="og:image" content="https://kyroceu.github.io/chazon-site/ai-skills/chazon-mark.png">
+  <meta property="og:url" content="https://kyroceu.github.io/chazon-site/ai-skills/">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>מאגר הסקילים | Chazon Assistant</title>
+  <style>
+    @font-face{font-family:Rubik;src:url('../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2') format('woff2');font-weight:300 900;font-display:swap}
+    @font-face{font-family:Rubik;src:url('../assets/rubik-latin-wght-normal-CnQIisVs.woff2') format('woff2');font-weight:300 900;font-display:swap}
+    :root{color-scheme:dark;--ink:#090e1b;--text:#f7f5ef;--muted:#b3bdd0;--gold:#d6b779;--line:rgba(196,217,255,.15)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Rubik,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.55;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 74% 40% at 50% 0%,rgba(64,121,205,.23),transparent 72%),linear-gradient(rgba(87,124,186,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(87,124,186,.045) 1px,transparent 1px);background-size:auto,52px 52px,52px 52px;mask-image:linear-gradient(#000,transparent 84%)}
+    a{color:inherit}
+    .wrap{width:min(100% - 36px,980px);margin:auto;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;letter-spacing:.01em}
+    .brand img{width:40px;height:40px;object-fit:cover;border-radius:12px}
+    .eyebrow{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .toplink{font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(214,183,121,.6)}
+    .hero{padding:76px 0 62px;max-width:760px}
+    h1{font-size:clamp(2.65rem,8vw,5.4rem);line-height:1.05;letter-spacing:-.045em;margin:17px 0 20px;font-weight:850}
+    h1 span{color:var(--gold)}
+    .lede{font-size:clamp(1.05rem,2.5vw,1.34rem);color:#d0d8e7;max-width:610px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border:1px solid rgba(226,233,248,.27);border-radius:14px;text-decoration:none;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.045);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .button:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(214,183,121,.10)}
+    .button.primary{background:var(--gold);border-color:var(--gold);color:#17120b}
+    .button.primary:hover{background:#e6ca94}
+    .intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+    h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
+    .intro p{color:var(--muted);margin:0;font-size:.86rem}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    article{position:relative;min-height:210px;padding:24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,44,70,.75),rgba(14,22,39,.82));box-shadow:0 18px 45px rgba(0,0,0,.16);overflow:hidden}
+    article:after{content:"";position:absolute;inset:auto -20% -85% 10%;height:170px;background:radial-gradient(ellipse,rgba(71,133,218,.17),transparent 65%);pointer-events:none}
+    article .number{display:inline-block;color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.08em;margin-bottom:18px}
+    article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;direction:ltr;text-align:right}
+    article p{color:#c8d0df;margin:0 0 24px;font-size:.95rem;max-width:38ch}
+    article a{position:relative;color:#f1d7a2;font-size:.91rem;font-weight:700;text-underline-offset:5px}
+    .note{margin:32px 0 76px;padding:22px 24px;border:1px solid rgba(214,183,121,.25);border-radius:18px;background:rgba(214,183,121,.055);color:#e3d8c5}
+    .note strong{color:#f5e1b4}
+    footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
+    footer a{text-underline-offset:4px}
+    @media(max-width:650px){header{padding:18px 0}.hero{padding:59px 0 48px}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="./chazon-mark.png" alt="סמל חזון"><span>Chazon Assistant</span></a>
+      <a class="toplink" href="https://www.instagram.com/chazon.ai/">לסדרת הסרטונים באינסטגרם ↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">AI SKILLS / OPEN SOURCE</div>
+        <h1>ראיתם סקיל בסרטון?<br><span>הנה המקור.</span></h1>
+        <p class="lede">קישורים ישירים לריפו של כל כלי שהצגנו. פותחים, בודקים ומנסים בקצב שלכם. אין הרשמה כדי לקבל את הקישור.</p>
+        <div class="hero-actions"><a class="button primary" href="#skills">לכל הסקילים ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">להצטרפות לקהילה ↗</a></div>
+      </section>
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="intro"><h2 id="skills-title">הסקילים בסדרה</h2><p>קישור ישיר ליוצרים המקוריים ב־GitHub</p></div>
+        <div class="grid">
+          <article id="superpowers"><span class="number">יום 01 / סוכנים</span><h3>Superpowers</h3><p>נותנים לסוכנים משימות נפרדות, ואז בודקים איך התוצאות מתחברות.</p><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
+          <article id="frontend-design"><span class="number">יום 02 / עיצוב</span><h3>Frontend Design</h3><p>מגדירים למי הדף מיועד ומה חשוב בו, ומתחילים לעצב מתוך הבריף הזה.</p><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a></article>
+          <article id="ui-ux-pro-max"><span class="number">יום 03 / ממשק</span><h3>UI UX Pro Max</h3><p>מקבלים כיוון ראשוני לצבעים, כתב ומבנה של מסך, ואז בודקים אם הוא באמת עובד.</p><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
+          <article id="browser-use"><span class="number">יום 04 / דפדפן</span><h3>Browser Use</h3><p>נותנים לסוכן משימה באתר ורואים איזה צעדים הוא עשה בדרך לתוצאה.</p><a href="https://github.com/browser-use/browser-use" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
+          <article id="rea"><span class="number">יום 05 / חקירה</span><h3>REA</h3><p>חוקרים איך אפליקציה מתנהגת, מבינים כלל אחד שלה, ובונים גרסה משלכם.</p><a href="https://github.com/morluto/rea" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
+          <article id="remotion"><span class="number">בונוס / וידאו</span><h3>Remotion Skills</h3><p>יוצרים תנועה וסרטונים בעזרת קוד וסקילים שאפשר לשלב בתהליך העבודה.</p><a href="https://github.com/remotion-dev/skills" rel="noopener noreferrer">לסקילים המקוריים ב־GitHub ↗</a></article>
+        </div>
+      </section>
+      <aside class="note"><strong>רוצים לשאול או להציע את הסקיל הבא?</strong> קהילת <a href="https://discord.gg/cAJvEu2HNd">Chazon AI בדיסקורד</a> פתוחה לשאלות ולבקשות. אפשר גם לעקוב אחרי <a href="https://www.instagram.com/chazon.ai/">הסדרה באינסטגרם</a>.</aside>
+    </main>
+    <footer><p>Chazon Assistant · מאגר משאבים פתוח</p><p>הכלים שייכים ליוצרים שלהם. הקישורים מובילים לריפו המקורי.</p></footer>
+  </div>
+</body>
+</html>
