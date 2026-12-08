@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Add verified Chazon Instagram Reel links to the public skills page.
+
+The input is the local Chazon post ledger. A scheduled URL is never enough:
+only rows marked published_verified may change the public page.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+import re
+from urllib.parse import urlparse
+
+
+CARD_BY_DAY = {
+    "d1": "superpowers",
+    "d2": "frontend-design",
+    "d3": "ui-ux-pro-max",
+    "d4": "browser-use",
+    "d5": "rea",
+}
+SITE = Path(__file__).resolve().parents[1] / "ai-skills/index.html"
+
+
+def reel_url(value: str) -> bool:
+    parsed = urlparse(value)
+    return (parsed.scheme == "https" and parsed.hostname == "www.instagram.com"
+            and re.fullmatch(r"/reel/[A-Za-z0-9_-]+/", parsed.path) is not None
+            and not parsed.query and not parsed.fragment)
+
+
+def verified_links(ledger: Path) -> dict[str, str]:
+    found: dict[str, str] = {}
+    with ledger.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("platform") != "instagram" or row.get("schedule_status") != "published_verified":
+                continue
+            match = re.fullmatch(r"(d[1-5])-(morning|evening|night)", row.get("content_id", ""))
+            url = row.get("post_url", "")
+            if not match or not row.get("published_at") or not reel_url(url):
+                continue
+            # The first verified slot for a day is enough to give visitors a real episode.
+            found.setdefault(CARD_BY_DAY[match.group(1)], url)
+    return found
+
+
+def sync(page: str, links: dict[str, str]) -> tuple[str, list[str]]:
+    added: list[str] = []
+    for card_id, url in links.items():
+        pattern = re.compile(r'(<article id="' + re.escape(card_id) + r'">)(.*?)(</article>)', re.DOTALL)
+        match = pattern.search(page)
+        if match is None or 'class="watch"' in match.group(2):
+            continue
+        body = match.group(2)
+        source = re.search(r'<a href="https://github\.com/[^\"]+"[^>]*>.*?</a>', body, re.DOTALL)
+        if source is None:
+            raise ValueError(f"no GitHub source link on card {card_id}")
+        watch = f'<a class="watch" href="{url}" rel="noopener noreferrer">לצפייה בפרק ↗</a>'
+        body = body[:source.start()] + '<div class="card-links">' + source.group() + watch + '</div>' + body[source.end():]
+        page = page[:match.start(2)] + body + page[match.end(2):]
+        added.append(card_id)
+    return page, added
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--site", type=Path, default=SITE)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    original = args.site.read_text(encoding="utf-8")
+    updated, added = sync(original, verified_links(args.ledger))
+    if added and not args.dry_run:
+        args.site.write_text(updated, encoding="utf-8")
+    print("added: " + (", ".join(added) if added else "none"))
+
+
+if __name__ == "__main__":
+    main()
