@@ -20,6 +20,10 @@ CARD_BY_DAY = {
     "d3": "ui-ux-pro-max",
     "d4": "browser-use",
     "d5": "rea",
+    "d6": "playwright-mcp",
+    "d8": "deep-agents",
+    "d9": "rea-video",
+    "d10": "agents-sdk",
 }
 SITE = Path(__file__).resolve().parents[1] / "ai-skills/index.html"
 
@@ -37,10 +41,13 @@ def verified_links(ledger: Path) -> dict[str, str]:
         for row in csv.DictReader(handle):
             if row.get("platform") != "instagram" or row.get("schedule_status") != "published_verified":
                 continue
-            match = re.fullmatch(r"(d[1-5])-(morning|evening|night)", row.get("content_id", ""))
+            match = re.fullmatch(r"(d[1-9]\d*)-(morning|evening|night)",
+                                 row.get("content_id", ""))
             url = row.get("post_url", "")
             if not match or not row.get("published_at") or not reel_url(url):
                 continue
+            if match.group(1) not in CARD_BY_DAY:
+                raise ValueError(f"verified day {match.group(1)} lacks a selected skill card")
             # The first verified slot for a day is enough to give visitors a real episode.
             found.setdefault(CARD_BY_DAY[match.group(1)], url)
     return found
@@ -51,9 +58,16 @@ def sync(page: str, links: dict[str, str]) -> tuple[str, list[str]]:
     for card_id, url in links.items():
         pattern = re.compile(r'(<article id="' + re.escape(card_id) + r'">)(.*?)(</article>)', re.DOTALL)
         match = pattern.search(page)
-        if match is None or 'class="watch"' in match.group(2):
-            continue
+        if match is None:
+            raise ValueError(f"verified card {card_id} is missing from the skills page")
         body = match.group(2)
+        day = next(number for number, ident in CARD_BY_DAY.items() if ident == card_id)
+        day_label = f"יום {int(day[1:]):02d}"
+        body = re.sub(r'(<span class="number">)בקרוב(?= /)',
+                      lambda found: found.group(1) + day_label, body, count=1)
+        if 'class="watch"' in body:
+            page = page[:match.start(2)] + body + page[match.end(2):]
+            continue
         source = re.search(r'<a href="https://github\.com/[^\"]+"[^>]*>.*?</a>', body, re.DOTALL)
         if source is None:
             raise ValueError(f"no GitHub source link on card {card_id}")

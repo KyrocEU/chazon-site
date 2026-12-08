@@ -1,0 +1,54 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+
+SPEC = importlib.util.spec_from_file_location(
+    "sync_skill_watch_links", Path(__file__).with_name("sync-skill-watch-links.py"))
+assert SPEC and SPEC.loader
+syncer = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(syncer)
+
+
+class SkillWatchSyncTests(unittest.TestCase):
+    def test_only_verified_future_day_gets_watch_link(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "posts.csv"
+            ledger.write_text(
+                "content_id,platform,schedule_status,published_at,post_url\n"
+                "d6-morning,instagram,scheduled,,https://www.instagram.com/reel/Old/\n"
+                "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
+                encoding="utf-8")
+            links = syncer.verified_links(ledger)
+        self.assertEqual(links, {"deep-agents": "https://www.instagram.com/reel/Real/"})
+
+    def test_verified_release_replaces_coming_soon_and_is_idempotent(self):
+        page = ('<article id="deep-agents"><span class="number">בקרוב / סוכנים</span>'
+                '<a href="https://github.com/langchain-ai/deepagents">GitHub</a></article>')
+        links = {"deep-agents": "https://www.instagram.com/reel/Real/"}
+        updated, added = syncer.sync(page, links)
+        self.assertEqual(added, ["deep-agents"])
+        self.assertIn("יום 08 / סוכנים", updated)
+        self.assertIn('class="watch"', updated)
+        again, added_again = syncer.sync(updated, links)
+        self.assertEqual(again, updated)
+        self.assertEqual(added_again, [])
+
+    def test_unselected_day_is_not_silently_omitted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "posts.csv"
+            ledger.write_text(
+                "content_id,platform,schedule_status,published_at,post_url\n"
+                "d7-evening,instagram,published_verified,2026-12-13T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
+                encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "lacks a selected skill card"):
+                syncer.verified_links(ledger)
+
+    def test_missing_card_is_not_silently_omitted(self):
+        with self.assertRaisesRegex(ValueError, "missing from the skills page"):
+            syncer.sync("<main></main>", {"deep-agents": "https://www.instagram.com/reel/Real/"})
+
+
+if __name__ == "__main__":
+    unittest.main()
