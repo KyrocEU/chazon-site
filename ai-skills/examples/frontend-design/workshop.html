@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print a Poster | Workshop sample</title>
+<script>
+document.documentElement.className = new URLSearchParams(location.search).has("before") ? "before" : "after";
+</script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { cursor: pointer; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+nav a { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #2874cf; outline-offset: 4px; }
+.art { display: none; }
+dialog { border: 0; padding: 2rem; width: min(90vw, 27rem); }
+dialog::backdrop { background: #12213caa; }
+.before body { background: #f3f4f8; font: 16px/1.45 Arial, sans-serif; color: #232936; }
+.before main { max-width: 60rem; margin: 3rem auto; padding: 2rem; border: 1px solid #d5d8df; border-radius: 16px; background: white; }
+.before nav { padding: 1rem 2rem; }
+.before section { padding: 1.5rem 0 0; }
+.before h1 { font-size: 26px; }
+.before button, .before .secondary { border: 1px solid #a8acc0; background: #f3f4f8; color: #232936; border-radius: 6px; font: inherit; padding: .5rem .75rem; text-decoration: none; }
+.after body { min-height: 100vh; background: #f4f4ff; color: #172d85; font: 18px/1.45 Arial, sans-serif; }
+.after nav { padding: 1rem clamp(1.25rem, 6vw, 6rem); border-bottom: 1px solid #abaef2; }
+.after nav strong { font-family: Georgia, serif; font-size: 1.15rem; font-style: italic; }
+.after main { display: grid; grid-template-columns: 1fr 1fr; min-height: 83vh; }
+.after .copy { padding: clamp(1.25rem, 6vw, 6rem); }
+.after h1 { font: 900 clamp(3rem, 7.75vw, 7.2rem)/.89 Georgia, serif; letter-spacing: -.085em; margin: .35em 0; }
+.after .copy > p { max-width: 25ch; }
+.after .art { background: #2539aa; color: #c7ff94; display: grid; place-items: center; overflow: hidden; font: 900 italic clamp(6rem, 25vw, 27rem)/.7 Georgia, serif; letter-spacing: -.17em; text-indent: -.17em; }
+.after .art span { transform: rotate(-10deg); }
+.after .secondary { color: inherit; margin-left: 1rem; }
+.after button { color: #fff; background: #2539aa; border: 0; font: 700 1rem Arial, sans-serif; padding: .95rem 1.25rem; }
+.after section { border-top: 1px solid #abaef2; margin-top: 2rem; padding-top: .75rem; }
+@media (max-width: 600px) {
+  .before main { margin: 1rem; padding: 1.25rem; }
+  .after main { grid-template-columns: 1fr; }
+  .after .art { min-height: 190px; font-size: 10rem; }
+  .after h1 { margin-top: .5rem; }
+  .after .copy { padding-block: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<nav><strong>Open Studio</strong><a href="#details">Workshop details</a></nav>
+<main>
+  <div class="copy">
+     <h1>Print a Poster</h1>
+     <p>Cut a stencil, mix your ink, and pull a two-color print.</p>
+     <button type="button" id="reserve">Reserve a seat</button>
+     <a class="secondary" href="#details">See details</a>
+     <section id="details" aria-label="Workshop details">
+       <strong>Saturday, 10:00–12:00</strong>
+       <p>Materials included. No printing experience needed.</p>
+     </section>
+  </div>
+  <div aria-hidden="true" class="art"><span>§</span></div>
+</main>
+<dialog aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title">Reserve a seat</h2>
+    <p>This is a sample workshop. No reservation will be made.</p>
+    <button>Close</button>
+  </form>
+</dialog>
+<script>
+document.querySelector("#reserve").addEventListener("click", () => document.querySelector("dialog").showModal());
+</script>
+</body>
+</html>
