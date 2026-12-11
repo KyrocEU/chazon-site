@@ -25,10 +25,11 @@
     a{color:inherit}
     .wrap{width:min(100% - 36px,980px);margin:auto;position:relative}
     header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;letter-spacing:.01em}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;letter-spacing:.01em;white-space:nowrap}
     .brand img{width:40px;height:40px;object-fit:cover;border-radius:12px}
     .eyebrow{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
     .toplink{font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(214,183,121,.6)}
+    .toplink-mobile{display:none}
     .hero{padding:76px 0 62px;max-width:760px}
     h1{font-size:clamp(2.65rem,8vw,5.4rem);line-height:1.05;letter-spacing:-.045em;margin:17px 0 20px;font-weight:850}
     h1 span{color:var(--gold)}
@@ -67,7 +68,7 @@
     .note strong{color:#f5e1b4}
     footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
     footer a{text-underline-offset:4px}
-    @media(max-width:650px){header{padding:18px 0}.hero{padding:59px 0 48px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .follow{grid-column:1/-1}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}.find{display:block}.find input{display:block;width:100%;margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
+    @media(max-width:650px){header{padding:16px 0;gap:12px}.brand{font-size:.86rem;gap:8px}.brand img{width:36px;height:36px}.toplink{font-size:.78rem;white-space:nowrap}.toplink-desktop{display:none}.toplink-mobile{display:inline}.hero{padding:59px 0 48px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .follow{grid-column:1/-1}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}.find{display:block}.find input{display:block;width:100%;margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
   </style>
 </head>
@@ -75,7 +76,7 @@
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="./chazon-mark.png" alt="סמל חזון"><span>Chazon Assistant</span></a>
-      <a class="toplink" href="https://www.instagram.com/chazon.ai/">לסדרת הסרטונים באינסטגרם ↗</a>
+      <a class="toplink" href="https://www.instagram.com/chazon.ai/"><span class="toplink-desktop">לסדרת הסרטונים באינסטגרם</span><span class="toplink-mobile">לסרטונים</span> ↗</a>
     </header>
     <main>
       <section class="hero">
