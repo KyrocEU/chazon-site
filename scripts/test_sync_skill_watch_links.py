@@ -18,10 +18,16 @@ class SkillWatchSyncTests(unittest.TestCase):
             ledger.write_text(
                 "content_id,platform,schedule_status,published_at,post_url\n"
                 "d6-morning,instagram,scheduled,,https://www.instagram.com/reel/Old/\n"
+                "d7-morning,instagram,published_verified,2026-12-13T09:00:00+02:00,https://www.instagram.com/reel/Morning/\n"
+                "d7-evening,instagram,published_verified,2026-12-13T18:30:00+02:00,https://www.instagram.com/reel/Council/\n"
                 "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
                 encoding="utf-8")
             links = syncer.verified_links(ledger)
-        self.assertEqual(links, {"deep-agents": "https://www.instagram.com/reel/Real/"})
+            self.assertEqual(links, {
+                "gstack-design-review": "https://www.instagram.com/reel/Morning/",
+                "llm-council": "https://www.instagram.com/reel/Council/",
+                "deep-agents": "https://www.instagram.com/reel/Real/",
+            })
 
     def test_verified_release_replaces_coming_soon_and_is_idempotent(self):
         page = ('<article id="deep-agents"><span class="number">בקרוב / סוכנים</span>'
@@ -40,7 +46,7 @@ class SkillWatchSyncTests(unittest.TestCase):
             ledger = Path(directory) / "posts.csv"
             ledger.write_text(
                 "content_id,platform,schedule_status,published_at,post_url\n"
-                "d7-evening,instagram,published_verified,2026-12-13T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
+                "d7-night,instagram,published_verified,2026-12-13T21:30:00+02:00,https://www.instagram.com/reel/Real/\n",
                 encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "lacks a selected skill card"):
                 syncer.verified_links(ledger)

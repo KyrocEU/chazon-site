@@ -25,6 +25,12 @@ CARD_BY_DAY = {
     "d9": "rea-video",
     "d10": "agents-sdk",
 }
+CARD_BY_SLOT = {
+    "d7-morning": "gstack-design-review",
+    "d7-evening": "llm-council",
+}
+DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
+DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})
 SITE = Path(__file__).resolve().parents[1] / "ai-skills/index.html"
 
 
@@ -46,10 +52,10 @@ def verified_links(ledger: Path) -> dict[str, str]:
             url = row.get("post_url", "")
             if not match or not row.get("published_at") or not reel_url(url):
                 continue
-            if match.group(1) not in CARD_BY_DAY:
-                raise ValueError(f"verified day {match.group(1)} lacks a selected skill card")
-            # The first verified slot for a day is enough to give visitors a real episode.
-            found.setdefault(CARD_BY_DAY[match.group(1)], url)
+            card = CARD_BY_SLOT.get(match.group(), CARD_BY_DAY.get(match.group(1)))
+            if not card:
+                raise ValueError(f"verified slot {match.group()} lacks a selected skill card")
+            found.setdefault(card, url)
     return found
 
 
@@ -61,7 +67,7 @@ def sync(page: str, links: dict[str, str]) -> tuple[str, list[str]]:
         if match is None:
             raise ValueError(f"verified card {card_id} is missing from the skills page")
         body = match.group(2)
-        day = next(number for number, ident in CARD_BY_DAY.items() if ident == card_id)
+        day = DAY_BY_CARD[card_id]
         day_label = f"יום {int(day[1:]):02d}"
         body = re.sub(r'(<span class="number">)בקרוב(?= /)',
                       lambda found: found.group(1) + day_label, body, count=1)
