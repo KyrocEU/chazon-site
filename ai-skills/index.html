@@ -116,7 +116,11 @@
     const cards = [...document.querySelectorAll('#skill-grid article')];
     const count = document.getElementById('skill-count');
     const empty = document.getElementById('no-results');
-    const normalize = value => value.normalize('NFKC').toLocaleLowerCase('he').trim();
+    const normalize = value => value.normalize('NFKC').toLocaleLowerCase('he')
+      .replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '')
+      .replace(/[-/\u05BE]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
     function filterSkills() {
       const query = normalize(search.value);
       let visible = 0;
