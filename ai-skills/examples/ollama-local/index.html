@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="שלושה מודלים מקומיים קיבלו את אותן הערות עריכה בעברית. השוו בין תשובה במבנה תקין לתשובה שמבינה את ההערה, ונסו את הבדיקה ב־Ollama.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/ollama-local/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>היד עברה את המסך. למה ה־AI סימן תאורה? | Ollama · חזון</title>
+  <style>
+    h1 { max-width: 16ch; }
+    .quote { margin-inline: 0; padding: 10px 14px; border-inline-start: 3px solid var(--gold); background: var(--background); border-radius: 8px; }
+    .score-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-block: 12px; }
+    .score-table th, .score-table td { padding: 10px 4px; text-align: start; border-block-end: 1px solid var(--line); }
+    .score-table th[scope="col"] { font-size: .9rem; }
+    .score-table td { font-variant-numeric: tabular-nums; }
+    details { margin-block: 7px; padding: 7px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    summary { padding-block: 6px; cursor: pointer; color: var(--gold); font-weight: 700; }
+    details p { margin-block: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../?q=ollama-local#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>היד עברה את המסך. <em>למה ה־AI סימן תאורה?</em></h1>
+    <p class="intro">הרצנו שלושה מודלים מקומיים ב־<bdi>Ollama</bdi> וביקשנו מהם להפוך הערות עריכה לכרטיסים עם שדות קבועים. כך גילינו שטופס יכול להיות מלא ומסודר גם כשהתקלה שגויה.</p>
+
+    <section class="comparison" aria-labelledby="comparison">
+      <h2 id="comparison">אותה הערה, שלוש תשובות</h2>
+      <blockquote class="quote">״היד שלו השמאלית עוברת את המסך״</blockquote>
+      <p><bdi>Qwen 0.8B</bdi> ו־<bdi>2B</bdi> סימנו ריצוד תאורה. <bdi>4B</bdi> בחר ״אחר״, הסיווג המתאים מבין שתי האפשרויות שנתנו לו. שלושת הכרטיסים הכילו את כל השדות שביקשנו.</p>
+      <table class="score-table">
+        <thead><tr><th scope="col">מודל Qwen</th><th scope="col">מבנה תקין</th><th scope="col">תוכן שעבר בדיקה</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><bdi>0.8B</bdi></th><td><bdi>5/5</bdi></td><td><bdi>1/5</bdi></td></tr>
+          <tr><th scope="row"><bdi>2B</bdi></th><td><bdi>5/5</bdi></td><td><bdi>4/5</bdi></td></tr>
+          <tr><th scope="row"><bdi>4B</bdi></th><td><bdi>5/5</bdi></td><td><bdi>5/5</bdi></td></tr>
+        </tbody>
+      </table>
+      <p class="fine">בדיקה מקומית אחת לכל מודל, על אותן ארבע הערות עריכה ומקרה ביקורת אחד. ״תוכן עבר״ אומר שסוג התקלה והשם תואמים למקור, ושציטוט שהמודל נתן מופיע באמת בהערה.</p>
+    </section>
+
+    <section aria-labelledby="examples">
+      <h2 id="examples">מה כדאי לבדוק בכל כרטיס?</h2>
+      <details>
+        <summary>גם כשיש בעיה, לפעמים חסר שם</summary>
+        <p>בהערה על ריצוד בקירות אין שם של דמות. מודל ה־4B השאיר את השדה ריק. בהערה על התאורה בשוט של מיה, הוא העתיק את שמה.</p>
+      </details>
+      <details>
+        <summary>אזכור של תקלה לא בהכרח אומר שהיא עדיין קיימת</summary>
+        <p>כתבנו לביקורת ״בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.״ מודל ה־0.8B סימן ריצוד. המודלים 2B ו־4B סיווגו את ההערה כ״אחר״.</p>
+      </details>
+      <details>
+        <summary>ציטוט אמיתי לא מבטיח שהסיווג נכון</summary>
+        <p>מודל ה־2B העתיק במדויק ״היד שלו השמאלית״, ועדיין בחר ריצוד תאורה. בדקו גם את ההחלטה שהתקבלה מתוך הציטוט.</p>
+      </details>
+      <div class="sources"><a href="model-results.json">לנתוני ההרצה והמקרים ↗</a></div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">נסו על הערות מהעבודה שלכם</h2>
+      <ol>
+        <li>בחרו חמש הערות קצרות שכבר קיבלתם. סמנו מראש איזו תקלה מתוארת ומתי השם חסר.</li>
+        <li>הגדירו ב־<bdi>Ollama</bdi> שלושה שדות קבועים והשתמשו באותן הערות לכל מודל.</li>
+        <li>השוו את הסיווג, השם והציטוט. נסו גם משפט שאומר במפורש שהבעיה כבר נפתרה.</li>
+      </ol>
+      <div class="sources">
+        <a class="primary" href="https://github.com/ollama/ollama">ל־Ollama ב־GitHub ↗</a>
+        <a href="https://docs.ollama.com/capabilities/structured-outputs">להגדרת שדות קבועים ↗</a>
+      </div>
+    </section>
+    <footer><p><a href="https://www.instagram.com/chazon.ai/">לעקוב אחרי ההדגמות הבאות באינסטגרם ↗</a></p></footer>
+  </main>
+</body>
+</html>

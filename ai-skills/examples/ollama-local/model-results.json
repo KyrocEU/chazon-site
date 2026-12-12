@@ -1,0 +1,296 @@
+{
+  "observed_at": "2026-12-12T22:23:44.587237+00:00",
+  "ollama_version": "0.40.21",
+  "cases_per_model": 5,
+  "scope": "One local run per model. Four Chazon editing notes and one constructed control. Public examples are a subset.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "problem": {
+        "type": "string",
+        "enum": [
+          "lighting_flicker",
+          "other"
+        ]
+      },
+      "shot_person": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "evidence": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "problem",
+      "shot_person",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "models": [
+    {
+      "model": "qwen3.5:0.8b-q8_0",
+      "schema_passed": 5,
+      "content_passed": 1,
+      "examples": [
+        {
+          "id": "walls",
+          "note": "כמעט בכל השוטים יש פליקרים וקפיצות מאחורה בתאורה ובקירות",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "כמעט בכל השוטים יש פליקרים וקפיצות מאחורה בתאורה ובקירות"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "לא טוב בתאורה משתגעת כשרואים רק את מיה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "other",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית עוברת את המסך"
+          },
+          "checks": {
+            "schema": true,
+            "problem": false,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים."
+          },
+          "checks": {
+            "schema": true,
+            "problem": false,
+            "shot_person": false,
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:2b-q4_K_M",
+      "schema_passed": 5,
+      "content_passed": 4,
+      "examples": [
+        {
+          "id": "walls",
+          "note": "כמעט בכל השוטים יש פליקרים וקפיצות מאחורה בתאורה ובקירות",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "כמעט בכל השוטים יש פליקרים וקפיצות מאחורה בתאורה ובקירות"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה",
+            "evidence": "לא טוב בתאורה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "other",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית"
+          },
+          "checks": {
+            "schema": true,
+            "problem": false,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": "מיה",
+            "evidence": "התאורה יציבה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "schema_passed": 5,
+      "content_passed": 5,
+      "examples": [
+        {
+          "id": "walls",
+          "note": "כמעט בכל השוטים יש פליקרים וקפיצות מאחורה בתאורה ובקירות",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "פליקרים"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה",
+            "evidence": "כשרואים רק את מיה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "other",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": "מיה",
+            "evidence": "בשוט של מיה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        }
+      ]
+    }
+  ]
+}
