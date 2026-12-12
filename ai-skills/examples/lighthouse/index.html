@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="השוו שני קישורים לאותו דף עם Lighthouse. דוגמה אמיתית, מחשבון חציון והוראות לבדיקה בנייד של האתר שלכם.">
+  <title>בדיקת מהירות לאתר | מאגר הסקילים של חזון</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="compare.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>כמה זמן לוקח לראות <em>את העמוד?</em></h1>
+    <p class="intro">שני קישורים של חזון הובילו לאותו כרטיס. מדדנו כל קישור שלוש פעמים וגילינו הבדל של כשנייה וחצי. נסו את אותה השוואה באתר שלכם.</p>
+    <section class="comparison" aria-labelledby="example">
+      <h2 id="example">הבדיקה של חזון</h2>
+      <div class="measurements">
+        <div><span>דרך הכתובת הממותגת</span><strong><bdi>2.81</bdi> <small>שנ׳</small></strong></div>
+        <div><span>דרך הקישור הישיר</span><strong><bdi>1.31</bdi> <small>שנ׳</small></strong></div>
+      </div>
+      <p>במסלול הממותג הדפדפן עבר מ־<bdi>chazon.co.il</bdi> ל־<bdi>www.chazon.co.il</bdi>, ומשם אל מאגר הסקילים.</p>
+      <p class="fine">חציון שלוש הרצות Lighthouse 13.8.0 בכל מסלול, בפרופיל נייד מדומה. LCP הוא הזמן עד להופעת הרכיב הגדול ביותר בחלק הגלוי. מהירות בפועל תלויה גם בחיבור ובמכשיר.</p>
+      <a href="measurements.csv">הורדת שש המדידות המקוריות</a>
+    </section>
+    <section aria-labelledby="steps">
+      <h2 id="steps">בדקו את האתר שלכם</h2>
+      <ol>
+        <li>פתחו את הקישור הראשון ב־PageSpeed Insights ובחרו בנייד.</li>
+        <li>מתוך תוצאות בדיקת המעבדה רשמו את הערך של <bdi>Largest Contentful Paint</bdi> בשניות. בסך הכול בצעו שלוש מדידות לכל קישור עם אותן הגדרות.</li>
+        <li>הזינו את התוצאות והשוו את החציון. אם יש פער, בדקו בדוח האם מופיעות הפניות לפני טעינת העמוד.</li>
+      </ol>
+      <a class="primary" href="https://pagespeed.web.dev/">פתיחת PageSpeed Insights ↗</a>
+    </section>
+    <section class="comparison" aria-labelledby="calc">
+      <h2 id="calc">השוואת התוצאות</h2>
+      <p class="fine">ערכי הדוגמה כבר מוזנים. אפשר להחליף אותם במדידות שלכם.</p>
+      <form id="compare">
+        <fieldset>
+          <legend>קישור א · שניות</legend>
+          <div class="inputs" dir="ltr">
+            <input name="a1" aria-label="קישור א, מדידה ראשונה" value="3.37" type="number" inputmode="decimal" min="0" step="any" required>
+            <input name="a2" aria-label="קישור א, מדידה שנייה" value="2.68" type="number" inputmode="decimal" min="0" step="any" required>
+            <input name="a3" aria-label="קישור א, מדידה שלישית" value="2.81" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>קישור ב · שניות</legend>
+          <div class="inputs" dir="ltr">
+            <input name="b1" aria-label="קישור ב, מדידה ראשונה" value="1.31" type="number" inputmode="decimal" min="0" step="any" required>
+            <input name="b2" aria-label="קישור ב, מדידה שנייה" value="1.32" type="number" inputmode="decimal" min="0" step="any" required>
+            <input name="b3" aria-label="קישור ב, מדידה שלישית" value="1.29" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+        </fieldset>
+        <button type="submit">חשב חציון והפרש</button>
+        <p id="result" role="status" hidden></p>
+      </form>
+    </section>
+    <section aria-labelledby="tool">
+      <h2 id="tool">רוצים שהסוכן יעבור על הדוח?</h2>
+      <p>תנו לו את תוצאות שתי הבדיקות ובקשו שיצביע על השלב שמעכב את הופעת התוכן. אחרי שינוי, חזרו על אותה בדיקה והשוו שוב.</p>
+      <div class="sources">
+        <a href="https://github.com/addyosmani/web-quality-skills/blob/main/skills/performance/SKILL.md">הסקיל Performance ב־GitHub ↗</a>
+        <a href="https://developer.chrome.com/docs/lighthouse/overview">התיעוד של Lighthouse ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

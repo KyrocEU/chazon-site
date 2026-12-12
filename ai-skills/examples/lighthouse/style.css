@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --background: #101827;
+  --panel: #1b283c;
+  --line: #3d4a64;
+  --paper: #f9f4e8;
+  --muted: #c4d0e3;
+  --gold: #f6d49f;
+  font-family: "Arial", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--paper); line-height: 1.6; }
+main { width: min(100% - 36px, 670px); margin-inline: auto; padding-block: 24px 54px; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+a { color: var(--gold); text-underline-offset: 4px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--paper); font-weight: 700; text-decoration: none; }
+.brand img { border-radius: 10px; }
+h1 { font-size: clamp(2.25rem, 8vw, 4.5rem); line-height: 1.03; letter-spacing: -.04em; margin: .8em 0 .35em; max-width: 12ch; }
+h1 em { color: var(--gold); font-style: normal; }
+h2 { font-size: 1.46rem; line-height: 1.2; margin: 0 0 .55rem; }
+p, ol { margin: .6rem 0 .85rem; }
+.intro { font-size: 1.16rem; color: var(--muted); }
+.fine { font-size: .92rem; color: var(--muted); }
+section { margin-top: 32px; }
+.comparison { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(16px, 4vw, 28px); }
+.measurements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 17px 0 12px; }
+.measurements div { border-top: 2px solid var(--gold); padding: 9px 0 0; color: var(--muted); font-size: .95rem; }
+.measurements strong { display: block; color: var(--paper); font-size: clamp(1.9rem, 7vw, 3.15rem); line-height: 1.15; margin-top: .26rem; }
+.measurements small { font-size: .97rem; }
+ol { padding-inline-start: 1.5em; }
+li + li { margin-top: .5em; }
+.primary, button { display: inline-block; color: var(--background); background: var(--gold); border: 0; padding: 10px 16px; border-radius: 10px; font: inherit; font-weight: 750; text-decoration: none; cursor: pointer; }
+.sources { display: flex; flex-wrap: wrap; gap: 9px 23px; }
+fieldset { border: 0; padding: 0; margin: 0 0 15px; }
+legend { padding: 0; margin: 0 0 4px; font-weight: bold; }
+.inputs { display: grid; gap: 7px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+input { width: 100%; min-height: 43px; background: var(--background); color: var(--paper); border: 1px solid #64718a; padding: 8px; border-radius: 8px; font: inherit; }
+#result { color: var(--gold); font-weight: bold; margin: 14px 0 0; }
+:focus-visible { outline: 3px solid #f6d49f; outline-offset: 4px; }

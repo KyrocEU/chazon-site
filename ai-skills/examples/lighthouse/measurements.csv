@@ -1,0 +1,7 @@
+﻿route,run,version,observed_at_utc,requested_url,destination_url,fcp_ms,lcp_ms,cls,redirect_estimate_ms,performance_score
+branded,1,13.8.0,2026-12-12T16:04:11.713Z,https://chazon.co.il/ai-skills?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,2853.6,3371.2,0.0063,1900,87
+branded,2,13.8.0,2026-12-12T16:04:51.241Z,https://chazon.co.il/ai-skills?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,2680.1,2680.1,0,1745,92
+branded,3,13.8.0,2026-12-12T16:05:04.061Z,https://chazon.co.il/ai-skills?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,2807.9,2807.9,0,1878,91
+direct,1,13.8.0,2026-12-12T16:04:44.744Z,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,959.3,1306.3,0,0,100
+direct,2,13.8.0,2026-12-12T16:04:57.744Z,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,989.4,1318.4,0,0,100
+direct,3,13.8.0,2026-12-12T16:05:10.958Z,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,https://kyroceu.github.io/chazon-site/ai-skills/?q=find-skills-impeccable,962.8,1287.8,0,0,100
