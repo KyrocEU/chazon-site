@@ -26,7 +26,9 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d8-night,instagram,published_verified,2026-12-14T21:30:00+02:00,https://www.instagram.com/reel/Format/\n"
                 "d9-morning,instagram,published_verified,2026-12-15T09:00:00+02:00,https://www.instagram.com/reel/Manim/\n"
                 "d9-evening,instagram,published_verified,2026-12-15T18:30:00+02:00,https://www.instagram.com/reel/REA/\n"
-                "d9-night,instagram,published_verified,2026-12-15T21:30:00+02:00,https://www.instagram.com/reel/Phoenix/\n",
+                "d9-night,instagram,published_verified,2026-12-15T21:30:00+02:00,https://www.instagram.com/reel/Phoenix/\n"
+                "d10-morning,instagram,published_verified,2026-12-16T09:00:00+02:00,https://www.instagram.com/reel/Workflow/\n"
+                "d10-evening,instagram,published_verified,2026-12-16T18:30:00+02:00,https://www.instagram.com/reel/Handoff/\n",
                 encoding="utf-8")
             links = syncer.verified_links(ledger)
             self.assertEqual(links, {
@@ -39,6 +41,8 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "manim": "https://www.instagram.com/reel/Manim/",
                 "rea-video": "https://www.instagram.com/reel/REA/",
                 "phoenix": "https://www.instagram.com/reel/Phoenix/",
+                "github-agentic-workflows": "https://www.instagram.com/reel/Workflow/",
+                "agents-sdk": "https://www.instagram.com/reel/Handoff/",
             })
 
     def test_verified_release_replaces_coming_soon_and_is_idempotent(self):

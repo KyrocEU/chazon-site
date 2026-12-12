@@ -33,6 +33,7 @@ CARD_BY_SLOT = {
     "d8-night": "n8n-reel-format",
     "d9-morning": "manim",
     "d9-night": "phoenix",
+    "d10-morning": "github-agentic-workflows",
 }
 DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
 DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})
