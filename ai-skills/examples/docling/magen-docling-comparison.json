@@ -1,0 +1,28 @@
+{
+  "docling_version": "2.157.0",
+  "conversion_status": "success",
+  "pdf_sha256": "768f29aa57b942b4aeb04c6e09886aeed09abb0cfd5103e0980d32cbf6ce4395",
+  "markdown_sha256": "8f61de01aa6ab3d5008d6f7079e9558c32bc55209cf2e5f71b4b6e6dcd444538",
+  "mode": "native PDF text, OCR and table detection off",
+  "comparison": "numbered questions, normalized spaces and Unicode direction marks",
+  "reference_questions": 26,
+  "extracted_questions": 26,
+  "exact_matches": 23,
+  "differences": [
+    {
+      "id": 5,
+      "expected": "אם משתמשים ב־SQL, המערכת שולחת את מילות החיפוש בנפרד מהפקודה?",
+      "observed": "אם משתמשים ב־,SQL המערכת שולחת את מילות החיפוש בנפרד מהפקודה?"
+    },
+    {
+      "id": 6,
+      "expected": "גם בטפסים, מה שהלקוח כתב נשאר מידע בלבד בלי לשנות את הפקודה?",
+      "observed": "גם בטפסים, מה שהלקוח כתב נשאר מידע בלבד הפקודה את לשנות ?בלי"
+    },
+    {
+      "id": 7,
+      "expected": "ספק האחסון מאשר שההגנה מפני הצפה פעילה בכתובת של החנות?",
+      "observed": "ספק האחסון מאשר שההגנה מפני הצפה פעילה של החנו ת?בכתובת"
+    }
+  ]
+}

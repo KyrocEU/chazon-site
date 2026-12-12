@@ -169,6 +169,22 @@
             <p>בניתם חנות עם <bdi>Claude</bdi> או <bdi>ChatGPT</bdi>? התחילו בשאלה של הפרק. האם לקוח שמתחבר רואה רק את ההזמנות שלו?</p>
             <div class="card-links"><a href="examples/magen/#checklist">פתחו וסמנו בנייד ←</a><a href="examples/magen/26.pdf">לרשימה המלאה ב־PDF ↓</a></div>
           </article>
+          <article id="docling">
+            <span class="number">בדיקת מסמך</span>
+            <h3>Docling</h3>
+            <p>המרנו את קובץ ה־PDF של חזון לטקסט. הכלי מצא את כל 26 השאלות. 23 תאמו למקור, ובשלוש הפיסוק או סדר המילים השתנו.</p>
+            <div class="card-links">
+              <a href="examples/magen/26.pdf">למסמך המקורי ↓</a>
+              <a href="examples/docling/magen-docling-native.md">לפלט ההמרה ↓</a>
+              <a href="https://github.com/docling-project/docling" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a>
+            </div>
+            <details class="quickstart">
+              <summary>איפה סדר המילים השתנה?</summary>
+              <p><strong>במסמך</strong> ״בלי לשנות את הפקודה?״</p>
+              <p><strong>בפלט</strong> ״הפקודה את לשנות ?בלי״</p>
+              <p>זו בדיקה של מסמך אחד. ההשוואה נעשתה לפי מספרי הסעיפים, אחרי נרמול רווחים וסימוני כיוון. ההרצה קראה את שכבת הטקסט ב־PDF. <a href="examples/docling/magen-docling-comparison.json">לתוצאות הבדיקה ↗</a></p>
+            </details>
+          </article>
           <article id="superpowers"><span class="number">יום 01 / סוכנים</span><h3>Superpowers</h3><p>הסקילים עוזרים לסוכן להבין את המשימה, להכין תוכנית, לחלק את העבודה ולבדוק את התוצאה.</p><div class="card-links"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgo16SeTZuu/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716282437818453268" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/x8ieCMCFHqI" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>איך מתחילים?</summary><p>ב־Codex App: פתחו Plugins, חפשו Superpowers ולחצו על +. בכלי אחר, פתחו את הוראות ההתקנה בריפו המקורי; ההתקנה נפרדת לכל כלי.</p></details></article>
           <article id="frontend-design"><span class="number">יום 02 / עיצוב</span><h3>Frontend Design</h3><p>מגדירים למי הדף מיועד ומה הפעולה החשובה, ואז בוחרים צבע, כתב ומבנה שמתאימים דווקא לו.</p><div class="card-links"><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgraz0Yziqo/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716290317728615700" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/tMRBAp9pMkk" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>דוגמה שאפשר לנסות</summary><p>בקשו מהסוכן: ״בנה דף הרשמה לסדנת הדפס למתחילים. המבקר צריך להבין מה עושים בסדנה ולמצוא מיד את כפתור ההרשמה. הצע כיוון עיצובי לפי הקהל והתוכן, בנה את הדף, ואז בדוק אותו גם ברוחב טלפון של 390 פיקסלים.״</p><p><a href="examples/frontend-design/workshop.html?before">הדף לפני ↗</a> · <a href="examples/frontend-design/workshop.html">הדף אחרי ↗</a> · <a href="https://github.com/KyrocEU/chazon-site/blob/gh-pages/ai-skills/examples/frontend-design/README.md" rel="noopener noreferrer">איך הדוגמה נבדקה ↗</a></p></details></article>
           <article id="ui-ux-pro-max"><span class="number">יום 03 / ממשק</span><h3>UI UX Pro Max</h3><p>מקבלים כיוון ראשוני לצבעים, כתב ומבנה של מסך, ואז בודקים אם הוא באמת עובד.</p><div class="card-links"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgt_mnHTU32/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716316135280364821" rel="noopener noreferrer">TikTok ↗</a></div></article>
@@ -250,6 +266,7 @@
     const commentKeywords = new Map([
       ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers', 'remotion']],
       ['חקירה', ['rea']], ['מסלול', ['omniroute']], ['מסלןל', ['omniroute']], ['כתוביות', ['faster-whisper']],
+      ['מסמך', ['docling']],
       ['מהירות', ['lighthouse-performance']],
       ['עיצוב', ['gstack-design-review']], ['מועצה', ['llm-council']], ['חיפוש', ['openhands']],
       ['מצא', ['find-skills']],
