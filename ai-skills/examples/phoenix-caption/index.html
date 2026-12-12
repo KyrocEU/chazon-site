@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="עקבו אחרי שתי הרצות Phoenix על כיתוב של חזון ולמדו לזהות את השלב שהכשיל את הבדיקה.">
+  <title>איפה הכיתוב התקלקל? | Phoenix · חזון</title>
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <style>
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; margin: 12px 0; }
+    summary { padding: 13px 16px; cursor: pointer; font-weight: 700; }
+    .trace { border-top: 1px solid var(--line); padding: 12px 16px 16px; }
+    .trace ol { margin-bottom: 0; }
+    .flag { font-size: .82rem; padding: 2px 9px; border-radius: 14px; border: 1px solid currentColor; display: inline-block; }
+    .error { color: #ffbea5; }
+    .pass { color: #94ebc7; }
+    code { font-size: .94em; color: var(--gold); overflow-wrap: anywhere; }
+    .fine a { white-space: normal; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>איפה הכיתוב <em>התקלקל?</em></h1>
+    <p class="intro">שם קובץ ייצוא נדבק להאשטאג האחרון בריל של חזון. הרצנו את בודק הכיתוב פעמיים והשתמשנו ב־Phoenix כדי לראות באיזה שלב התקבלה השגיאה.</p>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">אותה בדיקה, שני קלטים</h2>
+      <details open>
+        <summary>כיתוב שנשמר מהפוסט <span class="flag error">נכשלה</span></summary>
+        <div class="trace">
+          <ol>
+            <li>ההרצה קיבלה את סוף הכיתוב שנצפה בפוסט.</li>
+            <li>שלב הקריאה הצליח. הוא החזיר את הטקסט שנשמר.</li>
+            <li>שלב בדיקת שם הקובץ זיהה <code dir="ltr">chazon-rea-day005-evening</code> צמוד להאשטאג האחרון. ב־Phoenix השלב הוצג עם <bdi>ERROR</bdi>.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>עותק מקומי אחרי תיקון <span class="flag pass">עברה</span></summary>
+        <div class="trace">
+          <ol>
+            <li>ההרצה קיבלה עותק מקומי שממנו הסרנו את שם הקובץ.</li>
+            <li>שלב הקריאה שוב הצליח. שאר סוף הכיתוב נשאר כפי שהיה.</li>
+            <li>הפעם שלב בדיקת שם הקובץ קיבל <bdi>OK</bdi>.</li>
+          </ol>
+        </div>
+      </details>
+      <p class="fine">שישה שלבים מתועדים משתי הרצות ב־Phoenix 23.0.0. את התיקון בדקנו על עותק מקומי של הכיתוב. הפוסט המקורי נבדק ב־12 בדצמבר.</p>
+      <div class="sources">
+        <a href="example.json">נתוני שתי ההרצות להורדה</a>
+        <a href="https://www.tiktok.com/@chazon.ai/video/7716356397625036052">פוסט REA בטיקטוק ↗</a>
+      </div>
+    </section>
+
+    <section class="comparison" aria-labelledby="steps">
+      <h2 id="steps">נסו את זה בתהליך שלכם</h2>
+      <ol>
+        <li>בחרו בדיקה אחת שסוכן או סקריפט מבצעים, למשל השוואת טקסט לפני ואחרי העלאה.</li>
+        <li>שמרו תיעוד לכל שלב, כולל מה נכנס, מה חזר והאם עבר. ב־Phoenix כל פעולה כזאת מופיעה כשלב בתוך ההרצה.</li>
+        <li>הריצו שוב על קלט תקין. בדקו מה השתנה באותו שלב בדיוק.</li>
+      </ol>
+      <a class="primary" href="https://github.com/Arize-ai/phoenix">לריפו של Phoenix ב־GitHub ↗</a>
+    </section>
+
+    <section aria-labelledby="docs">
+      <h2 id="docs">התקנה וחיבור</h2>
+      <p>אפשר להריץ את Phoenix מקומית ולהעביר אליו תיעוד מהסוכן או מסקריפט. התחילו על נתוני בדיקה כדי לראות את שלבי ההרצה.</p>
+      <div class="sources">
+        <a href="https://arize.com/docs/phoenix/self-hosting/deployment-options/terminal">התקנה והרצה מקומית ↗</a>
+        <a href="https://arize.com/docs/phoenix/tracing/how-to-tracing/setup-tracing">חיבור תיעוד הרצות ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

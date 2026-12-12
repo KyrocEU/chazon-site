@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-12-12T04:05:43.295116+02:00",
+  "phoenix_version": "23.0.0",
+  "public_post": "https://www.tiktok.com/@chazon.ai/video/7716356397625036052",
+  "verified_span_count": 6,
+  "runs": [
+    {
+      "label": "Caption captured from the public TikTok post",
+      "caption_tail": "״ ואשלח לכם את הריפו המקורי ב־GitHub. #סקילים #בינהמלאכותית #פיתוחאפליקציותchazon-rea-day005-evening",
+      "steps": [
+        {
+          "name": "Captured TikTok caption",
+          "status": "ERROR"
+        },
+        {
+          "name": "Read caption tail",
+          "status": "OK"
+        },
+        {
+          "name": "Check export filename",
+          "status": "ERROR",
+          "issues": [
+            "caption_ends_with_export_filename"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cleaned local replay",
+      "caption_tail": "״ ואשלח לכם את הריפו המקורי ב־GitHub. #סקילים #בינהמלאכותית #פיתוחאפליקציות",
+      "steps": [
+        {
+          "name": "Clean local test caption",
+          "status": "OK"
+        },
+        {
+          "name": "Read caption tail",
+          "status": "OK"
+        },
+        {
+          "name": "Check export filename",
+          "status": "OK",
+          "issues": []
+        }
+      ]
+    }
+  ]
+}
