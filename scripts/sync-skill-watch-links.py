@@ -29,6 +29,7 @@ CARD_BY_SLOT = {
     "d7-morning": "gstack-design-review",
     "d7-evening": "llm-council",
     "d7-night": "openhands",
+    "d8-night": "n8n-reel-format",
 }
 DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
 DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})

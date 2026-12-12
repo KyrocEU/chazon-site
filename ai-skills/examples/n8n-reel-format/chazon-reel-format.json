@@ -1,0 +1,80 @@
+{
+  "id": "ChazonReelFormat",
+  "name": "Chazon | Reel format check",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "nodes": [
+    {
+      "id": "aae58071-7f80-4921-856c-802a119a5f1e",
+      "name": "Read export metadata",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "a671989f-f64e-4e3a-aac6-d9fdc5e72ffb",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chazon-reel-format",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "0882e13c-3919-49a3-8d08-8719200fedff",
+      "name": "Is the video 9:16?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [256, 0],
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2},
+          "conditions": [
+            {
+              "id": "c36778b5-14c0-44f0-9b70-47729ae86030",
+              "leftValue": "={{ $json.body?.aspectRatio ?? '' }}",
+              "rightValue": "9:16",
+              "operator": {"type": "string", "operation": "equals"}
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "21016e40-acd3-4498-8f47-13854ec44f22",
+      "name": "Send to review",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [520, -112],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { route: 'review', aspectRatio: $json.body.aspectRatio } }}",
+        "options": {"responseCode": 200}
+      }
+    },
+    {
+      "id": "011e5b8a-7283-47f1-b5f1-196d59e63ca0",
+      "name": "Return for a new export",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [520, 112],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { route: 're_export', aspectRatio: $json.body?.aspectRatio ?? null } }}",
+        "options": {"responseCode": 422}
+      }
+    }
+  ],
+  "connections": {
+    "Read export metadata": {"main": [[{"node": "Is the video 9:16?", "type": "main", "index": 0}]]},
+    "Is the video 9:16?": {
+      "main": [
+        [{"node": "Send to review", "type": "main", "index": 0}],
+        [{"node": "Return for a new export", "type": "main", "index": 0}]
+      ]
+    }
+  }
+}

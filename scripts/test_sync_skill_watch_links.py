@@ -21,7 +21,8 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d7-morning,instagram,published_verified,2026-12-13T09:00:00+02:00,https://www.instagram.com/reel/Morning/\n"
                 "d7-evening,instagram,published_verified,2026-12-13T18:30:00+02:00,https://www.instagram.com/reel/Council/\n"
                 "d7-night,instagram,published_verified,2026-12-13T21:30:00+02:00,https://www.instagram.com/reel/OpenHands/\n"
-                "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
+                "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n"
+                "d8-night,instagram,published_verified,2026-12-14T21:30:00+02:00,https://www.instagram.com/reel/Format/\n",
                 encoding="utf-8")
             links = syncer.verified_links(ledger)
             self.assertEqual(links, {
@@ -29,6 +30,7 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "llm-council": "https://www.instagram.com/reel/Council/",
                 "openhands": "https://www.instagram.com/reel/OpenHands/",
                 "deep-agents": "https://www.instagram.com/reel/Real/",
+                "n8n-reel-format": "https://www.instagram.com/reel/Format/",
             })
 
     def test_verified_release_replaces_coming_soon_and_is_idempotent(self):
