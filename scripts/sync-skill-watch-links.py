@@ -39,7 +39,11 @@ CARD_BY_SLOT = {
     "d10-night": "blender-skills",
     "d11-morning": "ollama-local",
 }
-CARD_BY_SPECIAL = {"claude-lab-ep02-omniroute": "omniroute"}
+CARD_BY_SPECIAL = {
+    "claude-lab-ep02-omniroute": "omniroute",
+    "claude-lab-ep05-find-skills-impeccable": "find-skills-impeccable",
+    "claude-lab-ep06-magen-launch": "magen-launch",
+}
 DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
 DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})
 SITE = Path(__file__).resolve().parents[1] / "ai-skills/index.html"
@@ -165,7 +169,7 @@ def sync(page: str, links: dict[str, str], *, platform: str = "instagram") -> tu
     css_class, label = WATCH_LINKS[platform]
     added: list[str] = []
     for card_id, url in links.items():
-        pattern = re.compile(r'(<article id="' + re.escape(card_id) + r'">)(.*?)(</article>)', re.DOTALL)
+        pattern = re.compile(r'(<article id="' + re.escape(card_id) + r'"(?:\s+[^>]*)?>)(.*?)(</article>)', re.DOTALL)
         match = pattern.search(page)
         if match is None:
             raise ValueError(f"verified card {card_id} is missing from the skills page")

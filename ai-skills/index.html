@@ -73,6 +73,21 @@
     .note strong{color:#f5e1b4}
     footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
     footer a{text-underline-offset:4px}
+    .lab-picks{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+    .lab-picks a{display:inline-flex;align-items:center;gap:7px;min-height:41px;padding:5px 13px;border-radius:22px;border:1px solid var(--line);font-size:.9rem;color:#e5ebfa;text-decoration:none}
+    .lab-picks bdi{color:var(--gold);font-size:.84rem}
+    .lab-picks a:hover,.lab-picks a[aria-current]{border-color:var(--gold);background:#302b27}
+    .lab-picks a:focus-visible,.card-links a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .lab-result{background:linear-gradient(135deg,#203452,#101d32);border-color:rgba(215,188,134,.38)}
+    #magen-launch{background:linear-gradient(135deg,#153b40,#101d2d)}
+    #magen-launch h3{direction:rtl}
+    #magen-launch .number,#magen-launch a{color:#98f3d2}
+    .lab-result .card-links a:not([class]){display:inline-flex;align-items:center;min-height:44px;padding:6px 13px;text-decoration:none;background:#ffffff0d;border:1px solid currentColor;border-radius:11px}
+    .lab-result .card-links{gap:10px}
+    .lab-result p{max-width:48ch}
+    #skills{scroll-margin-top:16px}
+    .lab-result .example-prompt{height:9em}
+    .grid.single-result{grid-template-columns:minmax(0,1fr)}
     @media(max-width:650px){
       header{padding:16px 0;gap:12px}
       .brand{font-size:.86rem;gap:8px}
@@ -106,14 +121,36 @@
       <section class="hero">
         <div class="eyebrow">AI SKILLS / OPEN SOURCE</div>
         <h1>ראיתם סקיל?<br><span>הנה המקור.</span></h1>
-        <p class="lede">כלים מהפרקים של חזון, עם קישורים ישירים ל־GitHub.</p>
+        <p class="lede">הקלידו את המילה מהסרטון או הדביקו קישור לפרק כדי לקבל את הכלים שהראינו בו.</p>
         <div class="hero-actions"><a class="button primary" href="#skills">לחיפוש סקיל ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">לקהילה בדיסקורד ↗</a><a class="button follow" href="https://www.instagram.com/chazon.ai/">לעקוב באינסטגרם ↗</a></div>
       </section>
       <section id="skills" aria-labelledby="skills-title">
         <h2 class="intro" id="skills-title">הסקילים בסדרה</h2>
         <div class="find"><label for="skill-search">מחפשים סקיל?</label><input id="skill-search" type="search" placeholder="שם, מילת תגובה או קישור" dir="auto" autocomplete="off" aria-describedby="skill-count"></div>
+        <nav class="lab-picks" aria-label="משאבים מפרקי 3D Lab">
+          <a href="?q=סקייל#skills" data-keyword="סקייל">סקייל <bdi>Impeccable</bdi></a>
+          <a href="?q=מגן#skills" data-keyword="מגן">מגן · 26 בדיקות</a>
+          <a href="?q=מועצה#skills" data-keyword="מועצה">מועצה</a>
+        </nav>
         <p class="find-count" id="skill-count" role="status" aria-live="polite"></p>
         <div class="grid" id="skill-grid">
+          <article id="find-skills-impeccable" class="lab-result">
+            <span class="number">3D Lab / סקייל</span>
+            <h3>Find Skills × Impeccable</h3>
+            <p>אותה תמונה, אותו טקסט. איך גורמים למבקר לראות מיד איפה ללחוץ? חיפשנו <bdi>frontend design polish</bdi> בעזרת <bdi>Find Skills</bdi> ומצאנו את <bdi>Impeccable</bdi>. הנה שני הסקילים מהפרק.</p>
+            <div class="card-links"><a href="https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md" rel="noopener noreferrer"><bdi>Find Skills ↗</bdi></a><a href="https://github.com/pbakaus/impeccable" rel="noopener noreferrer"><bdi>Impeccable ↗</bdi></a></div>
+            <details class="quickstart">
+              <summary>מה לבקש מהסוכן שלכם?</summary>
+              <textarea class="example-prompt" id="design-prompt" rows="6" readonly aria-label="דוגמה לשיפור האתר שלכם">פתח את דף הבית שלי בתצוגה של טלפון. מה הפעולה הכי חשובה בדף? השתמש ב־Impeccable כדי להבליט את הכפתור שלה. שמור על הטקסט והתמונות המקוריים. הראה לי את שתי הגרסאות באותו רוחב לפני שנחליט מה לפרסם.</textarea>
+              <div class="prompt-actions"><button type="button" hidden class="button" id="copy-design-prompt">העתקת הבקשה</button><span role="status" id="design-copy-status"></span></div>
+            </details>
+          </article>
+          <article id="magen-launch" class="lab-result">
+            <span class="number">3D Lab / מגן</span>
+            <h3>26 בדיקות לפני השקה</h3>
+            <p>בניתם חנות עם <bdi>Claude</bdi> או <bdi>ChatGPT</bdi>? התחילו בשאלה של הפרק. האם לקוח שמתחבר רואה רק את ההזמנות שלו?</p>
+            <div class="card-links"><a href="examples/magen/26.pdf">לרשימה המלאה ב־PDF ↓</a><a href="examples/magen/">לנוסח להעתקה ולמדריך ←</a></div>
+          </article>
           <article id="superpowers"><span class="number">יום 01 / סוכנים</span><h3>Superpowers</h3><p>הסקילים עוזרים לסוכן להבין את המשימה, להכין תוכנית, לחלק את העבודה ולבדוק את התוצאה.</p><div class="card-links"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgo16SeTZuu/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716282437818453268" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/x8ieCMCFHqI" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>איך מתחילים?</summary><p>ב־Codex App: פתחו Plugins, חפשו Superpowers ולחצו על +. בכלי אחר, פתחו את הוראות ההתקנה בריפו המקורי; ההתקנה נפרדת לכל כלי.</p></details></article>
           <article id="frontend-design"><span class="number">יום 02 / עיצוב</span><h3>Frontend Design</h3><p>מגדירים למי הדף מיועד ומה הפעולה החשובה, ואז בוחרים צבע, כתב ומבנה שמתאימים דווקא לו.</p><div class="card-links"><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgraz0Yziqo/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716290317728615700" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/tMRBAp9pMkk" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>דוגמה שאפשר לנסות</summary><p>בקשו מהסוכן: ״בנה דף הרשמה לסדנת הדפס למתחילים. המבקר צריך להבין מה עושים בסדנה ולמצוא מיד את כפתור ההרשמה. הצע כיוון עיצובי לפי הקהל והתוכן, בנה את הדף, ואז בדוק אותו גם ברוחב טלפון של 390 פיקסלים.״</p><p><a href="examples/frontend-design/workshop.html?before">הדף לפני ↗</a> · <a href="examples/frontend-design/workshop.html">הדף אחרי ↗</a> · <a href="https://github.com/KyrocEU/chazon-site/blob/gh-pages/ai-skills/examples/frontend-design/README.md" rel="noopener noreferrer">איך הדוגמה נבדקה ↗</a></p></details></article>
           <article id="ui-ux-pro-max"><span class="number">יום 03 / ממשק</span><h3>UI UX Pro Max</h3><p>מקבלים כיוון ראשוני לצבעים, כתב ומבנה של מסך, ואז בודקים אם הוא באמת עובד.</p><div class="card-links"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgt_mnHTU32/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716316135280364821" rel="noopener noreferrer">TikTok ↗</a></div></article>
@@ -173,7 +210,7 @@
       </section>
       <aside class="note"><strong>רוצים לשאול או להציע את הסקיל הבא?</strong> קהילת <a href="https://discord.gg/cAJvEu2HNd">Chazon AI בדיסקורד</a> פתוחה לשאלות ולבקשות. אפשר גם לעקוב אחרי <a href="https://www.instagram.com/chazon.ai/">הסדרה באינסטגרם</a>.</aside>
     </main>
-    <footer><p>Chazon Assistant · מאגר משאבים פתוח</p><p>הכלים שייכים ליוצרים שלהם. הקישורים מובילים לריפו המקורי.</p><p><a href="https://www.chazon.co.il/" rel="noopener noreferrer">על חזון והעבודה שלנו ↗</a></p></footer>
+    <footer><p>Chazon Assistant · מאגר משאבים פתוח</p><p>הכלים שייכים ליוצרים שלהם. הקישורים מובילים למקורות ולמדריכים של חזון.</p><p><a href="https://www.chazon.co.il/" rel="noopener noreferrer">על חזון והעבודה שלנו ↗</a></p></footer>
   </div>
   <script type="application/json" id="verified-clip-index">{"instagram":{"https://www.instagram.com/reel/Dg0KVX7T9F-/":"rea","https://www.instagram.com/reel/Dg0e_X0Tg6b/":"rea","https://www.instagram.com/reel/Dg1t84kTTc7/":"playwright-mcp","https://www.instagram.com/reel/Dgo16SeTZuu/":"superpowers","https://www.instagram.com/reel/Dgp3OCDTX9N/":"superpowers","https://www.instagram.com/reel/DgqLz2tzmyF/":"superpowers","https://www.instagram.com/reel/Dgraz0Yziqo/":"frontend-design","https://www.instagram.com/reel/DgscAwlzzl0/":"frontend-design","https://www.instagram.com/reel/DgswnTMzGE8/":"frontend-design","https://www.instagram.com/reel/Dgt_mnHTU32/":"ui-ux-pro-max","https://www.instagram.com/reel/Dguvk2pTVLU/":"omniroute","https://www.instagram.com/reel/DgvAxNyz27s/":"ui-ux-pro-max","https://www.instagram.com/reel/DgvVXxqzKeI/":"ui-ux-pro-max","https://www.instagram.com/reel/DgwkTv6znEp/":"browser-use","https://www.instagram.com/reel/Dgx6IPvT_Ny/":"browser-use","https://www.instagram.com/reel/Dgxljx1Tzlo/":"browser-use","https://www.instagram.com/reel/DgzJI0-Tyl3/":"rea"},"tiktok":{"https://www.tiktok.com/@chazon.ai/video/7716281380149153025":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716282233488706837":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716282437818453268":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716285720289201428":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716290317728615700":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716290911054892308":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716316135280364821":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716316705395313940":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716317610287156532":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716321503574265094":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716323729160047892":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716323938007108884":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716351823350730036":"rea","https://www.tiktok.com/@chazon.ai/video/7716353991340199169":"rea","https://www.tiktok.com/@chazon.ai/video/7716356397625036052":"rea","https://www.tiktok.com/@chazon.ai/video/7717481109751074069":"playwright-mcp"},"youtube":{"https://www.youtube.com/shorts/9KMWn4N5Bso":"frontend-design","https://www.youtube.com/shorts/U2mplhd--FY":"superpowers","https://www.youtube.com/shorts/X7IL1q_tBZQ":"superpowers","https://www.youtube.com/shorts/XZvF-5Q7Evk":"rea","https://www.youtube.com/shorts/a47eF9KoPRo":"frontend-design","https://www.youtube.com/shorts/gkFeAcgP2Pk":"omniroute","https://www.youtube.com/shorts/tMRBAp9pMkk":"frontend-design","https://www.youtube.com/shorts/x8ieCMCFHqI":"superpowers"}}</script>
   <script>
@@ -183,10 +220,12 @@
     const count = document.getElementById('skill-count');
     const empty = document.getElementById('no-results');
     const commentKeywords = new Map([
-      ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers']],
+      ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers', 'remotion']],
       ['חקירה', ['rea']], ['מסלול', ['omniroute']], ['מסלןל', ['omniroute']], ['כתוביות', ['faster-whisper']],
       ['עיצוב', ['gstack-design-review']], ['מועצה', ['llm-council']], ['חיפוש', ['openhands']],
       ['מצא', ['find-skills']],
+      ['סקייל', ['find-skills-impeccable']], ['impeccable', ['find-skills-impeccable']],
+      ['מגן', ['magen-launch']], ['magen', ['magen-launch']],
       ['הרשאה', ['deno']], ['סוכנים', ['deep-agents']], ['פורמט', ['n8n-reel-format']],
       ['גרף', ['manim']], ['וידאו', ['rea-video']], ['מעקב', ['phoenix']],
       ['בדיקה', ['github-agentic-workflows']],
@@ -194,6 +233,7 @@
       ['מקומי', ['ollama-local']],
       ['סרטון', ['rea-video']], ['ניתוב', ['agents-sdk']], ['רימושן', ['remotion']],
     ]);
+    commentKeywords.set('סקי', commentKeywords.get('סקיל'));
     const normalize = value => value.normalize('NFKC').toLocaleLowerCase('he')
       .replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '')
       .replace(/["״“”]/g, '')
@@ -239,21 +279,29 @@
     }
 
     function filterSkills() {
-      const input = search.value.trim().replace(/^["״“”]+|["״“”]+$/g, '').trim();
+      const input = search.value.trim().replace(/^(?:תגיבו|כתבו|תגידו)\s+/u, '').replace(/[.!?]+$/u, '').trim().replace(/^["״“”]+|["״“”]+$/g, '').trim();
       const query = normalize(input);
       const linkSearch = /^https?:\/\//i.test(input);
       const clipCard = linkSearch ? cardByClip.get(clipKey(input)) : null;
-      const keywordIds = linkSearch ? [] : commentKeywords.get(query) || [];
+      // An exact ID from a Reel DM must win over name matches such as REA Video.
+      const exact = cards.find(card => card.id === input.toLowerCase());
+      const keywordIds = linkSearch ? [] : exact ? [exact.id] : commentKeywords.get(query) || [];
       const matchingCards = clipCard ? [clipCard] : keywordIds.map(id => document.getElementById(id)).filter(Boolean);
+      for (const a of document.querySelectorAll('.lab-picks a')) {
+        if (matchingCards.length === 1 && commentKeywords.get(a.dataset.keyword)?.includes(matchingCards[0].id)) {
+          a.setAttribute('aria-current', 'true');
+        } else a.removeAttribute('aria-current');
+      }
       const ordered = [...matchingCards, ...cards.filter(card => !matchingCards.includes(card))];
       const sharedKeyword = matchingCards.length > 1;
       let visible = 0;
       for (const card of ordered) {
         const matches = !query || matchingCards.includes(card) ||
-          (!linkSearch && !sharedKeyword && normalize(`${card.id} ${card.textContent}`).includes(query));
+          (!linkSearch && !matchingCards.length && normalize(`${card.id} ${card.textContent}`).includes(query));
         card.hidden = !matches;
         if (matches) visible += 1;
       }
+      grid.classList.toggle("single-result", visible === 1);
       grid.append(...ordered);
       const details = matchingCards.length === 1 && matchingCards[0].querySelector('details');
       if (details) details.open = true;
@@ -269,6 +317,21 @@
     search.addEventListener('input', filterSkills);
     filterSkills();
     if (search.value && !location.hash) document.getElementById('skills').scrollIntoView();
+
+    const designPrompt = document.getElementById('design-prompt');
+    const designCopy = document.getElementById('copy-design-prompt');
+    const designStatus = document.getElementById('design-copy-status');
+    designCopy.hidden = false;
+    designCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(designPrompt.value.trim());
+        designStatus.textContent = 'הבקשה הועתקה';
+      } catch {
+        designPrompt.focus();
+        designPrompt.select();
+        designStatus.textContent = 'הטקסט מסומן להעתקה ידנית';
+      }
+    });
 
     const councilPrompt = document.getElementById('council-prompt');
     const councilCopyButton = document.getElementById('copy-council-prompt');
