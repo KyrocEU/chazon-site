@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-from fractions import Fraction
 import json
 from pathlib import Path
 import subprocess
@@ -12,11 +11,13 @@ import sys
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from reel_geometry import displayed_ratio
+
 
 def measure(path: Path) -> dict:
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "V:0", "-show_entries",
-         "stream=width,height,sample_aspect_ratio:stream_side_data=rotation",
+         "stream=width,height,sample_aspect_ratio:stream_side_data=rotation:stream_tags=rotate",
          "-of", "json", str(path.resolve())],
         check=True, capture_output=True, text=True, timeout=20,
     )
@@ -24,19 +25,8 @@ def measure(path: Path) -> dict:
     if not streams:
         raise ValueError("no video stream found")
     video = streams[0]
-    width, height = video["width"], video["height"]
-    pixels = video.get("sample_aspect_ratio")
-    sample_ratio = Fraction(pixels.replace(":", "/")) if pixels not in (None, "N/A", "0:1") else Fraction(1)
-    if width <= 0 or height <= 0 or sample_ratio <= 0:
-        raise ValueError("video dimensions and sample aspect ratio must be positive")
-    display_ratio = Fraction(width, height) * sample_ratio
-    rotation = next((item["rotation"] for item in video.get("side_data_list", [])
-                     if "rotation" in item), 0)
-    if rotation % 90:
-        raise ValueError("video metadata must use right-angle rotation")
-    if rotation % 180:
-        display_ratio = 1 / display_ratio
-    return {"filename": path.name, "width": width, "height": height,
+    display_ratio, rotation = displayed_ratio(video)
+    return {"filename": path.name, "width": video["width"], "height": video["height"],
             "aspectRatio": f"{display_ratio.numerator}:{display_ratio.denominator}",
             "rotation": rotation}
 
