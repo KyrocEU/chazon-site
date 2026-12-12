@@ -63,6 +63,10 @@
     .quickstart{position:relative;margin-top:19px;padding-top:14px;border-top:1px solid var(--line);font-size:.89rem;color:#c8d0df}
     .quickstart summary{cursor:pointer;font-weight:750;color:#e6d3af}
     .quickstart p{margin:12px 0 0;font-size:.89rem}
+    .example-prompt{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1729;color:var(--text);font:inherit;font-size:1rem;line-height:1.55;resize:vertical}
+    .prompt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+    .prompt-actions button{cursor:pointer;font-family:inherit}
+    .prompt-actions button:focus-visible,.example-prompt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
     .note{margin:32px 0 76px;padding:22px 24px;border:1px solid rgba(214,183,121,.25);border-radius:18px;background:rgba(214,183,121,.055);color:#e3d8c5}
     .note strong{color:#f5e1b4}
     footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
@@ -117,7 +121,28 @@
           <article id="playwright-mcp"><span class="number">בקרוב / בדיקת אתר</span><h3>Playwright MCP</h3><p>נותנים לסוכן דפדפן כדי שיפתח דף, יקרא מה יש בו ויבדוק מה קורה כשהוא לוחץ. בדוגמה שלנו מדדנו כפתור בנייד ובדקנו אותו שוב אחרי תיקון.</p><a href="https://github.com/microsoft/playwright-mcp" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><details class="quickstart"><summary>נסו את הבדיקה בעצמכם</summary><p>תנו לסוכן את שתי גרסאות האתר ובקשו ממנו למדוד את הכפתור וללחוץ עליו בכל אחת.</p><p><a href="examples/playwright-mobile/">לתרגול עם פרומפט להעתקה ↗</a></p></details></article>
           <article id="faster-whisper"><span class="number">בקרוב / כתוביות</span><h3>faster-whisper</h3><p>הכנו טיוטת כתוביות לריל אמיתי של חזון: 13 שורות עם זמנים. לפני פרסום השווינו את המילים לתסריט ותיקנו את מה שהתמלול פספס.</p><a href="https://github.com/SYSTRAN/faster-whisper" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
           <article id="gstack-design-review"><span class="number">בקרוב / עיצוב</span><h3>gstack Design Review</h3><p>נותנים לסוכן לפתוח דף אמיתי ולבדוק מה מפריע לקריאה ולשימוש. בדקנו את המאגר הזה ברוחב טלפון ותיקנו את הכותרת שגלשה לשתי שורות.</p><a href="https://github.com/garrytan/gstack/blob/main/design-review/SKILL.md" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a></article>
-          <article id="llm-council"><span class="number">בקרוב / קבלת החלטות</span><h3>LLM Council</h3><p>חמישה יועצי AI בוחנים את אותו רעיון מזוויות שונות ועוזרים לבחור צעד ראשון. מתאים להחלטות שיש בהן כמה אפשרויות.</p><a href="https://github.com/aiwithremy/claude-skills-llm-council" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a><details class="quickstart"><summary>דוגמה שאפשר לנסות</summary><p>יש לי רעיון לעסק ואני יכול להקדיש לו שבוע. אילו הנחות עליי לבדוק, מה יכול להכשיל אותו, ומה הניסוי הראשון שכדאי לי לעשות?</p></details></article>
+          <article id="llm-council">
+            <span class="number">בקרוב / קבלת החלטות</span>
+            <h3>LLM Council</h3>
+            <p>חמישה יועצים בודקים את אותו רעיון מזוויות שונות. אחרי סקירה של תשובות היועצים, המועצה מסכמת איפה הם חלוקים ומציעה צעד ראשון.</p>
+            <a href="https://github.com/aiwithremy/claude-skills-llm-council" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a>
+            <details class="quickstart">
+              <summary>נסו את הרעיון מהפרק</summary>
+              <p>התקינו את הסקיל לפי ההוראות ב־GitHub והדביקו את השאלה ב־<bdi>Claude Code</bdi> או ב־<bdi>Cowork</bdi>. אפשר להחליף את הרעיון בטקסט לפני ההעתקה.</p>
+              <div class="prompt-actions">
+                <button class="button primary" id="copy-council-prompt" type="button" hidden>העתקת הפרומפט</button>
+                <output id="council-copy-status" for="council-prompt" role="status"></output>
+              </div>
+              <textarea class="example-prompt" id="council-prompt" rows="8" aria-label="פרומפט למועצת היועצים">הפעל את LLM Council על הרעיון הבא.
+
+אני שוקל למכור מוצר אחד דרך Shopify עם ספק מ־AliExpress. מה כדאי לבדוק לפני שאני פותח חנות או משקיע בפרסום?
+
+בקש מהיועצים לבדוק בנפרד ביקוש למוצר, איכות הספק וזמן האספקה, ועלויות כולל משלוח, עמלות והחזרות. ציין איפה הם מסכימים ואיפה חסר מידע. סיים בניסוי אחד קטן ובתנאי להחלטה אם להמשיך.
+
+כשחסר נתון, כתוב איך לבדוק אותו. צרף קישור למקור שתומך בכל טענה שבדקת.</textarea>
+              <p>בפרק המחזנו איך בודקים ביקוש למוצר, בוחרים ספק ומחשבים כמה נשאר אחרי ההוצאות.</p>
+            </details>
+          </article>
           <article id="openhands"><span class="number">בקרוב / סוכן קוד</span><h3>OpenHands Agent Canvas</h3><p>סוכן קוד בקוד פתוח שיכול לקרוא קבצים, לערוך אותם ולהריץ בדיקות. אצלנו הוא תיקן את הטיפול בקו נטוי וברווחים בחיפוש במאגר. אחרי התיקון שלו עברו 8 מתוך 9 בדיקות. תיקנו גם את הטיפול במקף עברי והגענו ל־9 מתוך 9.</p><a href="https://github.com/OpenHands/OpenHands" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><details class="quickstart"><summary>דוגמה שאפשר לנסות</summary><p>פתחו לסוכן עותק נפרד של פרויקט ובקשו: ״שחזר חיפוש שלא מוצא פריט שקיים. מצא את הקוד שאחראי לכך, תקן אותו והריץ שוב את אותן בדיקות.״</p></details></article>
           <article id="deno"><span class="number">בקרוב / הרשאות</span><h3>Deno</h3><p>מריצים סקריפט עם גישה לקבצים שבחרתם. אצלנו הוא בדק 17 כתובות במאגר כשהוא יכול לקרוא רק את קובץ הקישורים. קובץ דוגמה נוסף נשאר חסום.</p><a href="https://github.com/denoland/deno" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
           <article id="deep-agents"><span class="number">בקרוב / סוכנים</span><h3>Deep Agents</h3><p>מחלקים עבודה בין סוכנים, ואז בודקים כל תשובה מול המקור. בדוגמה שלנו תפסנו פרט שהסוכן הוסיף בלי בסיס.</p><a href="https://github.com/langchain-ai/deepagents" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a></article>
@@ -185,6 +210,24 @@
     search.addEventListener('input', filterSkills);
     filterSkills();
     if (search.value && !location.hash) document.getElementById('skills').scrollIntoView();
+
+    const councilPrompt = document.getElementById('council-prompt');
+    const councilCopyButton = document.getElementById('copy-council-prompt');
+    const councilCopyStatus = document.getElementById('council-copy-status');
+    councilCopyButton.hidden = false;
+    councilPrompt.addEventListener('input', () => {
+      councilCopyStatus.textContent = '';
+    });
+    councilCopyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(councilPrompt.value.trim());
+        councilCopyStatus.textContent = 'הפרומפט הועתק.';
+      } catch {
+        councilPrompt.focus();
+        councilPrompt.select();
+        councilCopyStatus.textContent = 'הטקסט מסומן להעתקה ידנית.';
+      }
+    });
   </script>
 </body>
 </html>
