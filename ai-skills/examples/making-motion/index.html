@@ -48,10 +48,28 @@
     figcaption { color: var(--muted); font-size: .81rem; padding: 9px 14px 12px; }
     .practice, .follow { margin-block-start: 18px; padding: 18px; background: #141e2e; }
     .hand-example { margin-block: 0 16px; }
-    .hand-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .hand-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin-inline: auto; }
     .hand-frames figure { margin: 0; min-width: 0; }
-    .hand-frames img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 78%; border-radius: 10px; }
+    .hand-stage { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 10px; background: #0b1423; }
+    .hand-stage img { display: block; width: 100%; height: auto; }
+    .hand-frames[data-timeline-ready] .hand-stage img { visibility: hidden; }
+    .hand-frames[data-timeline-ready] .hand-stage {
+      background-image: var(--frames);
+      background-size: 500% 500%;
+      background-position: var(--frame-x) var(--frame-y);
+      background-repeat: no-repeat;
+    }
+    .hand-marker {
+      position: absolute; width: 17%; aspect-ratio: 1; border: 2px solid #ffbda5;
+      border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px #0b1423b0;
+    }
+    .hand-marker[hidden], .hand-control[hidden] { display: none; }
     .hand-frames figcaption { padding-inline: 0; }
+    .hand-control { max-width: 520px; margin: 0 auto 14px; }
+    .hand-control summary { cursor: pointer; min-height: 44px; padding: 9px 0; color: var(--gold); font-weight: 700; }
+    .hand-control label { display: block; margin-top: 5px; color: var(--muted); }
+    .hand-control input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--gold); }
+    .hand-control output { display: block; min-height: 1.7em; font-weight: 700; }
     ol { margin-block: 8px 0; padding-inline-start: 1.4em; color: var(--muted); }
     li + li { margin-block-start: 9px; }
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
@@ -84,17 +102,30 @@
     <section class="practice hand-example" id="hand-gesture" aria-labelledby="hand-title">
       <h2 id="hand-title">איך תיקנו יד שחצתה את הבגד?</h2>
       <p>הזזנו את היד בין שתי תנוחות ובדקנו שוב את אותו שוט. בבדיקה ב־<bdi>Blender</bdi> היד חצתה את הגוף או הבגד ב־18 מתוך 49 פריימים לפני התיקון, ובאפס אחריו.</p>
-      <div class="hand-frames">
+      <div class="hand-frames" id="hand-frames">
         <figure>
-          <a href="hand-before.jpg"><img src="hand-before.jpg" width="540" height="960" alt="לפני התיקון, היד של חזון חוצה את קדמת הז׳קט."></a>
-          <figcaption>לפני · היד עוברת דרך הבגד</figcaption>
+          <div class="hand-stage" id="hand-before" role="img" aria-label="פריים 38 לפני התיקון, היד חוצה את קדמת הז׳קט.">
+            <img src="hand-before.jpg" width="540" height="960" alt="">
+            <span class="hand-marker" id="hand-marker" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>לפני התיקון</figcaption>
         </figure>
         <figure>
-          <a href="hand-after.jpg"><img src="hand-after.jpg" width="540" height="960" alt="אחרי התיקון, היד מונחת על השולחן לפני הגוף."></a>
-          <figcaption>אחרי · היד מגיעה לשולחן</figcaption>
+          <div class="hand-stage" id="hand-after" role="img" aria-label="פריים 38 אחרי התיקון, היד מגיעה אל השולחן.">
+            <img src="hand-after.jpg" width="540" height="960" alt="">
+          </div>
+          <figcaption>אחרי התיקון</figcaption>
         </figure>
       </div>
-      <p>אותו פריים, אותה מצלמה. לחצו על אחת התמונות לפריים המלא.</p>
+      <details class="hand-control" id="hand-control" hidden>
+        <summary>השוו 25 פריימים מהשוט</summary>
+        <p>גררו את המחוון. הטבעת מסמנת את מקום החפיפה שנמדדה לפני התיקון.</p>
+        <label for="hand-frame">מספר הפריים</label>
+        <input id="hand-frame" type="range" dir="ltr" min="25" max="49" value="38" disabled>
+        <output id="hand-result" for="hand-frame" aria-live="polite">פריים 38 · לפני: היד חוצה את הבגד. אחרי: אין חפיפה.</output>
+      </details>
+      <p>אותו פריים, אותה מצלמה. <a href="hand-before.jpg">פריים 38 לפני התיקון</a> · <a href="hand-after.jpg">אחרי התיקון</a></p>
+      <p><a href="https://github.com/EL4CTEO/blender-skills">לסקילים של <bdi>Blender</bdi> שבהם השתמשנו ↗</a></p>
     </section>
 
     <div class="steps">
@@ -146,5 +177,6 @@
       <p>ניסיתם תנועה משלכם? <a href="https://discord.gg/cAJvEu2HNd">שתפו בקהילת חזון</a> ובקשו משוב.</p>
     </section>
   </main>
+  <script type="module" src="hand-timeline.js"></script>
 </body>
 </html>
