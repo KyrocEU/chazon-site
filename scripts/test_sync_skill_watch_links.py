@@ -20,12 +20,14 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d6-morning,instagram,scheduled,,https://www.instagram.com/reel/Old/\n"
                 "d7-morning,instagram,published_verified,2026-12-13T09:00:00+02:00,https://www.instagram.com/reel/Morning/\n"
                 "d7-evening,instagram,published_verified,2026-12-13T18:30:00+02:00,https://www.instagram.com/reel/Council/\n"
+                "d7-night,instagram,published_verified,2026-12-13T21:30:00+02:00,https://www.instagram.com/reel/OpenHands/\n"
                 "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n",
                 encoding="utf-8")
             links = syncer.verified_links(ledger)
             self.assertEqual(links, {
                 "gstack-design-review": "https://www.instagram.com/reel/Morning/",
                 "llm-council": "https://www.instagram.com/reel/Council/",
+                "openhands": "https://www.instagram.com/reel/OpenHands/",
                 "deep-agents": "https://www.instagram.com/reel/Real/",
             })
 
@@ -46,7 +48,7 @@ class SkillWatchSyncTests(unittest.TestCase):
             ledger = Path(directory) / "posts.csv"
             ledger.write_text(
                 "content_id,platform,schedule_status,published_at,post_url\n"
-                "d7-night,instagram,published_verified,2026-12-13T21:30:00+02:00,https://www.instagram.com/reel/Real/\n",
+                "d11-night,instagram,published_verified,2026-12-17T21:30:00+02:00,https://www.instagram.com/reel/Real/\n",
                 encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "lacks a selected skill card"):
                 syncer.verified_links(ledger)
