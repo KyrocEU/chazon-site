@@ -29,7 +29,8 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d9-night,instagram,published_verified,2026-12-15T21:30:00+02:00,https://www.instagram.com/reel/Phoenix/\n"
                 "d10-morning,instagram,published_verified,2026-12-16T09:00:00+02:00,https://www.instagram.com/reel/Workflow/\n"
                 "d10-evening,instagram,published_verified,2026-12-16T18:30:00+02:00,https://www.instagram.com/reel/Handoff/\n"
-                "d10-night,instagram,published_verified,2026-12-16T21:30:00+02:00,https://www.instagram.com/reel/Blender/\n",
+                "d10-night,instagram,published_verified,2026-12-16T21:30:00+02:00,https://www.instagram.com/reel/Blender/\n"
+                "d11-morning,instagram,published_verified,2026-12-17T09:00:00+02:00,https://www.instagram.com/reel/Ollama/\n",
                 encoding="utf-8")
             links = syncer.verified_links(ledger)
             self.assertEqual(links, {
@@ -45,6 +46,7 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "github-agentic-workflows": "https://www.instagram.com/reel/Workflow/",
                 "agents-sdk": "https://www.instagram.com/reel/Handoff/",
                 "blender-skills": "https://www.instagram.com/reel/Blender/",
+                "ollama-local": "https://www.instagram.com/reel/Ollama/",
             })
 
     def test_verified_release_replaces_coming_soon_and_is_idempotent(self):
