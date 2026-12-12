@@ -1,0 +1,55 @@
+{
+  "episodes": {
+    "example-01": {
+      "skillUrl": "https://github.com/obra/superpowers"
+    },
+    "example-02": {
+      "skillUrl": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+    },
+    "example-03": {
+      "skillUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    "example-04": {
+      "skillUrl": "https://github.com/browser-use/browser-use"
+    },
+    "example-05": {
+      "skillUrl": "https://github.com/remotion-dev/skills"
+    },
+    "example-06": {
+      "skillUrl": "https://github.com/morluto/rea"
+    },
+    "example-07": {
+      "skillUrl": "https://github.com/microsoft/playwright-mcp"
+    },
+    "example-08": {
+      "skillUrl": "https://github.com/garrytan/gstack/blob/main/design-review/SKILL.md"
+    },
+    "example-09": {
+      "skillUrl": "https://github.com/aiwithremy/claude-skills-llm-council"
+    },
+    "example-10": {
+      "skillUrl": "https://github.com/OpenHands/OpenHands"
+    },
+    "example-11": {
+      "skillUrl": "https://github.com/langchain-ai/deepagents"
+    },
+    "chazon-day-008-n8n-reel-check": {
+      "skillUrl": "https://github.com/KyrocEU/chazon-site/tree/gh-pages/ai-skills/examples/n8n-reel-format"
+    },
+    "example-13": {
+      "skillUrl": "https://github.com/JuneYaooo/rea-video"
+    },
+    "example-14": {
+      "skillUrl": "https://github.com/JuneYaooo/rea-video"
+    },
+    "example-15": {
+      "skillUrl": "https://github.com/openai/openai-agents-python"
+    },
+    "example-16": {
+      "skillUrl": "https://github.com/EL4CTEO/blender-skills"
+    },
+    "example-17": {
+      "skillUrl": "https://github.com/cheaper-inference/OmniRoute"
+    }
+  }
+}
