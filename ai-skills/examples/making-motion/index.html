@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101c">
+  <meta name="description" content="איך חזון מנפישה דמות ב־Blender ומחברת שוטים, קול וכתוביות ב־Remotion. פריימים מסדרת 3D Lab ותרגיל ראשון בעברית.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>איך נותנים תנועה לדמות? | Chazon 3D Lab</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-display: swap;
+      font-weight: 300 900;
+    }
+    :root { color-scheme: dark; --ink: #f9f4eb; --muted: #c3ccdc; --gold: #e9c98e; --line: #31415a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 18% 0%, #263649, transparent 34rem), #0a101c;
+      color: var(--ink);
+      font: 1rem/1.65 Rubik, system-ui, sans-serif;
+    }
+    main { width: min(880px, calc(100% - 32px)); margin-inline: auto; padding-block: 20px 44px; }
+    a { color: var(--gold); text-underline-offset: .23em; overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; }
+    header { margin-block: 22px 30px; }
+    h1, h2, h3, p { margin-block-start: 0; }
+    h1 { font-size: clamp(2.1rem, 7vw, 4.2rem); line-height: 1.06; margin-block-end: 13px; }
+    h2 { font-size: clamp(1.25rem, 4vw, 1.65rem); line-height: 1.2; margin-block-end: 9px; }
+    h3 { font-size: 1rem; margin-block-end: 5px; }
+    p { color: var(--muted); margin-block-end: 10px; }
+    .eyebrow { color: var(--gold); font-size: .82rem; font-weight: 700; letter-spacing: .06em; }
+    .lead { max-width: 46ch; }
+    .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .step, .practice, .follow { border: 1px solid var(--line); border-radius: 17px; }
+    .step { overflow: hidden; background: #131d2d; display: flex; flex-direction: column; }
+    .copy { padding: 16px 14px 8px; }
+    .step p { font-size: .93rem; }
+    .step figure { margin: auto 0 0; }
+    .step figure a { display: block; }
+    .step figure a:focus-visible { outline-offset: -4px; }
+    .step img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0b1423; }
+    figcaption { color: var(--muted); font-size: .81rem; padding: 9px 14px 12px; }
+    .practice, .follow { margin-block-start: 18px; padding: 18px; background: #141e2e; }
+    ol { margin-block: 8px 0; padding-inline-start: 1.4em; color: var(--muted); }
+    li + li { margin-block-start: 9px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+    .links a { display: inline-flex; align-items: center; gap: .28em; min-height: 44px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 10px; }
+    .follow { background: #1b2431; }
+    .follow .links a { background: var(--gold); color: #201b15; font-weight: 700; }
+    @media (max-width: 350px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 720px) {
+      main { padding-block-start: 34px; }
+      .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); }
+      .step figure { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=making-motion#skills">← חזרה למאגר הסקילים</a>
+    <header>
+      <p class="eyebrow"><bdi>CHAZON 3D LAB</bdi></p>
+      <h1>איך נותנים תנועה לדמות?</h1>
+      <p class="lead">שאלתם איך יוצרים סרטונים כאלה. הנה שני שלבים מהעבודה שלנו על 3D Lab, ותרגיל שאפשר לנסות על סצנה משלכם.</p>
+    </header>
+
+    <div class="steps">
+      <section class="step" aria-labelledby="blender-title">
+        <div class="copy">
+          <h2 id="blender-title"><bdi>Blender</bdi></h2>
+          <h3>דמות ומצלמה</h3>
+          <p>מעמידים את הדמות בחדר ומסמנים איפה היד והמצלמה יהיו בתחילת התנועה ובסופה. בודקים את הפריימים שבאמצע כדי לראות אם היד חוצה את המסך או את הגוף.</p>
+        </div>
+        <figure>
+          <a href="camera-test.webp"><img src="camera-test.webp" width="540" height="960" alt="דמות חזון ליד מחשב על שולחן, עם חלון ותאורה כחולה ברקע."></a>
+          <figcaption>פריים מניסוי מצלמה של חזון</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" aria-labelledby="remotion-title">
+        <div class="copy">
+          <h2 id="remotion-title"><bdi>Remotion</bdi></h2>
+          <h3>קול וכתוביות</h3>
+          <p>מחברים את השוטים להקלטה. מתזמנים את הכתובית לפי המילים שנאמרות ומשאירים מספיק זמן להבין את מה שקורה על המסך.</p>
+        </div>
+        <figure>
+          <a href="caption-example.webp"><img src="caption-example.webp" width="540" height="960" alt="פריים מפרק OmniRoute עם תרשים מעבר בין ספקים וכתובית עברית בתחתית."></a>
+          <figcaption>פריים מעותק העריכה של פרק <bdi>OmniRoute</bdi></figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">תרגיל ראשון של שלוש שניות</h2>
+      <ol>
+        <li>בחרו דמות או חפץ והעמידו מצלמה אנכית. קבעו תנוחה בתחילת השוט ובסופו, ואז בדקו איך התנועה נראית באמצע.</li>
+        <li>הקליטו משפט קצר וחברו אליו כתובית אחת. שימו את הפעולה על המילה שמסבירה מה קרה.</li>
+        <li>צפו בנייד פעם אחת עם קול ופעם אחת בלעדיו. בדקו שהפעולה מובנת ושהכתובית קריאה.</li>
+      </ol>
+      <div class="links">
+        <a href="https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html">הדרכת קיפריימים של <bdi>Blender</bdi><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/remotion-dev/skills">הסקילים של <bdi>Remotion</bdi><span aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/shorts/gkFeAcgP2Pk">לפרק המלא של חזון ↗</a>
+      </div>
+    </section>
+
+    <section class="follow" aria-labelledby="follow-title">
+      <h2 id="follow-title">לסרטוני הסקילים הבאים</h2>
+      <div class="links">
+        <a href="https://www.instagram.com/chazon.ai/">לעקוב אחרי <bdi>@chazon.ai</bdi><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
