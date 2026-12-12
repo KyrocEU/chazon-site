@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a101c">
+  <meta name="description" content="שלושה סוכנים בדקו ריל של חזון. ראו מה כל אחד קיבל, מה הוא החזיר ואיך בדקנו את הפתיח מול הווידאו.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/deep-agents/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>מה שלושת הסוכנים מצאו בריל של חזון? | Deep Agents</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-display: swap;
+      font-weight: 300 900;
+    }
+    :root { color-scheme: dark; --ink: #f9f4eb; --muted: #c2cbdb; --gold: #ebcc93; --line: #36445a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 85% 0%, #2c2a35, transparent 37rem), #0a101c;
+      color: var(--ink);
+      font: 1rem/1.6 Rubik, system-ui, sans-serif;
+    }
+    main { width: min(880px, calc(100% - 32px)); margin-inline: auto; padding-block: 17px 42px; }
+    a { color: var(--gold); text-underline-offset: .22em; overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; }
+    header { margin-block: 18px 25px; }
+    h1, h2, p, dl, dd, figure { margin-block-start: 0; }
+    h1 { font-size: clamp(2.25rem, 8vw, 4.3rem); line-height: 1.06; margin-block-end: 14px; max-width: 15ch; }
+    h2 { font-size: 1.42rem; line-height: 1.22; margin-block-end: 12px; }
+    p, dd, li, figcaption { color: var(--muted); }
+    .eyebrow { color: var(--gold); font-size: .82rem; font-weight: 750; letter-spacing: .05em; }
+    .lead { max-width: 52ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; margin-block-start: 14px; }
+    .links a {
+      display: inline-flex; min-height: 44px; align-items: center; gap: .3em;
+      padding: 6px 11px; border: 1px solid var(--line); border-radius: 9px;
+    }
+    .primary { background: var(--gold); color: #211c16; font-weight: 750; }
+    .analysis { display: grid; gap: 13px; align-items: start; }
+    .proof, .practice, details { border: 1px solid var(--line); border-radius: 14px; background: #131d2d; }
+    .proof { margin: 0; padding: 14px; }
+    .proof a { display: block; }
+    .proof img { width: 100%; height: auto; display: block; border-radius: 9px; }
+    .proof figcaption { font-size: .84rem; padding-block-start: 8px; }
+    .role-list { display: grid; gap: 8px; }
+    summary {
+      min-height: 46px; padding: 10px 13px; font-weight: 750; cursor: pointer;
+    }
+    summary::marker { color: var(--gold); }
+    .role-body { padding: 0 14px 14px; }
+    dl { margin-block-end: 0; }
+    dt { padding-block-start: 7px; color: var(--gold); font-size: .84rem; font-weight: 750; }
+    dd { margin-inline-start: 0; margin-block-end: 8px; }
+    .decision { color: #f5dda8; font-weight: 700; }
+    .practice { margin-block-start: 20px; padding: 16px; }
+    .practice ol { padding-inline-start: 1.45rem; margin-block-end: 0; }
+    .practice li + li { margin-block-start: 8px; }
+    footer { margin-block-start: 22px; }
+    @media (min-width: 600px) {
+      .analysis { grid-template-columns: minmax(0, 1fr) 210px; }
+    }
+    @media (max-width: 599px) {
+      .proof { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) 112px; gap: 12px; }
+      .proof figcaption { padding: 0; }
+      .proof a { grid-column: 2; grid-row: 1; }
+      .proof figcaption { grid-column: 1; grid-row: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=deep-agents#skills">← חזרה למאגר הסקילים</a>
+    <header>
+      <p class="eyebrow"><bdi>DEEP AGENTS</bdi> · בדיקת פתיח לריל</p>
+      <h1>שלושה סוכנים בדקו ריל אחד. איזה פתיח נפסל?</h1>
+      <p class="lead">נתנו לכל סוכן משימה ומקור משלו. אחד קיבל תיאור של קטע מהסרטון, אחד קיבל נתונים מדוח הווידאו ואחד קיבל טיוטת קריינות. זה מה שחזר מהרצה מקומית של חזון.</p>
+      <div class="links">
+        <a class="primary" href="https://github.com/langchain-ai/deepagents">לריפו המקורי ב־GitHub ↗</a>
+        <a href="#roles">להשוואת התשובות ↓</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="roles">
+      <h2 id="roles">מה כל סוכן ראה ומה הוא החזיר</h2>
+      <div class="analysis">
+        <div class="role-list">
+          <details name="agent-roles" open>
+            <summary>עורך הפתיח · ההצעה שפסלנו</summary>
+            <div class="role-body">
+              <dl>
+                <dt>קיבל</dt>
+                <dd>תיאור של הפתיחה ושל איור הדינוזאור שנכנס למסך.</dd>
+                <dt>החזיר</dt>
+                <dd>״האם אפשר לבנות משחק מורכב כזה?״</dd>
+                <dt>החלטת העריכה</dt>
+                <dd class="decision">הורדנו את הפתיח. ראינו איור של משחק, והמקור לא ביסס את ההבטחה על משחק מורכב.</dd>
+              </dl>
+            </div>
+          </details>
+          <details name="agent-roles">
+            <summary>בודק המקור · המספרים ששמרנו</summary>
+            <div class="role-body">
+              <dl>
+                <dt>קיבל</dt>
+                <dd>ערכים מתוך דוח REA Video על סרטון המקור.</dd>
+                <dt>החזיר</dt>
+                <dd>שוט רציף אחד של 47.467 שניות, עם אפס חיתוכים.</dd>
+                <dt>החלטת העריכה</dt>
+                <dd class="decision">שמרנו את הנתונים. בדקנו את הערכים מול הדוח ואת הרצף מול הווידאו.</dd>
+              </dl>
+            </div>
+          </details>
+          <details name="agent-roles">
+            <summary>עורך השפה · התיקון שנשאר בידיים שלנו</summary>
+            <div class="role-body">
+              <dl>
+                <dt>קיבל</dt>
+                <dd>טיוטת קריינות בעברית.</dd>
+                <dt>החזיר</dt>
+                <dd>ניסוח פשוט יותר, עם המשפט ״הסרטון הזה נקי לחלוטין מעריכות״.</dd>
+                <dt>החלטת העריכה</dt>
+                <dd class="decision">כתבנו ״אפס חיתוכים״. עדיין הוספנו תנועה, קריינות וכתוביות בעריכה.</dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+
+        <figure class="proof">
+          <a href="rea-frame.webp"><img src="rea-frame.webp" width="540" height="960" alt="פריים מפרק REA של חזון. באיור המשחק מופיעים דינוזאור וקקטוס לצד דמות המנחה."></a>
+          <figcaption>פריים מהסרטון שהסוכנים קיבלו עליו נתונים. אפשר לצפות ברצף המלא בפרק REA.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="practice" aria-labelledby="exercise">
+      <h2 id="exercise">נסו על סרטון משלכם</h2>
+      <ol>
+        <li>תנו לעורך הפתיח שני רגעים אמיתיים מהסרטון. בקשו משפט פתיחה אחד והפניה לרגע שעליו הוא מבוסס.</li>
+        <li>תנו לבודק את הווידאו או הדוח. בקשו שיסמן מילה שאין לה ראיה. אם אין חומר שמאפשר לבדוק, שיכתוב ״לא ידוע״.</li>
+        <li>בקשו מעורך השפה לפשט את המשפט אחרי הבדיקה. צפו בקטע שאליו הפנה הבודק לפני שאתם משתמשים בו.</li>
+      </ol>
+      <div class="links">
+        <a href="https://docs.langchain.com/oss/python/deepagents/subagents">להגדרת סוכנים ב־Deep Agents ↗</a>
+        <a href="https://www.youtube.com/shorts/XZvF-5Q7Evk">לצפייה בפרק REA של חזון ↗</a>
+      </div>
+    </section>
+    <footer><a href="https://www.instagram.com/chazon.ai/">לעוד הדגמות סקילים באינסטגרם של חזון ↗</a></footer>
+  </main>
+</body>
+</html>
