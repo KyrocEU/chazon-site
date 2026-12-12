@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="אותה מילת תגובה הובילה לשני קישורים. התנסו בשיטת Grilling עם בדיקה אמיתית של חזון ובקשה להעתקה לפרויקט שלכם.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/grilling/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>איזה קישור שולחים? | Grilling · חזון</title>
+  <style>
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-block: 10px; }
+    summary { padding: 13px 16px; cursor: pointer; font-weight: 700; }
+    details > p { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .prompt { padding: 13px 16px; border-inline-start: 2px solid var(--gold); margin: 14px 0; background: var(--background); }
+    .prompt p:first-child { margin-block-start: 0; }
+    .prompt p:last-child { margin-block-end: 0; }
+    .prompt-actions { margin-block: 12px; }
+    .prompt-actions output { display: block; margin-block-start: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../?q=grilling#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>אותה תגובה. <em>איזה קישור שולחים?</em></h1>
+    <p class="intro">שני רילים של חזון מבקשים לכתוב ״סקיל״. <bdi>Grilling</bdi> עוזר למצוא את השאלה שכדאי לסגור לפני שבונים את האוטומציה. כאן השאלה היא מאיזה ריל הגיעה התגובה.</p>
+
+    <section aria-labelledby="try">
+      <h2 id="try">נחשו מה המערכת תחזיר</h2>
+      <p>בחרו מקרה כדי לראות את התוצאה של הבדיקה המקומית.</p>
+      <details name="comment-preview">
+        <summary>״סקיל״ בריל על <bdi>Superpowers</bdi></summary>
+        <p>המערכת בחרה את <a href="../../?q=superpowers#skills">הקישור של <bdi>Superpowers</bdi></a>, הסקיל שהוצג ב<a href="https://www.instagram.com/reel/Dgo16SeTZuu/">ריל המקורי</a>.</p>
+      </details>
+      <details name="comment-preview">
+        <summary>״סקיל״ בריל על <bdi>Playwright MCP</bdi></summary>
+        <p>אותה מילה הובילה ל<a href="../../?q=playwright-mcp#skills">קישור של <bdi>Playwright MCP</bdi></a>. <a href="https://www.instagram.com/reel/Dg1t84kTTc7/">צפו בריל המקורי</a>.</p>
+      </details>
+      <details name="comment-preview">
+        <summary>״מהירות״ בריל על <bdi>Playwright MCP</bdi></summary>
+        <p>הבדיקה זיהתה שהמילה שייכת לפרק אחר והחזירה ״אין התאמה״.</p>
+      </details>
+      <p class="fine">שלוש הבקשות הוזנו לתצוגה המקדימה של מערכת המענה של חזון ב־12 בדצמבר. הרילים אמיתיים, והתגובות בתרגיל הן דוגמאות. הבדיקה לא שלחה הודעות.</p>
+    </section>
+
+    <section class="comparison" aria-labelledby="practice">
+      <h2 id="practice">נסו על רעיון שלכם</h2>
+      <p>התקינו את <bdi>Grilling</bdi> לפי הריפו המקורי, ואז הדביקו את הבקשה הזו עם תיאור קצר של מה שאתם רוצים לבנות.</p>
+      <div class="prompt" id="prompt">
+        <p>השתמש ב־Grilling כדי לבדוק את התהליך שאני רוצה לבנות.</p>
+        <p>בדוק בתיעוד או בקוד את העובדות שכבר אפשר לברר. שאל קודם איזו החלטה חייבים לקבל כדי שהפעולה תגיע לאדם הנכון ותיתן לו את התוצאה הנכונה. בכל שאלה תן תשובה מומלצת ודוגמה שבה היא משנה את מה שהמערכת עושה.</p>
+        <p>בסוף סכם מה נכנס לתהליך, מה יוצא ממנו ומה צריך לקרות כשהמידע הדרוש חסר. חכה לאישור שלי לפני שאתה מפעיל את התהליך.</p>
+      </div>
+      <div class="prompt-actions" hidden>
+        <button type="button" id="copy-prompt">העתקת הבקשה</button>
+        <output id="copy-status" for="copy-prompt" role="status"></output>
+      </div>
+      <div class="sources">
+        <a class="primary" href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">לסקיל המקורי ב־GitHub ↗</a>
+        <a href="https://github.com/mattpocock/skills#installation-30-second-setup">להוראות ההתקנה ↗</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const copyButton = document.getElementById('copy-prompt');
+    const copyStatus = document.getElementById('copy-status');
+    if (navigator.clipboard?.writeText) {
+      copyButton.parentElement.hidden = false;
+      copyButton.addEventListener('click', async () => {
+        try {
+          const paragraphs = document.querySelectorAll('#prompt p');
+          await navigator.clipboard.writeText(Array.from(paragraphs, paragraph => paragraph.textContent).join('\n\n'));
+          copyStatus.textContent = 'הבקשה הועתקה';
+        } catch {
+          copyStatus.textContent = 'אפשר לסמן ולהעתיק את הטקסט למעלה.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
