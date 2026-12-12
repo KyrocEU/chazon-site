@@ -41,9 +41,8 @@
     .button.primary:hover{background:#e6ca94}
     .button.follow{border-color:rgba(145,202,255,.58);background:rgba(91,160,235,.14);color:#e7f3ff}
     .button.follow:hover{border-color:#91caff;background:rgba(91,160,235,.22)}
-    .intro{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .intro{margin-bottom:18px}
     h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
-    .intro p{color:var(--muted);margin:0;font-size:.86rem}
     .find{display:flex;align-items:center;gap:14px;margin:0 0 20px}
     .find label{font-weight:750;white-space:nowrap;color:#ead7b5}
     .find input{width:min(100%,490px);min-height:48px;padding:0 16px;border:1px solid rgba(226,233,248,.28);border-radius:13px;background:#152032;color:var(--text);font:inherit}
@@ -68,7 +67,26 @@
     .note strong{color:#f5e1b4}
     footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.8rem}
     footer a{text-underline-offset:4px}
-    @media(max-width:650px){header{padding:16px 0;gap:12px}.brand{font-size:.86rem;gap:8px}.brand img{width:36px;height:36px}.toplink{font-size:.78rem;white-space:nowrap}.toplink-desktop{display:none}.toplink-mobile{display:inline}.hero{padding:59px 0 48px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .follow{grid-column:1/-1}.grid{grid-template-columns:1fr}article{min-height:190px}.intro{display:block}.intro p{margin-top:8px}.find{display:block}.find input{display:block;width:100%;margin-top:8px}footer{display:block}footer p{margin:0 0 9px}}
+    @media(max-width:650px){
+      header{padding:16px 0;gap:12px}
+      .brand{font-size:.86rem;gap:8px}
+      .brand img{width:36px;height:36px}
+      .toplink{font-size:.78rem;white-space:nowrap}
+      .toplink-desktop{display:none}
+      .toplink-mobile{display:inline}
+      .hero{padding:26px 0 20px}
+      .hero h1{font-size:clamp(2.26rem,9vw,2.65rem);margin:12px 0 14px}
+      .hero-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+      .hero-actions .button{padding-inline:10px}
+      .hero-actions .follow{grid-column:1/-1}
+      .grid{grid-template-columns:1fr}
+      article{min-height:190px}
+      .intro{margin-bottom:12px}
+      .find{display:block}
+      .find input{display:block;width:100%;margin-top:8px}
+      footer{display:block}
+      footer p{margin:0 0 9px}
+    }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
   </style>
 </head>
@@ -81,12 +99,12 @@
     <main>
       <section class="hero">
         <div class="eyebrow">AI SKILLS / OPEN SOURCE</div>
-        <h1>ראיתם סקיל בסרטון?<br><span>הנה המקור.</span></h1>
-        <p class="lede">קישורים ישירים לריפו של הכלים בסדרה, כולל פרקים שבדרך. פותחים, בודקים ומנסים בקצב שלכם. אין הרשמה כדי לקבל את הקישור.</p>
-        <div class="hero-actions"><a class="button primary" href="#skills">לכל הסקילים ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">להצטרפות לקהילה ↗</a><a class="button follow" href="https://www.instagram.com/chazon.ai/">לעקוב אחרי הפרק הבא באינסטגרם ↗</a></div>
+        <h1>ראיתם סקיל?<br><span>הנה המקור.</span></h1>
+        <p class="lede">כלים מהפרקים של חזון, עם קישורים ישירים ל־GitHub.</p>
+        <div class="hero-actions"><a class="button primary" href="#skills">לחיפוש סקיל ↓</a><a class="button" href="https://discord.gg/cAJvEu2HNd">לקהילה בדיסקורד ↗</a><a class="button follow" href="https://www.instagram.com/chazon.ai/">לעקוב באינסטגרם ↗</a></div>
       </section>
       <section id="skills" aria-labelledby="skills-title">
-        <div class="intro"><h2 id="skills-title">הסקילים בסדרה</h2><p>קישור ישיר ליוצרים המקוריים ב־GitHub</p></div>
+        <h2 class="intro" id="skills-title">הסקילים בסדרה</h2>
         <div class="find"><label for="skill-search">מחפשים סקיל?</label><input id="skill-search" type="search" placeholder="שם הכלי או מילת התגובה" autocomplete="off"></div>
         <p class="find-count" id="skill-count" role="status" aria-live="polite"></p>
         <div class="grid" id="skill-grid">
@@ -123,31 +141,38 @@
     const count = document.getElementById('skill-count');
     const empty = document.getElementById('no-results');
     const commentKeywords = new Map([
-      ['חקירה', 'rea'], ['מסלול', 'omniroute'], ['כתוביות', 'faster-whisper'],
-      ['עיצוב', 'gstack-design-review'], ['מועצה', 'llm-council'], ['חיפוש', 'openhands'],
-      ['הרשאה', 'deno'], ['סוכנים', 'deep-agents'], ['פורמט', 'n8n-reel-format'],
-      ['גרף', 'manim'], ['וידאו', 'rea-video'], ['מעקב', 'phoenix'],
-      ['סרטון', 'rea-video'], ['ניתוב', 'agents-sdk'], ['רימושן', 'remotion'],
+      ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers']],
+      ['חקירה', ['rea']], ['מסלול', ['omniroute']], ['כתוביות', ['faster-whisper']],
+      ['עיצוב', ['gstack-design-review']], ['מועצה', ['llm-council']], ['חיפוש', ['openhands']],
+      ['הרשאה', ['deno']], ['סוכנים', ['deep-agents']], ['פורמט', ['n8n-reel-format']],
+      ['גרף', ['manim']], ['וידאו', ['rea-video']], ['מעקב', ['phoenix']],
+      ['סרטון', ['rea-video']], ['ניתוב', ['agents-sdk']], ['רימושן', ['remotion']],
     ]);
     const normalize = value => value.normalize('NFKC').toLocaleLowerCase('he')
       .replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '')
+      .replace(/["״“”]/g, '')
       .replace(/[-/\u05BE]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
     function filterSkills() {
       const query = normalize(search.value);
-      const requestedTool = cards.find(card => card.id === commentKeywords.get(query));
-      const ordered = requestedTool ? [requestedTool, ...cards.filter(card => card !== requestedTool)] : cards;
+      const keywordIds = commentKeywords.get(query) || [];
+      const keywordCards = keywordIds.map(id => document.getElementById(id)).filter(Boolean);
+      const ordered = [...keywordCards, ...cards.filter(card => !keywordCards.includes(card))];
+      const sharedKeyword = keywordCards.length > 1;
       let visible = 0;
       for (const card of ordered) {
-        const matches = !query || card === requestedTool || normalize(`${card.id} ${card.textContent}`).includes(query);
+        const matches = !query || keywordCards.includes(card) ||
+          (!sharedKeyword && normalize(`${card.id} ${card.textContent}`).includes(query));
         card.hidden = !matches;
         if (matches) visible += 1;
       }
       grid.append(...ordered);
-      const details = requestedTool?.querySelector('details');
+      const details = keywordCards.length === 1 && keywordCards[0].querySelector('details');
       if (details) details.open = true;
-      count.textContent = `מוצגים ${visible} מתוך ${cards.length} סקילים`;
+      count.textContent = sharedKeyword
+        ? 'כמה פרקים השתמשו באותה מילה. בחרו את הכלי מהסרטון שלכם.'
+        : `מוצגים ${visible} מתוך ${cards.length} סקילים`;
       empty.hidden = visible !== 0;
     }
     search.value = new URLSearchParams(location.search).get('q') || '';
