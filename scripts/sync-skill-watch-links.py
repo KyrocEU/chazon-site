@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Add verified Chazon Instagram Reel links to the public skills page.
 
-The input is the local Chazon post ledger. A scheduled URL is never enough:
-only rows marked published_verified may change the public page.
+The local Chazon post ledger must confirm that the Reel was seen live.
+An exact publication time is optional for verified public Reels.
 """
 
 from __future__ import annotations
@@ -52,12 +52,16 @@ def verified_links(ledger: Path) -> dict[str, str]:
     found: dict[str, str] = {}
     with ledger.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            if row.get("platform") != "instagram" or row.get("schedule_status") != "published_verified":
+            status = row.get("schedule_status")
+            if row.get("platform") != "instagram" or status not in (
+                    "published_verified", "published_verified_time_unknown"):
                 continue
             match = re.fullmatch(r"(d[1-9]\d*)-(morning|evening|night)",
                                  row.get("content_id", ""))
             url = row.get("post_url", "")
-            if not match or not row.get("published_at") or not reel_url(url):
+            if not match or not reel_url(url):
+                continue
+            if status == "published_verified" and not row.get("published_at"):
                 continue
             card = CARD_BY_SLOT.get(match.group(), CARD_BY_DAY.get(match.group(1)))
             if not card:

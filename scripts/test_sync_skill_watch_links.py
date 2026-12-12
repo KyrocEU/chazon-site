@@ -59,6 +59,19 @@ class SkillWatchSyncTests(unittest.TestCase):
         self.assertEqual(again, updated)
         self.assertEqual(added_again, [])
 
+    def test_public_reel_can_be_linked_without_exact_publication_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "posts.csv"
+            ledger.write_text(
+                "content_id,platform,schedule_status,published_at,post_url\n"
+                "d6-morning,instagram,scheduled,,https://www.instagram.com/reel/Pending/\n"
+                "d6-evening,instagram,published_verified_time_unknown,,https://www.instagram.com/reel/Observed/\n"
+                "d8-morning,instagram,published_verified,,https://www.instagram.com/reel/Incomplete/\n",
+                encoding="utf-8")
+            self.assertEqual(syncer.verified_links(ledger), {
+                "playwright-mcp": "https://www.instagram.com/reel/Observed/",
+            })
+
     def test_unselected_day_is_not_silently_omitted(self):
         with tempfile.TemporaryDirectory() as directory:
             ledger = Path(directory) / "posts.csv"
