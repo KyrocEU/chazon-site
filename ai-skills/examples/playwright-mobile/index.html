@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-version="before">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="תרגול בעברית ל־Playwright MCP. פתחו שתי גרסאות של דף לדוגמה ובדקו איך כפתור עובד בנייד.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/playwright-mobile/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>בדיקת כפתור בנייד עם Playwright MCP | Chazon Assistant</title>
+  <script>
+    if (new URLSearchParams(location.search).get("mode") === "after") {
+      document.documentElement.dataset.version = "after";
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-display: swap;
+      font-weight: 300 900;
+    }
+    :root {
+      color-scheme: dark;
+      --text: #f7f5ef;
+      --muted: #b3bdd0;
+      --gold: #e1c48c;
+      --line: #2b3a53;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse 80% 330px at 50% 0, #1b3151, transparent), #090e1b;
+      font: 400 1rem/1.55 Rubik, system-ui, sans-serif;
+    }
+    main { width: min(100% - 36px, 640px); margin: 0 auto; padding: 20px 0 40px; }
+    a { color: var(--gold); text-underline-offset: .22em; }
+    a:focus-visible, button:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .back { display: inline-flex; align-items: center; min-height: 44px; }
+    h1 { margin: .25em 0 .15em; font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.1; }
+    h2 { margin: 0; font-size: 1.2rem; }
+    p { margin: .65em 0; color: var(--muted); }
+    section { margin-top: 24px; }
+    .versions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #16233a;
+      color: var(--text);
+      font: inherit;
+      font-weight: 620;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    [data-version="before"] #before-link, [data-version="after"] #after-link, .copy {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #21170b;
+    }
+    .demo {
+      margin-top: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #0e192b;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    #addRecipe {
+      border: 1px solid #8bbcff;
+      background: #1654a4;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+    [data-version="before"] #addRecipe {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      padding: 0;
+      border-radius: 5px;
+      line-height: 16px;
+    }
+    [data-version="before"] .button-label { display: none; }
+    [data-version="after"] #addRecipe {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 138px;
+      min-height: 48px;
+      padding: 0 10px;
+      border-radius: 12px;
+      font-weight: 650;
+    }
+    .recipes { margin: 0; padding: 0; list-style: none; }
+    .recipes li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .recipes span { font-size: .875rem; color: var(--muted); }
+    .status { display: block; color: #a8d8ff; }
+    .status:not(:empty) { margin-top: 12px; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 10em;
+      margin: 12px 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111e32;
+      color: var(--text);
+      font: inherit;
+      overflow-wrap: anywhere;
+      resize: vertical;
+    }
+    .copy { margin-inline-end: 12px; }
+    #copy-status { color: #a8d8ff; }
+    .prompt-preview { margin-top: 8px; }
+    .prompt-preview summary {
+      min-height: 44px;
+      padding: 9px 0;
+      color: var(--gold);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=Playwright%20MCP">→ חזרה למאגר הסקילים</a>
+    <h1>הכפתור הזה עובד בנייד?</h1>
+    <p>עברו בין שתי הגרסאות של דף המתכונים. לחצו על כפתור ההוספה בכל גרסה וראו מה הדף מחזיר.</p>
+    <nav class="versions" aria-label="בחירת גרסה">
+      <a class="action" id="before-link" href="?mode=before">לפני התיקון</a>
+      <a class="action" id="after-link" href="?mode=after">אחרי התיקון</a>
+    </nav>
+    <section class="demo" aria-labelledby="demo-title">
+      <div class="toolbar">
+        <h2 id="demo-title">מתכונים שמורים</h2>
+        <button id="addRecipe" type="button" aria-label="הוסף מתכון"><span aria-hidden="true">+</span><span class="button-label">הוסף מתכון</span></button>
+      </div>
+      <ul class="recipes">
+        <li><strong>פסטה עגבניות</strong><span>25 דקות</span></li>
+        <li><strong>סלט ירוק</strong><span>10 דקות</span></li>
+        <li><strong>מרק ירקות</strong><span>35 דקות</span></li>
+      </ul>
+      <output class="status" id="result" aria-live="polite"></output>
+    </section>
+    <section aria-labelledby="prompt-title">
+      <h2 id="prompt-title">תנו לסוכן לעשות את אותה בדיקה</h2>
+      <p>כשהסוכן מחובר ל־<bdi>Playwright MCP</bdi>, הדביקו את הפרומפט ובקשו ממנו להראות גם את הפעולה וגם את התוצאה.</p>
+      <button class="action copy" type="button">העתקת הפרומפט</button>
+      <span id="copy-status" role="status"></span>
+      <details class="prompt-preview">
+        <summary>קריאת הפרומפט</summary>
+        <textarea id="prompt" aria-label="פרומפט לבדיקת הכפתור" readonly>השתמש ב־Playwright MCP ופתח את שני הדפים בחלון ברוחב 390 פיקסלים.
+
+לפני: https://kyroceu.github.io/chazon-site/ai-skills/examples/playwright-mobile/?mode=before
+אחרי: https://kyroceu.github.io/chazon-site/ai-skills/examples/playwright-mobile/?mode=after
+
+בכל דף, מצא את ״הוסף מתכון״, מדוד את הרוחב והגובה של הכפתור, לחץ עליו וקרא את ההודעה שמופיעה. החזר את המידות וההודעה מכל גרסה, ואז הסבר במשפט אחד מה השתנה.</textarea>
+      </details>
+      <p><a href="https://github.com/microsoft/playwright-mcp#readme" rel="noopener noreferrer">להתקנת Playwright MCP ב־GitHub ↗</a></p>
+    </section>
+  </main>
+  <script>
+    const version = document.documentElement.dataset.version;
+    document.getElementById(`${version}-link`).setAttribute("aria-current", "page");
+    document.getElementById("addRecipe").addEventListener("click", () => {
+      document.getElementById("result").textContent = "הדף קיבל את הלחיצה.";
+    });
+    const prompt = document.getElementById("prompt");
+    const copyStatus = document.getElementById("copy-status");
+    document.querySelector(".copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(prompt.value);
+        copyStatus.textContent = "הפרומפט הועתק.";
+      } catch {
+        prompt.closest("details").open = true;
+        prompt.focus();
+        prompt.select();
+        copyStatus.textContent = "הטקסט מסומן להעתקה ידנית.";
+      }
+    });
+  </script>
+</body>
+</html>
