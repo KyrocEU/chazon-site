@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="השוו תמלול אוטומטי של ריל בעברית לתסריט של חזון, ערכו שורה והורידו קובץ SRT עם הזמנים המקוריים.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/faster-whisper/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>מתמלול לכתוביות בעברית | faster-whisper · חזון</title>
+  <style>
+    @font-face { font-family: Rubik; src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+    main { font-family: Rubik, Arial, sans-serif; }
+    .proof { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 22px; align-items: start; }
+    .proof figure { margin: 0; }
+    .proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .proof figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
+    .sample { padding-block: 12px; border-block-start: 1px solid var(--line); }
+    .sample p { margin: 4px 0; }
+    .sample bdi { font-variant-numeric: tabular-nums; color: var(--gold); }
+    .raw, .revised { border-radius: 4px; padding-inline: .17em; color: var(--paper); }
+    .raw { background: #593d43; }
+    .revised { background: #28584e; }
+    .editor { display: grid; gap: 7px; margin-top: 16px; }
+    .editor select, .editor textarea { background: var(--background); color: var(--paper); border: 1px solid #64718a; border-radius: 8px; padding: 10px; min-height: 44px; width: 100%; font: inherit; }
+    .editor textarea { min-height: 90px; resize: vertical; }
+    .editor button { justify-self: start; margin-top: 4px; }
+    .editor [role="status"] { min-height: 1.6em; margin: 0; color: var(--gold); }
+    .practice { padding-inline-start: 1.4em; }
+    footer { margin-block-start: 32px; padding-block-start: 14px; border-block-start: 1px solid var(--line); }
+    @media (max-width: 530px) { .proof { grid-template-columns: 1fr; } .proof figure { width: min(44%, 150px); } }
+  </style>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../?q=faster-whisper#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>מתמלול לכתוביות <em>בעברית</em></h1>
+    <p class="intro">העברנו ל־<bdi>faster-whisper</bdi> ריל של חזון באורך 47 שניות. המודל החזיר 13 מקטעים עם זמנים. בשלב העריכה בדקנו איפה הכתובית שונה מהתסריט.</p>
+
+    <section class="comparison proof" aria-labelledby="difference">
+      <div>
+        <h2 id="difference">מה השתנה בשורה?</h2>
+        <div class="sample">
+          <bdi>00:28.04–00:31.76</bdi>
+          <p>פלט אוטומטי · ״שמאלה והוא <mark class="raw">מעט</mark>״</p>
+          <p>בתסריט · ״שמאלה והוא <mark class="revised">מאט</mark>״</p>
+        </div>
+        <div class="sample">
+          <bdi>00:15.68–00:20.72</bdi>
+          <p>פלט אוטומטי · ״במשחק הדינוזאור של <mark class="raw">קרום</mark>״</p>
+          <p>בתסריט · ״במשחק הדינוזאור של <mark class="revised">כרום</mark>״</p>
+        </div>
+        <p class="fine">גם בדיקה מקומית עם מודל Medium כתבה ״מעט״. הטיוטה המוגהת משתמשת בכתיב מהתסריט ושומרת על הזמנים שהמודל מדד.</p>
+      </div>
+      <figure>
+        <img src="../rea-video/shot-30.webp" width="540" height="960" alt="פריים מהריל של חזון שבו רואים את הדינוזאור ואת פס המהירות." loading="lazy">
+        <figcaption>פס המהירות בריל שממנו הופק התמלול</figcaption>
+      </figure>
+    </section>
+
+    <section class="comparison" aria-labelledby="practice">
+      <h2 id="practice">ערכו כתובית והורידו SRT</h2>
+      <p>בחרו מקטע, תקנו את הטקסט לפי ההקשר והורידו את כל 13 הכתוביות בזמנים המקוריים. העריכה מתבצעת בדפדפן.</p>
+      <div class="sources">
+        <a href="raw.srt" download="chazon-whisper-raw.srt">פלט גולמי להורדה ↓</a>
+        <a href="script-draft.srt" download="chazon-whisper-script-draft.srt">טיוטה לפי התסריט להורדה ↓</a>
+      </div>
+      <div id="editor" hidden>
+        <form class="editor">
+          <label for="segment">מקטע מהתמלול</label>
+          <select id="segment"></select>
+          <label for="subtitle">טקסט הכתובית</label>
+          <textarea id="subtitle" rows="3" dir="auto" spellcheck="false"></textarea>
+          <button type="submit">הורידו את ה־SRT הערוך</button>
+          <p id="editor-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="reproduce">
+      <h2 id="reproduce">נסו עם הקלטה שלכם</h2>
+      <ol class="practice">
+        <li>הפעילו את <bdi>faster-whisper</bdi> על קטע קצר ובחרו עברית עם <bdi dir="ltr"><code>language="he"</code></bdi>.</li>
+        <li>בחרו שורה מהפלט, האזינו לזמן שמסומן בה ובדקו שמות ומילים שנשמעות דומה.</li>
+        <li>יבאו את ה־SRT לעורך הווידאו ובדקו שקצב הקריאה מתאים לדיבור.</li>
+      </ol>
+      <div class="sources">
+        <a class="primary" href="https://github.com/SYSTRAN/faster-whisper#usage">לקוד ולהוראות ב־GitHub ↗</a>
+        <a href="https://www.instagram.com/reel/Dg0KVX7T9F-/">לריל המקורי של חזון ↗</a>
+      </div>
+    </section>
+    <footer><a href="https://www.instagram.com/chazon.ai/">לעוד הדגמות בעברית באינסטגרם ↗</a></footer>
+  </main>
+</body>
+</html>
