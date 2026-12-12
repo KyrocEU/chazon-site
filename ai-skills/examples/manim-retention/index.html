@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131e">
+  <meta name="description" content="תשעה סרטונים, שתי דרכים לקרוא את נתוני הצפייה ותרגיל להכנת גרף ב־Manim. דוגמה אמיתית של חזון בעברית.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/manim-retention/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>מנתוני צפייה לגרף עם Manim | חזון</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --text: #fff5e7;
+      --muted: #c7cad9;
+      --gold: #f2d1a0;
+      --edge: #414153;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 20% 6%, #30324b, transparent 33rem), #11131e;
+      font: 1rem/1.65 Rubik, system-ui, sans-serif;
+    }
+    main { width: min(770px, calc(100% - 32px)); margin-inline: auto; padding-block: 20px 48px; }
+    a { color: var(--gold); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    header { margin-block: 20px 24px; }
+    h1, h2, p { margin-block-start: 0; }
+    h1 { max-width: 19ch; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.12; margin-block-end: 12px; }
+    h2 { font-size: clamp(1.2rem, 4.7vw, 1.55rem); line-height: 1.25; margin-block-end: 8px; }
+    p, li { color: var(--muted); }
+    p { margin-block-end: 10px; }
+    .back, .actions a { display: inline-flex; align-items: center; min-height: 44px; }
+    .panel { background: #1c1e2e; border: 1px solid var(--edge); border-radius: 18px; padding: clamp(13px, 4vw, 24px); margin-block-end: 14px; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-block: 12px 8px; }
+    th, td { padding-block: 7px; border-block-end: 1px solid #343649; text-align: start; }
+    th:first-child { width: clamp(4.8rem, 19vw, 7rem); }
+    th { font-size: .84rem; font-weight: 500; }
+    td { direction: ltr; }
+    .bar { display: grid; grid-template-columns: minmax(0, 1fr) 3.4rem; align-items: center; gap: 8px; }
+    .track { position: relative; }
+    .track::after {
+      content: "";
+      position: absolute;
+      inset: -3px auto -3px 60%;
+      border-inline-start: 1px dashed var(--gold);
+    }
+    meter { display: block; width: 100%; height: .64rem; appearance: none; background: none; }
+    meter::-webkit-meter-bar { height: .64rem; border: 0; border-radius: 99px; background: #33364c; }
+    meter::-webkit-meter-optimum-value { border-radius: 99px; background: #aaa2f6; }
+    meter::-moz-meter-bar { border-radius: 99px; background: #aaa2f6; }
+    .value { font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .method { font-size: .9rem; }
+    ol { padding-inline-start: 1.35em; }
+    li + li { margin-block-start: 7px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+    .actions a { padding: 5px 11px; border: 1px solid var(--edge); border-radius: 9px; }
+    .follow a { background: var(--gold); color: #211717; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=manim#skills">← חזרה למאגר הסקילים</a>
+    <header>
+      <h1>מה גילינו על הצפייה בסרטונים שלנו?</h1>
+      <p>בדקנו תשעה סרטונים של חזון. בכל אחד, TikTok Studio סימן את השנייה הראשונה כנקודת הנטישה. עם <bdi>Manim</bdi> הפכנו את זמני הצפייה לגרף שאפשר להבין במבט.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="chart-title">
+      <h2 id="chart-title">זמן צפייה ממוצע בכל סרטון</h2>
+      <p>בשישה מתשעה סרטונים הממוצע ירד מתחת לשלוש שניות, הסף שמסומן בקו המקווקו.</p>
+      <table aria-labelledby="chart-title">
+        <thead><tr><th scope="col">סרטון</th><th scope="col">ממוצע בשניות</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">סרטון 1</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="2.36"></meter></div><bdi class="value">2.36</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 2</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="4.28"></meter></div><bdi class="value">4.28</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 3</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="3.25"></meter></div><bdi class="value">3.25</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 4</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="4.22"></meter></div><bdi class="value">4.22</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 5</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="2.74"></meter></div><bdi class="value">2.74</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 6</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="2.59"></meter></div><bdi class="value">2.59</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 7</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="2.22"></meter></div><bdi class="value">2.22</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 8</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="1.99"></meter></div><bdi class="value">1.99</bdi></div></td></tr>
+          <tr><th scope="row">סרטון 9</th><td><div class="bar"><div class="track" aria-hidden="true"><meter min="0" max="5" value="1.39"></meter></div><bdi class="value">1.39</bdi></div></td></tr>
+        </tbody>
+      </table>
+      <p class="method">מדגם מ־TikTok Studio ב־10 בדצמבר 2026, עבור סרטונים שפורסמו בזמנים שונים. כל פס מציג את ממוצע הצפייה בסרטון אחד. כדי לדעת איזה אחוז מהצופים הגיע לשנייה השלישית, צריך לקרוא את גרף השימור בנקודה הזאת.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="practice-title">
+      <h2 id="practice-title">תרגיל עם הנתונים שלכם</h2>
+      <ol>
+        <li>בחרו שלושה סרטונים באורך דומה. רשמו את זמן הצפייה הממוצע ואת נקודת הנטישה שהפלטפורמה מסמנת.</li>
+        <li>תנו לסוכן את שלושת הממוצעים ובקשו גרף פסים אופקי ב־Manim. בקשו שיציג את הערך בשניות ליד כל פס ושכל הפסים יתחילו באפס.</li>
+        <li>שנו דבר אחד בפתיחת הסרטון הבא. למשל, הציגו את התוצאה כבר בפריים הראשון. חזרו למדוד אחרי אותו פרק זמן.</li>
+      </ol>
+      <div class="actions">
+        <a href="watch-time.csv" download>להורדת תשע המדידות</a>
+        <a href="https://github.com/ManimCommunity/manim">לריפו של <bdi>Manim</bdi> ↗</a>
+        <a href="https://docs.manim.community/en/stable/reference/manim.mobject.graphing.probability.BarChart.html">תיעוד גרף פסים ↗</a>
+      </div>
+    </section>
+
+    <section class="panel follow" aria-labelledby="follow-title">
+      <h2 id="follow-title">לניסוי הבא של חזון</h2>
+      <div class="actions">
+        <a href="https://www.instagram.com/chazon.ai/">לעקוב אחרי <bdi>@chazon.ai</bdi> ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
