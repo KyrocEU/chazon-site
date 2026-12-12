@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="השוו שלושה סעיפים ב־PDF של חזון לפלט של Docling וראו איפה הפיסוק וסדר המילים השתנו.">
+  <title>Docling בעברית | מאגר הסקילים של חזון</title>
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <style>
+    h1 { max-width: 15ch; }
+    h3 { font-size: 1rem; margin: 0 0 .4rem; }
+    .differences { display: grid; gap: 16px; margin-block: 16px; }
+    .difference { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--background); }
+    .difference dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; margin: 0; }
+    .difference dt { color: var(--gold); font-weight: 700; }
+    .difference dd { margin: 0; overflow-wrap: anywhere; }
+    @media (max-width: 420px) {
+      .difference dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .difference dd + dt { margin-block-start: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../?q=docling#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>מה קורה לעברית <em>כשהופכים PDF לטקסט?</em></h1>
+    <p class="intro">המרנו את רשימת הבדיקות של חזון ל־Markdown עם Docling. כל השאלות נמצאו, ובשלושה סעיפים הטקסט השתנה. כאן אפשר להשוות את המקור לפלט.</p>
+    <section class="comparison" aria-labelledby="result-heading">
+      <h2 id="result-heading">תוצאות ההשוואה</h2>
+      <div class="measurements">
+        <div><span>שאלות שנמצאו</span><strong><bdi>26 / 26</bdi></strong></div>
+        <div><span>התאמות מדויקות</span><strong><bdi>23 / 26</bdi></strong></div>
+      </div>
+      <div class="differences">
+        <article class="difference" id="question-5">
+          <h3>שאלה 5 · סימן הפיסוק זז</h3>
+          <dl>
+            <dt>במסמך</dt><dd>אם משתמשים ב־SQL, המערכת שולחת את מילות החיפוש בנפרד מהפקודה?</dd>
+            <dt>בפלט</dt><dd>אם משתמשים ב־,SQL המערכת שולחת את מילות החיפוש בנפרד מהפקודה?</dd>
+          </dl>
+        </article>
+        <article class="difference" id="question-6">
+          <h3>שאלה 6 · סוף המשפט התהפך</h3>
+          <dl>
+            <dt>במסמך</dt><dd>גם בטפסים, מה שהלקוח כתב נשאר מידע בלבד בלי לשנות את הפקודה?</dd>
+            <dt>בפלט</dt><dd>גם בטפסים, מה שהלקוח כתב נשאר מידע בלבד הפקודה את לשנות ?בלי</dd>
+          </dl>
+        </article>
+        <article class="difference" id="question-7">
+          <h3>שאלה 7 · מילה נחתכה</h3>
+          <dl>
+            <dt>במסמך</dt><dd>ספק האחסון מאשר שההגנה מפני הצפה פעילה בכתובת של החנות?</dd>
+            <dt>בפלט</dt><dd>ספק האחסון מאשר שההגנה מפני הצפה פעילה של החנו ת?בכתובת</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="fine">השווינו לפי מספרי השאלות אחרי נרמול רווחים וסימוני כיוון. השתמשנו ב־<bdi>Docling 2.157.0</bdi> עם שכבת הטקסט של קובץ PDF אחד, כשזיהוי תווים וטבלאות כבוי.</p>
+    </section>
+    <section aria-labelledby="practice-heading">
+      <h2 id="practice-heading">בדקו גם את המסמך שלכם</h2>
+      <p>אחרי ההמרה, ספרו את הסעיפים מול המקור. השוו כמה שורות שמשלבות עברית, אנגלית וסימני פיסוק. לפני שמכניסים את הפלט לסוכן, תקנו שורות שהמשמעות שלהן השתנתה.</p>
+      <div class="sources">
+        <a href="../magen/26.pdf">המסמך של חזון ↓</a>
+        <a href="magen-docling-native.md">פלט Markdown ↓</a>
+        <a href="magen-docling-comparison.json">תוצאות ההשוואה ↓</a>
+        <a href="https://github.com/docling-project/docling">ל־Docling ב־GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
