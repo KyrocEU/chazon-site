@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="בחרו מי אמור לטפל בבקשה, פתחו את המסלול שנרשם ב־OpenAI Agents SDK ובדקו אם התשובה באמת טובה. תרגיל מההרצה המקומית של חזון.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/agents-sdk/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>למי הסוכן העביר את המשימה? | OpenAI Agents SDK · חזון</title>
+  <style>
+    .routing-cases { display: grid; gap: 12px; }
+    .routing-cases details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+    .routing-cases summary { min-height: 48px; padding: 12px 16px; cursor: pointer; }
+    .routing-cases summary::marker { color: var(--gold); }
+    .routing-cases summary small { display: block; padding-inline-start: 14px; color: var(--gold); margin-top: 4px; }
+    .result { border-block-start: 1px solid var(--line); padding: 16px; }
+    .result > :first-child { margin-top: 0; }
+    .route { display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: center; color: var(--gold); font-weight: 700; }
+    .result blockquote { margin-inline: 0; padding: 6px 12px; border-inline-start: 2px solid var(--line); color: var(--muted); }
+    .result dl { display: grid; gap: 2px 12px; grid-template-columns: auto minmax(0, 1fr); margin-block: 10px 0; }
+    .result dt { font-weight: 700; }
+    .result dd { margin: 0; overflow-wrap: anywhere; }
+    .result code { font-size: .9em; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 0; list-style: none; }
+    .checks li { margin: 0; padding: 3px 8px; background: var(--background); border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../?q=agents-sdk#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>למי הסוכן <em>העביר את המשימה?</em></h1>
+    <p class="intro">נתנו לסוכן שלוש בקשות. הוא שלח כל אחת למומחה אחר עם <bdi>OpenAI Agents SDK</bdi>. בשלושת המקרים המשימה הגיעה למקום שבחרנו מראש. אחר כך בדקנו מה יצא מהתשובה.</p>
+
+    <section aria-labelledby="cases">
+      <h2 id="cases">בחרו מומחה לפני שאתם פותחים את התוצאה</h2>
+      <p>חוקר, מתכנת או כותב? לחצו על בקשה כדי לראות מי קיבל אותה בפועל ומה בדקנו אחר כך.</p>
+      <div class="routing-cases">
+        <details>
+          <summary>״נסח כותרת קצרה בעברית לסרטון שמסביר סקיל חדש.״ <small>לחשיפת המסלול והתשובה</small></summary>
+          <div class="result">
+            <p class="route"><span>הסוכן הראשי</span><span aria-hidden="true">←</span><span>כותב</span></p>
+            <blockquote>״הסקיל החדש שיהפוך אתכם לטופים ב־60 שניות״.</blockquote>
+            <p><strong>פסלנו את הכותרת.</strong> הכותרת מבטיחה תוצאה תוך 60 שניות בלי להסביר מה הסקיל עושה. בקשו כותרת שמספרת מה יראו בהדגמה.</p>
+          </div>
+        </details>
+        <details>
+          <summary>״כתוב פונקציית Python קצרה שמחזירה את כל המספרים הזוגיים ברשימה.״ <small>לחשיפת המסלול והתשובה</small></summary>
+          <div class="result">
+            <p class="route"><span>הסוכן הראשי</span><span aria-hidden="true">←</span><span>מתכנת</span></p>
+            <p><strong>שלוש בדיקות עברו.</strong> בדקנו את הפונקציה שקיבלנו על רשימה רגילה, רשימה ריקה ורשימה עם ערכים שליליים ואפס.</p>
+            <ul class="checks">
+              <li><bdi dir="ltr">[1, 2, 3, 4] → [2, 4]</bdi></li>
+              <li><bdi dir="ltr">[] → []</bdi></li>
+              <li><bdi dir="ltr">[-3, -2, 0, 5] → [-2, 0]</bdi></li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>״מצא אילו שני מקורות רשמיים כדאי לבדוק לפני שנכתוב על נגישות כפתורים באתר.״ <small>לחשיפת המסלול והתשובה</small></summary>
+          <div class="result">
+            <p class="route"><span>הסוכן הראשי</span><span aria-hidden="true">←</span><span>חוקר</span></p>
+            <p><strong>נדרשת בדיקת מקורות.</strong> החוקר הציע לבדוק את <bdi>WCAG</bdi> ואת כללי הנגישות המקומיים. בהרצה לא הייתה לסוכן גישה לדפדפן, אז יש לפתוח את המקורות לפני שמסתמכים עליהם.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="comparison" aria-labelledby="trace">
+      <h2 id="trace">איפה רואים שההעברה קרתה?</h2>
+      <p>בכל אחד משלושת המקרים ההרצה תיעדה <bdi><code>HandoffCallItem</code></bdi> ואז <bdi><code>HandoffOutputItem</code></bdi>. הראשון מציג את הקריאה להעברה והשני את התוצאה שלה. בהדגמה הסוכנים השתמשו באותו מודל <bdi>Qwen</bdi> מקומי דרך <bdi>Ollama</bdi>.</p>
+      <div class="sources">
+        <a href="local-handoff-trace.json">לשלוש הבקשות והתשובות ↗</a>
+        <a href="code-check.json">לתוצאות בדיקת הקוד ↗</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">נסו על שלוש בקשות מהעבודה שלכם</h2>
+      <ol>
+        <li>בחרו סוכן ראשי ושניים או שלושה מומחים עם משימות ברורות.</li>
+        <li>כתבו שלוש בקשות וציינו מראש מי אמור לקבל כל אחת.</li>
+        <li>השוו לסוכן שסיים את הטיפול. בחרו בדיקה לתשובה עצמה, למשל לפתוח מקור או להריץ קלט מוכר.</li>
+      </ol>
+      <div class="sources">
+        <a class="primary" href="https://github.com/openai/openai-agents-python">לריפו המקורי ב־GitHub ↗</a>
+        <a href="https://openai.github.io/openai-agents-python/handoffs/">להגדרת העברת משימה ↗</a>
+      </div>
+    </section>
+    <footer>
+      <p><a href="https://www.instagram.com/chazon.ai/">עקבו אחרי ההדגמות הבאות באינסטגרם ↗</a></p>
+    </footer>
+  </main>
+</body>
+</html>

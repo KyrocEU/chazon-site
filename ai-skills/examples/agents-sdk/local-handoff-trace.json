@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-12-07T06:55:24.766696+02:00",
+  "sdk": "openai-agents-python",
+  "model": "qwen3.5:4b-q4_K_M",
+  "model_endpoint": "local Ollama /v1",
+  "tracing_disabled": true,
+  "cases": [
+    {
+      "id": "research",
+      "request": "מצא אילו שני מקורות רשמיים כדאי לבדוק לפני שנכתוב על נגישות כפתורים באתר.",
+      "expected_specialist": "Research specialist",
+      "actual_specialist": "Research specialist",
+      "routed_correctly": true,
+      "output": "יש לבדוק את מנחת ה-WCAG של וואב (W3C) ואת כללי הנגישות המקומיים החלים על האתר שלך.",
+      "events": [
+        "ReasoningItem",
+        "HandoffCallItem",
+        "HandoffOutputItem",
+        "ReasoningItem",
+        "MessageOutputItem"
+      ]
+    },
+    {
+      "id": "code",
+      "request": "כתוב פונקציית Python קצרה שמחזירה את כל המספרים הזוגיים ברשימה.",
+      "expected_specialist": "Code specialist",
+      "actual_specialist": "Code specialist",
+      "routed_correctly": true,
+      "output": "הנה הפונקציה: `def even_numbers(lst): return [x for x in lst if x % 2 == 0]`",
+      "events": [
+        "ReasoningItem",
+        "HandoffCallItem",
+        "HandoffOutputItem",
+        "ReasoningItem",
+        "MessageOutputItem"
+      ]
+    },
+    {
+      "id": "writing",
+      "request": "נסח כותרת קצרה בעברית לסרטון שמסביר סקיל חדש.",
+      "expected_specialist": "Writing specialist",
+      "actual_specialist": "Writing specialist",
+      "routed_correctly": true,
+      "output": "\"הסקיל החדש שיהפוך אתכם לטופים ב-60 שניות\".",
+      "events": [
+        "ReasoningItem",
+        "HandoffCallItem",
+        "HandoffOutputItem",
+        "ReasoningItem",
+        "MessageOutputItem"
+      ]
+    }
+  ],
+  "all_routed_correctly": true
+}

@@ -1,0 +1,46 @@
+{
+  "source": "recorded Code specialist output",
+  "snippet": "def even_numbers(lst): return [x for x in lst if x % 2 == 0]",
+  "checks": [
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        2,
+        4
+      ],
+      "actual": [
+        2,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "input": [],
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "input": [
+        -3,
+        -2,
+        0,
+        5
+      ],
+      "expected": [
+        -2,
+        0
+      ],
+      "actual": [
+        -2,
+        0
+      ],
+      "pass": true
+    }
+  ]
+}
