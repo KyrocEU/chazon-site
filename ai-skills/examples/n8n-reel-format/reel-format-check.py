@@ -32,7 +32,8 @@ def measure(path: Path) -> dict:
 
 
 def check_gate(endpoint: str, video: dict) -> dict:
-    request = Request(endpoint, data=json.dumps(video).encode("utf-8"),
+    aspect_ratio = video["aspectRatio"]
+    request = Request(endpoint, data=json.dumps({"aspectRatio": aspect_ratio}).encode("utf-8"),
                       headers={"Content-Type": "application/json"}, method="POST")
     try:
         with urlopen(request, timeout=10) as response:
@@ -42,9 +43,9 @@ def check_gate(endpoint: str, video: dict) -> dict:
             raise
         with error:
             status, body = error.code, json.load(error)
-    expected = (200, "review") if video["aspectRatio"] == "9:16" else (422, "re_export")
+    expected = (200, "review") if aspect_ratio == "9:16" else (422, "re_export")
     if (not isinstance(body, dict) or (status, body.get("route")) != expected
-            or body.get("aspectRatio") != video["aspectRatio"]):
+            or body.get("aspectRatio") != aspect_ratio):
         raise ValueError("workflow response does not match the measured video format")
     return {**video, "httpStatus": status, "route": body["route"]}
 

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161623">
+  <meta name="description" content="בדקו אם ריל יוצג באמת ב־9:16. זרימת n8n להורדה, בדיקה מקומית עם FFprobe ודוגמה אמיתית של חזון.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/n8n-reel-format/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>בדיקת פורמט ריל עם n8n | חזון</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    :root { color-scheme: dark; --ink: #fff5e9; --muted: #d3cbdc; --accent: #f4d0a2; --line: #47445d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at 18% 0%, #39304b, transparent 34rem), #161623; font: 1rem/1.65 Rubik, system-ui, sans-serif; }
+    main { width: min(760px, calc(100% - 32px)); margin-inline: auto; padding-block: 20px 46px; }
+    header { margin-block: 20px 24px; }
+    h1, h2, h3, p { margin-block-start: 0; }
+    h1 { max-width: 19ch; font-size: clamp(2rem, 6.2vw, 3.65rem); line-height: 1.1; margin-block-end: 12px; }
+    h2 { font-size: clamp(1.2rem, 3.8vw, 1.55rem); line-height: 1.2; margin-block-end: 8px; }
+    h3 { font-size: 1rem; margin-block-end: 5px; }
+    p, li, figcaption { color: var(--muted); }
+    p { max-width: 58ch; margin-block-end: 9px; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .back, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .panel { margin-block-end: 13px; padding: clamp(13px, 4vw, 24px); background: #242339; border: 1px solid var(--line); border-radius: 18px; }
+    .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 9px; margin-block: 14px; }
+    .case { border: 1px solid var(--line); border-radius: 10px; background: #2f2d43; padding: 11px; }
+    .case p { margin: 0; }
+    .case bdi { display: inline-block; color: #f8e7ff; font: 700 1.35rem/1.1 ui-monospace, monospace; }
+    figure { margin: 14px 0 0; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    figcaption { margin-block-start: 6px; font-size: .85rem; }
+    ol { padding-inline-start: 1.4em; }
+    li + li { margin-block-start: 8px; }
+    pre { margin-block: 9px; padding: 11px; background: #19192a; border: 1px solid var(--line); border-radius: 9px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    code { font: .84rem/1.55 ui-monospace, monospace; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
+    .links a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 9px; }
+    .links .primary { background: var(--accent); color: #211923; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=n8n-reel-format#skills">← חזרה למאגר הסקילים</a>
+    <header>
+      <h1>למה הריל על הצד אם ייצאנו אותו לגובה?</h1>
+      <p>אותן מידות של <bdi>1080×1920</bdi> יכולות להיראות אחרת בנגן. בתבנית של חזון <bdi>FFprobe</bdi> קורא את הוראות התצוגה, ו־<bdi>n8n</bdi> מחליט אם הקובץ ממשיך לבדיקה או חוזר לייצוא.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="results">
+      <h2 id="results">אותו וידאו, שתי תוצאות</h2>
+      <div class="cases">
+        <div class="case"><h3><bdi>9:16</bdi> · ממשיך לבדיקה</h3><p>הנגן מציג את העותק לאורך.</p></div>
+        <div class="case"><h3><bdi>16:9</bdi> · חוזר לייצוא</h3><p>הוראת סיבוב של 90 מעלות מציגה את העותק לרוחב.</p></div>
+      </div>
+      <p>גם עותק מרובע ביחס <bdi>1:1</bdi> חזר לייצוא בבדיקה.</p>
+      <figure>
+        <img src="n8n-review-run.webp" width="1544" height="858" alt="הרצה בממשק n8n שבה הבדיקה ליחס 9:16 בחרה בענף Send to review.">
+        <figcaption>הרצה של תבנית חזון ב־<bdi>n8n</bdi> עם העותק האנכי.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" aria-labelledby="try">
+      <h2 id="try">בדקו ריל משלכם</h2>
+      <div class="links">
+        <a class="primary" href="chazon-n8n-reel-format.zip" download>להורדת התבנית והבודק</a>
+        <a href="chazon-reel-format.json" download>לקובץ הייבוא בלבד</a>
+      </div>
+      <ol>
+        <li>חלצו את התיקייה. ודאו שיש <bdi>Python 3</bdi> ו־<bdi>FFprobe</bdi> במחשב.</li>
+        <li>בעורך של <bdi>n8n</bdi> מקומי, בחרו <bdi>Import from File</bdi> וייבאו את <bdi><code>chazon-reel-format.json</code></bdi>. בצומת <bdi>Read export metadata</bdi> בחרו <bdi>Test URL</bdi>, הפעילו <bdi>Listen for test event</bdi> והעתיקו את הכתובת.</li>
+        <li>הריצו את הבודק מתוך התיקייה שחילצתם. החליפו בדוגמה את שם הקובץ ואת כתובת הבדיקה באלה שלכם.</li>
+      </ol>
+      <pre dir="ltr"><code>python3 reel-format-check.py video.mp4 --webhook http://127.0.0.1:5678/webhook-test/chazon-reel-format</code></pre>
+      <p>קוד יציאה <bdi>0</bdi> אומר שהקובץ יכול להמשיך לבדיקה, <bdi>2</bdi> מבקש לייצא מחדש ו־<bdi>1</bdi> מציין תקלה בבדיקה. הזרימה מקבלת את יחס התצוגה. שם הקובץ והווידאו נשארים במחשב.</p>
+      <div class="links">
+        <a href="https://docs.n8n.io/build/manage-workflows/export-and-import/">הוראות הייבוא של <bdi>n8n</bdi> ↗</a>
+        <a href="https://github.com/n8n-io/n8n">לריפו של <bdi>n8n</bdi> ↗</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="follow">
+      <h2 id="follow">לבדיקות הבאות של חזון</h2>
+      <div class="links"><a href="https://www.instagram.com/chazon.ai/">לעקוב אחרי <bdi>@chazon.ai</bdi> ↗</a></div>
+    </section>
+  </main>
+</body>
+</html>
