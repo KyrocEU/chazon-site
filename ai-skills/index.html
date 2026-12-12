@@ -185,6 +185,20 @@
               <p>זו בדיקה של מסמך אחד. ההשוואה נעשתה לפי מספרי הסעיפים, אחרי נרמול רווחים וסימוני כיוון. ההרצה קראה את שכבת הטקסט ב־PDF. <a href="examples/docling/magen-docling-comparison.json">לתוצאות הבדיקה ↗</a></p>
             </details>
           </article>
+          <article id="openreply">
+            <span class="number">אוטומציה לתגובות</span>
+            <h3>OpenReply</h3>
+            <p>מחברים מילת תגובה לריל מסוים ושולחים למבקש קישור בפרטי. בהתקנה של חזון בדקנו מקומית שבקשה קצרה מזוהה ושאישור פומבי מחכה לשליחה מאומתת.</p>
+            <div class="card-links">
+              <a href="examples/openreply/chazon-openreply-example.csv" download>דוגמת ייבוא לקמפיין ↓</a>
+              <a href="https://github.com/diwennee/openreply" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a>
+            </div>
+            <details class="quickstart">
+              <summary>איך מנסים?</summary>
+              <p>בהתקנה שלכם פתחו <bdi>Import campaigns</bdi> והדביקו את תוכן הקובץ. בחרו את הריל, כתבו מה הבטחתם לצופים ובדקו את ההודעה מחשבון נוסף. חיבור לחשבון Instagram מקצועי דרוש לשליחה אמיתית.</p>
+              <p>הקובץ לדוגמה מכין הודעה פרטית בלבד. בהתקנה של חזון הוספנו כלל שמאפשר אישור בתגובה אחרי שליחה מאומתת. <a href="https://github.com/diwennee/openreply/blob/main/docs/setup.md">להוראות ההתקנה ↗</a></p>
+            </details>
+          </article>
           <article id="superpowers"><span class="number">יום 01 / סוכנים</span><h3>Superpowers</h3><p>הסקילים עוזרים לסוכן להבין את המשימה, להכין תוכנית, לחלק את העבודה ולבדוק את התוצאה.</p><div class="card-links"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgo16SeTZuu/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716282437818453268" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/x8ieCMCFHqI" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>איך מתחילים?</summary><p>ב־Codex App: פתחו Plugins, חפשו Superpowers ולחצו על +. בכלי אחר, פתחו את הוראות ההתקנה בריפו המקורי; ההתקנה נפרדת לכל כלי.</p></details></article>
           <article id="frontend-design"><span class="number">יום 02 / עיצוב</span><h3>Frontend Design</h3><p>מגדירים למי הדף מיועד ומה הפעולה החשובה, ואז בוחרים צבע, כתב ומבנה שמתאימים דווקא לו.</p><div class="card-links"><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" rel="noopener noreferrer">לסקיל המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgraz0Yziqo/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716290317728615700" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/tMRBAp9pMkk" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>דוגמה שאפשר לנסות</summary><p>בקשו מהסוכן: ״בנה דף הרשמה לסדנת הדפס למתחילים. המבקר צריך להבין מה עושים בסדנה ולמצוא מיד את כפתור ההרשמה. הצע כיוון עיצובי לפי הקהל והתוכן, בנה את הדף, ואז בדוק אותו גם ברוחב טלפון של 390 פיקסלים.״</p><p><a href="examples/frontend-design/workshop.html?before">הדף לפני ↗</a> · <a href="examples/frontend-design/workshop.html">הדף אחרי ↗</a> · <a href="https://github.com/KyrocEU/chazon-site/blob/gh-pages/ai-skills/examples/frontend-design/README.md" rel="noopener noreferrer">איך הדוגמה נבדקה ↗</a></p></details></article>
           <article id="ui-ux-pro-max"><span class="number">יום 03 / ממשק</span><h3>UI UX Pro Max</h3><p>מקבלים כיוון ראשוני לצבעים, כתב ומבנה של מסך, ואז בודקים אם הוא באמת עובד.</p><div class="card-links"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgt_mnHTU32/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716316135280364821" rel="noopener noreferrer">TikTok ↗</a></div></article>
@@ -266,7 +280,7 @@
     const commentKeywords = new Map([
       ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers', 'remotion']],
       ['חקירה', ['rea']], ['מסלול', ['omniroute']], ['מסלןל', ['omniroute']], ['כתוביות', ['faster-whisper']],
-      ['מסמך', ['docling']],
+      ['מסמך', ['docling']], ['אוטומציה', ['openreply']],
       ['מהירות', ['lighthouse-performance']],
       ['עיצוב', ['gstack-design-review']], ['מועצה', ['llm-council']], ['חיפוש', ['openhands']],
       ['מצא', ['find-skills']],
