@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -12,6 +13,64 @@ SPEC.loader.exec_module(syncer)
 
 
 class SkillWatchSyncTests(unittest.TestCase):
+    def test_youtube_links_need_a_matching_public_observation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "shorts.json"
+            metrics = Path(directory) / "views.csv"
+            channel = syncer.YOUTUBE_CHANNEL
+            manifest.write_text(json.dumps({
+                "channel": channel, "channel_id": syncer.YOUTUBE_CHANNEL_ID,
+                "shorts": [
+                    {"content_id": "d1-morning", "url": "https://www.youtube.com/shorts/AAAAABBBBB1"},
+                    {"content_id": "d1-night", "url": "https://www.youtube.com/shorts/AAAAABBBBB2"},
+                    {"content_id": "claude-lab-ep02-omniroute", "url": "https://www.youtube.com/shorts/AAAAABBBBB3"},
+                    {"content_id": "d7-night", "url": "https://www.youtube.com/shorts/AAAAABBBBB4"},
+                ]
+            }))
+            metrics.write_text(
+                "observed_at,content_id,video_id,source_url,views\n"
+                f"2026-12-12T07:00:00+02:00,d1-morning,AAAAABBBBB1,{channel}/shorts,20\n"
+                f"2026-12-12T07:00:00+02:00,d1-night,AAAAABBBBB2,{channel}/shorts,57\n"
+                f"2026-12-12T07:00:00+02:00,claude-lab-ep02-omniroute,AAAAABBBBB3,{channel}/shorts,400\n"
+                "2026-12-12T07:00:00+02:00,d7-night,AAAAABBBBB4,https://www.youtube.com/@other/shorts,81\n"
+            )
+            self.assertEqual(syncer.verified_youtube_links(manifest, metrics), {
+                "superpowers": "https://www.youtube.com/shorts/AAAAABBBBB2",
+                "omniroute": "https://www.youtube.com/shorts/AAAAABBBBB3",
+            })
+
+    def test_platform_links_share_a_single_group_in_either_order(self):
+        page = ('<article id="n8n-reel-format"><span class="number">בקרוב / אוטומציה</span>'
+                '<a href="https://github.com/n8n-io/n8n">GitHub</a></article>')
+        links = {
+            "youtube": {"n8n-reel-format": "https://www.youtube.com/shorts/AAAAABBBBB1"},
+            "instagram": {"n8n-reel-format": "https://www.instagram.com/reel/Format/"},
+            "tiktok": {"n8n-reel-format": "https://www.tiktok.com/@chazon.ai/video/7710000000000000000"},
+        }
+        for order in (("youtube", "instagram", "tiktok"), ("tiktok", "instagram", "youtube")):
+            updated = page
+            for platform in order:
+                updated, _ = syncer.sync(updated, links[platform], platform=platform)
+            self.assertEqual(updated.count('class="card-links"'), 1)
+            self.assertIn('class="watch-youtube"', updated)
+            self.assertIn('class="watch"', updated)
+            self.assertIn('class="watch-tiktok"', updated)
+            self.assertEqual(syncer.sync(updated, links["youtube"], platform="youtube"), (updated, []))
+
+    def test_tiktok_uses_verified_chazon_posts_and_skips_scheduled_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "posts.csv"
+            ledger.write_text(
+                "content_id,platform,schedule_status,published_at,post_url,views\n"
+                "d6-morning,tiktok,scheduled,,https://www.tiktok.com/@chazon.ai/video/1,10000\n"
+                "d4-morning,tiktok,published_verified_time_unknown,,https://www.tiktok.com/@chazon.ai/video/2,130\n"
+                "d4-evening,tiktok,published_verified_time_unknown,,https://www.tiktok.com/@chazon.ai/video/3,280\n"
+                "d4-night,tiktok,published_verified_time_unknown,,https://www.tiktok.com/@someone/video/4,9000\n"
+            )
+            self.assertEqual(syncer.verified_links(ledger, platform="tiktok"), {
+                "browser-use": "https://www.tiktok.com/@chazon.ai/video/3",
+            })
+
     def test_only_verified_future_day_gets_watch_link(self):
         with tempfile.TemporaryDirectory() as directory:
             ledger = Path(directory) / "posts.csv"
