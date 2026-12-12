@@ -34,6 +34,7 @@ CARD_BY_SLOT = {
     "d9-morning": "manim",
     "d9-night": "phoenix",
     "d10-morning": "github-agentic-workflows",
+    "d10-night": "blender-skills",
 }
 DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
 DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})
