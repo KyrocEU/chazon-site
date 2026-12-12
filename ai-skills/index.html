@@ -328,11 +328,19 @@
       .replace(/\s+/g, ' ')
       .trim();
 
+    // Observed share redirects for Chazon posts. Only indexed, verified clip keys can display a card.
+    const verifiedShareKeys = new Map([
+      ['vt.tiktok.com/ZSGrdxL2m', 'tiktok:7718030271605443848'],
+      ['instagram.com/share/_jYMKWasP', 'instagram:Dg2eBIRMTrF'],
+    ]);
+
     function clipKey(value) {
       let url;
       try { url = new URL(value); } catch { return null; }
       if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) return null;
       const host = url.hostname.replace(/^(www\.|m\.)/, '');
+      const verifiedShare = verifiedShareKeys.get(host + url.pathname.replace(/\/$/, ''));
+      if (verifiedShare) return verifiedShare;
       if (host === 'instagram.com') {
         const code = url.pathname.match(/^\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)\/?$/)?.[1];
         return code ? `instagram:${code}` : null;
@@ -399,7 +407,7 @@
         ? 'כמה פרקים השתמשו באותה מילה. בחרו את הכלי מהסרטון שלכם.'
         : `מוצגים ${visible} מתוך ${cards.length} סקילים`;
       empty.textContent = linkSearch
-        ? 'נסו את הכתובת המלאה של הסרטון, את שם הכלי או את מילת התגובה.'
+        ? 'פתחו את הסרטון והעתיקו את הכתובת המלאה. אפשר גם לחפש את שם הכלי או את מילת התגובה.'
         : 'לא נמצא סקיל בשם הזה. אפשר לנסות שם כלי אחר או לשאול בקהילה.';
       empty.hidden = visible !== 0;
     }
