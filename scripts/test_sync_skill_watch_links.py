@@ -138,6 +138,20 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "playwright-mcp": "https://www.instagram.com/reel/Observed/",
             })
 
+    def test_verified_community_recap_is_indexed_alongside_the_original(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "posts.csv"
+            ledger.write_text(
+                "content_id,platform,schedule_status,published_at,post_url\n"
+                "community-making-motion,instagram,published_verified,2026-12-10T13:41:38+02:00,"
+                "https://www.instagram.com/reel/Original/\n"
+                "community-making-motion-recap,instagram,published_verified_time_unknown,,"
+                "https://www.instagram.com/reel/Recap/\n",
+                encoding="utf-8")
+            imports = syncer.ledger_clips(ledger, platform="instagram")
+            self.assertEqual([(clip.card_id, clip.url.split("/")[-2]) for clip in imports],
+                             [("making-motion", "Original"), ("making-motion", "Recap")])
+
     def test_unselected_day_is_not_silently_omitted(self):
         with tempfile.TemporaryDirectory() as directory:
             ledger = Path(directory) / "posts.csv"

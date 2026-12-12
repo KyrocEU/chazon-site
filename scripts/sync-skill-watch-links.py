@@ -41,6 +41,7 @@ CARD_BY_SLOT = {
 }
 CARD_BY_SPECIAL = {
     "community-making-motion": "making-motion",
+    "community-making-motion-recap": "making-motion",
     "claude-lab-ep02-omniroute": "omniroute",
     "claude-lab-ep05-find-skills-impeccable": "find-skills-impeccable",
     "claude-lab-ep06-magen-launch": "magen-launch",
