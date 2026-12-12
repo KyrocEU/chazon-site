@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="איך OpenHands תיקן את החיפוש במאגר הסקילים של חזון. צילומי מסך אמיתיים, תשע בדיקות והתרגיל מהפרק.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/openhands-search/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>תיקון החיפוש עם OpenHands | Chazon Assistant</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-display: swap;
+      font-weight: 300 900;
+    }
+    :root {
+      color-scheme: dark;
+      --ink: #f7f4ee;
+      --muted: #b6c0d2;
+      --gold: #e6c890;
+      --line: #2b3a53;
+      --good: #a8e3bc;
+      --bad: #ffbcae;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse 70% 440px at 78% 0, #243350, transparent), #090e1b;
+      color: var(--ink);
+      font: 400 1rem/1.6 Rubik, system-ui, sans-serif;
+    }
+    main { width: min(calc(100% - 32px), 880px); margin-inline: auto; padding: 14px 0 50px; }
+    a { color: var(--gold); text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    h1, h2, p { margin: 0; }
+    header { margin: 20px 0 22px; }
+    h1 { margin: .12em 0 .26em; font-size: clamp(2.15rem, 7vw, 4.25rem); font-weight: 850; line-height: 1.04; }
+    h2 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.2; }
+    p { color: var(--muted); }
+    .back { display: inline-flex; align-items: center; min-height: 44px; }
+    .tool { color: var(--gold); font-weight: 650; }
+    .lead { max-width: 56ch; }
+    .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+    .stage-button, .copy {
+      min-height: 48px;
+      padding: 9px 8px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #121e34;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .stage-button[aria-pressed="true"] { background: #242629; border-color: var(--gold); }
+    .stage-button strong { display: block; color: var(--gold); font-size: 1.36rem; font-variant-numeric: tabular-nums; }
+    .stage-button span { display: block; font-size: .82rem; }
+    .stage {
+      display: grid;
+      gap: 16px;
+      align-items: start;
+      padding: clamp(14px, 3vw, 24px);
+      margin-block: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: linear-gradient(145deg, #15223a, #101a2d);
+    }
+    .stage p { margin-block: .65em; }
+    .stage figure { margin: 0; }
+    .stage img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .stage figcaption { margin-top: 6px; color: var(--muted); font-size: .85rem; }
+    .example-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin: 15px 0; }
+    .example-result strong { color: var(--gold); font-size: 1.16rem; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #21170b;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 20px 0; }
+    details { margin-top: 10px; padding: 0 12px 10px; border: 1px solid var(--line); border-radius: 12px; }
+    summary { min-height: 44px; padding: 10px 0; color: var(--gold); font-weight: 650; cursor: pointer; }
+    details p { margin-bottom: 10px; font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(.75rem, 3vw, .93rem); }
+    th, td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+    th[scope="row"] { text-align: start; font-weight: 500; overflow-wrap: anywhere; }
+    tbody tr:last-child :is(th, td) { border: 0; }
+    .pass { color: var(--good); }
+    .fail { color: var(--bad); }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 10em;
+      resize: vertical;
+      background: #0d182a;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+    }
+    .copy { margin-block: 10px 0; padding-inline: 12px; }
+    #copy-status { margin-inline-start: 10px; color: var(--good); }
+    @media (min-width: 640px) {
+      .stage { grid-template-columns: 1fr minmax(230px, 38%); gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=%D7%97%D7%99%D7%A4%D7%95%D7%A9">חזרה למאגר הסקילים</a>
+    <header>
+      <p class="tool"><bdi dir="ltr">OpenHands Agent Canvas</bdi></p>
+      <h1>הסקיל היה במאגר.<br>החיפוש לא מצא אותו.</h1>
+      <p class="lead">חיפשנו <bdi dir="ltr">UI/UX</bdi> במאגר של חזון וקיבלנו אפס תוצאות. ביקשנו מ־OpenHands למצוא את הסיבה והרצנו את אותן תשע בדיקות בכל שלב.</p>
+    </header>
+
+    <div class="stages" id="stage-controls" role="group" aria-label="שלבי הבדיקה" hidden>
+      <button class="stage-button" type="button" aria-pressed="true" aria-controls="before"><strong><bdi dir="ltr">4/9</bdi></strong><span>לפני התיקון</span></button>
+      <button class="stage-button" type="button" aria-pressed="false" aria-controls="agent"><strong><bdi dir="ltr">8/9</bdi></strong><span>תיקון הסוכן</span></button>
+      <button class="stage-button" type="button" aria-pressed="false" aria-controls="after"><strong><bdi dir="ltr">9/9</bdi></strong><span>אחרי בדיקת חזון</span></button>
+    </div>
+
+    <section class="stage" id="before">
+      <div>
+        <h2>לפני התיקון</h2>
+        <p>ארבע בדיקות עברו. הקו הנטוי ב־<bdi dir="ltr">UI/UX</bdi> הספיק כדי שהחיפוש יפספס את הכרטיס.</p>
+        <div class="example-result"><bdi dir="ltr">UI/UX</bdi><strong>0 תוצאות</strong></div>
+      </div>
+      <figure>
+        <img src="before.png" width="432" height="816" alt="צילום המאגר לפני התיקון. בשדה מוזן UI/UX ומופיעות אפס תוצאות.">
+        <figcaption>צילום ממאגר הסקילים לפני התיקון.</figcaption>
+      </figure>
+    </section>
+
+    <section class="stage" id="agent">
+      <div>
+        <h2>מה תיקן OpenHands</h2>
+        <p>הסוכן תיקן את הטיפול בקו נטוי וברווחים. <bdi dir="ltr">UI/UX</bdi> מצא את הכרטיס הנכון. בדיקה אחת עדיין נכשלה כשחיפשנו ״ב <bdi dir="ltr">GitHub</bdi>״.</p>
+        <div class="example-result"><strong>8 בדיקות עברו</strong></div>
+      </div>
+    </section>
+
+    <section class="stage" id="after">
+      <div>
+        <h2>מה תיקנו אחרי הבדיקה</h2>
+        <p>הוספנו טיפול במקף העברי והרצנו שוב את אותה סדרה במאגר החי. כל תשע הבדיקות עברו.</p>
+        <div class="example-result"><bdi dir="ltr">UI/UX</bdi><strong>תוצאה אחת, UI UX Pro Max</strong></div>
+      </div>
+      <figure>
+        <img src="after.png" width="432" height="816" alt="צילום המאגר אחרי התיקון. חיפוש UI/UX מציג את הכרטיס UI UX Pro Max.">
+        <figcaption>צילום ממאגר הסקילים אחרי התיקון.</figcaption>
+      </figure>
+    </section>
+
+    <div class="actions">
+      <a class="action" href="../../?q=UI%2FUX">נסו את החיפוש במאגר החי</a>
+      <a href="https://github.com/OpenHands/OpenHands" rel="noopener noreferrer">OpenHands ב־GitHub ↗</a>
+    </div>
+
+    <details>
+      <summary>כל תשע הבדיקות</summary>
+      <p>חיפוש רגיל עבר כשהכרטיס הצפוי הופיע, גם אם היו עוד תוצאות. בדקנו גם חיפוש ריק וחיפוש של פריט חסר.</p>
+      <table>
+        <thead><tr><th scope="col">חיפוש</th><th scope="col">לפני</th><th scope="col">הסוכן</th><th scope="col">אחרי</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><bdi dir="ltr">UI/UX</bdi></th><td class="fail">נכשל</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row"><bdi dir="ltr">gstack/design-review</bdi></th><td class="fail">נכשל</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row">עִיצוּב</th><td class="fail">נכשל</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row">ב <bdi dir="ltr">GitHub</bdi></th><td class="fail">נכשל</td><td class="fail">נכשל</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row">ב־<bdi dir="ltr">GitHub</bdi></th><td class="pass">עבר</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row"><bdi dir="ltr">PLAYWRIGHT MCP</bdi> עם רווחים מיותרים</th><td class="fail">נכשל</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row"><bdi dir="ltr">LLM Council</bdi></th><td class="pass">עבר</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row">פריט חסר</th><td class="pass">עבר</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+          <tr><th scope="row">חיפוש ריק</th><td class="pass">עבר</td><td class="pass">עבר</td><td class="pass">עבר</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>נסו בפרויקט שלכם</summary>
+      <textarea id="prompt" aria-label="פרומפט להעתקה" readonly>עבוד בעותק נפרד של הפרויקט. מצא חיפוש שמפספס פריט שקיים, ובדוק מה קורה עם קו נטוי, רווח מיותר ומקף. שמור את התוצאות לפני העריכה, תקן את החיפוש והריץ שוב את אותן בדיקות. הראה לי מה עבד ומה עדיין צריך תיקון.</textarea>
+      <button class="copy" id="copy" type="button" hidden>העתק פרומפט</button><span id="copy-status" role="status"></span>
+    </details>
+  </main>
+  <script src="review.js" defer></script>
+</body>
+</html>
