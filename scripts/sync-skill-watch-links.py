@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add verified Chazon videos to their skill cards.
+"""Add verified Chazon videos to their skill cards and the video search index.
 
 Use the post ledger for Instagram and TikTok and public channel observations for YouTube.
 """
@@ -12,6 +12,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
+from typing import NamedTuple
 from urllib.parse import urlparse
 
 
@@ -53,16 +54,21 @@ WATCH_LINKS = {
 }
 
 
+class Clip(NamedTuple):
+    card_id: str
+    url: str
+    views: int = -1
+
+
 def reel_url(value: str) -> bool:
     parsed = urlparse(value)
-    return (parsed.scheme == "https" and parsed.hostname == "www.instagram.com"
+    return (parsed.scheme == "https" and parsed.netloc == "www.instagram.com"
             and re.fullmatch(r"/reel/[A-Za-z0-9_-]+/", parsed.path) is not None
             and not parsed.query and not parsed.fragment)
 
 
-def verified_links(ledger: Path, *, platform: str = "instagram") -> dict[str, str]:
-    found: dict[str, str] = {}
-    selected_views: dict[str, int] = {}
+def ledger_clips(ledger: Path, *, platform: str) -> list[Clip]:
+    clips = []
     valid_url = reel_url if platform == "instagram" else TIKTOK_VIDEO.fullmatch
     with ledger.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -70,25 +76,33 @@ def verified_links(ledger: Path, *, platform: str = "instagram") -> dict[str, st
             if row.get("platform") != platform or status not in (
                     "published_verified", "published_verified_time_unknown"):
                 continue
-            match = re.fullmatch(r"(d[1-9]\d*)-(morning|evening|night)",
-                                 row.get("content_id", ""))
+            content_id = row.get("content_id", "")
+            match = re.fullmatch(r"(d[1-9]\d*)-(morning|evening|night)", content_id)
+            card = CARD_BY_SPECIAL.get(content_id)
             url = row.get("post_url", "")
-            if not match or not valid_url(url):
+            if (not match and not card) or not valid_url(url):
                 continue
             if status == "published_verified" and not row.get("published_at"):
                 continue
-            card = CARD_BY_SLOT.get(match.group(), CARD_BY_DAY.get(match.group(1)))
+            if match:
+                card = CARD_BY_SLOT.get(content_id, CARD_BY_DAY.get(match.group(1)))
             if not card:
-                raise ValueError(f"verified slot {match.group()} lacks a selected skill card")
+                raise ValueError(f"verified slot {content_id} lacks a selected skill card")
             views = row.get("views") or ""
             rank = int(views) if platform == "tiktok" and views.isdecimal() else -1
-            if card not in found or rank > selected_views[card]:
-                found[card] = url
-                selected_views[card] = rank
-    return found
+            clips.append(Clip(card, url, rank))
+    return clips
 
 
-def verified_youtube_links(manifest: Path, observations: Path) -> dict[str, str]:
+def preferred_links(clips: list[Clip]) -> dict[str, str]:
+    selected: dict[str, Clip] = {}
+    for clip in clips:
+        if clip.card_id not in selected or clip.views > selected[clip.card_id].views:
+            selected[clip.card_id] = clip
+    return {card: clip.url for card, clip in selected.items()}
+
+
+def youtube_clips(manifest: Path, observations: Path) -> list[Clip]:
     channel = json.loads(manifest.read_text(encoding="utf-8"))
     if channel.get("channel") != YOUTUBE_CHANNEL or channel.get("channel_id") != YOUTUBE_CHANNEL_ID:
         raise ValueError("YouTube manifest does not match the Chazon business channel")
@@ -111,7 +125,7 @@ def verified_youtube_links(manifest: Path, observations: Path) -> dict[str, str]
             ):
                 public_shorts[key] = (at, views)
 
-    by_card = {}
+    clips = []
     for entry in channel["shorts"]:
         url = entry.get("url", "")
         match = YOUTUBE_SHORT.fullmatch(url)
@@ -120,9 +134,31 @@ def verified_youtube_links(manifest: Path, observations: Path) -> dict[str, str]
         if observation is None:
             continue
         card = CARD_BY_SPECIAL.get(content_id) or CARD_BY_SLOT.get(content_id) or CARD_BY_DAY.get(content_id.split("-")[0])
-        if card and (card not in by_card or observation[1] > by_card[card][0]):
-            by_card[card] = (observation[1], url)
-    return {card: url for card, (_, url) in by_card.items()}
+        if card:
+            clips.append(Clip(card, url, observation[1]))
+    return clips
+
+
+def sync_clip_index(page: str, platforms: dict[str, list[Clip]]) -> tuple[str, list[str]]:
+    marker = re.search(r'(<script type="application/json" id="verified-clip-index">)(.*?)(</script>)',
+                       page, re.DOTALL)
+    if marker is None:
+        raise ValueError("the skills page is missing its verified clip index")
+    index = json.loads(marker.group(2))
+    changed_cards: set[str] = set()
+    for platform, clips in platforms.items():
+        by_url: dict[str, str] = {}
+        for clip in clips:
+            assigned = by_url.setdefault(clip.url, clip.card_id)
+            if assigned != clip.card_id:
+                raise ValueError(f"a verified {platform} clip is mapped to more than one skill")
+        previous = index.get(platform, {})
+        changed_cards.update(card for _, card in previous.items() ^ by_url.items())
+        index[platform] = by_url
+    if not changed_cards:
+        return page, []
+    payload = json.dumps(index, sort_keys=True, separators=(",", ":"))
+    return page[:marker.start(2)] + payload + page[marker.end(2):], sorted(changed_cards)
 
 
 def sync(page: str, links: dict[str, str], *, platform: str = "instagram") -> tuple[str, list[str]]:
@@ -173,13 +209,15 @@ def main() -> None:
     if bool(args.youtube_manifest) != bool(args.youtube_observations):
         parser.error("supply both the YouTube manifest and public observations")
     original = args.site.read_text(encoding="utf-8")
-    updated, added = sync(original, verified_links(args.ledger))
-    updated, tiktok = sync(updated, verified_links(args.ledger, platform="tiktok"), platform="tiktok")
-    added = list(dict.fromkeys([*added, *tiktok]))
+    platforms = {platform: ledger_clips(args.ledger, platform=platform) for platform in ("instagram", "tiktok")}
     if args.youtube_manifest:
-        links = verified_youtube_links(args.youtube_manifest, args.youtube_observations)
-        updated, shorts = sync(updated, links, platform="youtube")
-        added = list(dict.fromkeys([*added, *shorts]))
+        platforms["youtube"] = youtube_clips(args.youtube_manifest, args.youtube_observations)
+    updated, added = original, []
+    for platform, clips in platforms.items():
+        updated, watch_cards = sync(updated, preferred_links(clips), platform=platform)
+        added.extend(watch_cards)
+    updated, indexed_cards = sync_clip_index(updated, platforms)
+    added = list(dict.fromkeys([*added, *indexed_cards]))
     if updated != original and not args.dry_run:
         args.site.write_text(updated, encoding="utf-8")
     print("added: " + (", ".join(added) if added else "none"))

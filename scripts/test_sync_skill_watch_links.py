@@ -34,10 +34,13 @@ class SkillWatchSyncTests(unittest.TestCase):
                 f"2026-12-12T07:00:00+02:00,claude-lab-ep02-omniroute,AAAAABBBBB3,{channel}/shorts,400\n"
                 "2026-12-12T07:00:00+02:00,d7-night,AAAAABBBBB4,https://www.youtube.com/@other/shorts,81\n"
             )
-            self.assertEqual(syncer.verified_youtube_links(manifest, metrics), {
+            clips = syncer.youtube_clips(manifest, metrics)
+            self.assertEqual(syncer.preferred_links(clips), {
                 "superpowers": "https://www.youtube.com/shorts/AAAAABBBBB2",
                 "omniroute": "https://www.youtube.com/shorts/AAAAABBBBB3",
             })
+            self.assertEqual([clip.url.rsplit('/', 1)[-1] for clip in clips],
+                             ["AAAAABBBBB1", "AAAAABBBBB2", "AAAAABBBBB3"])
 
     def test_platform_links_share_a_single_group_in_either_order(self):
         page = ('<article id="n8n-reel-format"><span class="number">בקרוב / אוטומציה</span>'
@@ -67,9 +70,11 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d4-evening,tiktok,published_verified_time_unknown,,https://www.tiktok.com/@chazon.ai/video/3,280\n"
                 "d4-night,tiktok,published_verified_time_unknown,,https://www.tiktok.com/@someone/video/4,9000\n"
             )
-            self.assertEqual(syncer.verified_links(ledger, platform="tiktok"), {
+            clips = syncer.ledger_clips(ledger, platform="tiktok")
+            self.assertEqual(syncer.preferred_links(clips), {
                 "browser-use": "https://www.tiktok.com/@chazon.ai/video/3",
             })
+            self.assertEqual([clip.url.rsplit('/', 1)[-1] for clip in clips], ["2", "3"])
 
     def test_only_verified_future_day_gets_watch_link(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +96,7 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d10-night,instagram,published_verified,2026-12-16T21:30:00+02:00,https://www.instagram.com/reel/Blender/\n"
                 "d11-morning,instagram,published_verified,2026-12-17T09:00:00+02:00,https://www.instagram.com/reel/Ollama/\n",
                 encoding="utf-8")
-            links = syncer.verified_links(ledger)
+            links = syncer.preferred_links(syncer.ledger_clips(ledger, platform="instagram"))
             self.assertEqual(links, {
                 "gstack-design-review": "https://www.instagram.com/reel/Morning/",
                 "llm-council": "https://www.instagram.com/reel/Council/",
@@ -129,7 +134,7 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d6-evening,instagram,published_verified_time_unknown,,https://www.instagram.com/reel/Observed/\n"
                 "d8-morning,instagram,published_verified,,https://www.instagram.com/reel/Incomplete/\n",
                 encoding="utf-8")
-            self.assertEqual(syncer.verified_links(ledger), {
+            self.assertEqual(syncer.preferred_links(syncer.ledger_clips(ledger, platform="instagram")), {
                 "playwright-mcp": "https://www.instagram.com/reel/Observed/",
             })
 
@@ -141,7 +146,27 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d11-night,instagram,published_verified,2026-12-17T21:30:00+02:00,https://www.instagram.com/reel/Real/\n",
                 encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "lacks a selected skill card"):
-                syncer.verified_links(ledger)
+                syncer.ledger_clips(ledger, platform="instagram")
+
+    def test_search_indexes_every_verified_clip_without_requiring_a_watch_button(self):
+        page = '<script type="application/json" id="verified-clip-index">{"youtube":{"yt":"rea"}}</script>'
+        posts = {"instagram": [syncer.Clip("superpowers", "https://www.instagram.com/reel/First/"),
+                               syncer.Clip("superpowers", "https://www.instagram.com/reel/Second/")]}
+        updated, changed = syncer.sync_clip_index(page, posts)
+        self.assertIn('"https://www.instagram.com/reel/First/":"superpowers"', updated)
+        self.assertIn('"https://www.instagram.com/reel/Second/":"superpowers"', updated)
+        self.assertIn('"youtube":{"yt":"rea"}', updated)
+        self.assertEqual(changed, ["superpowers"])
+        self.assertEqual(syncer.sync_clip_index(updated, posts), (updated, []))
+        without_posts, changed = syncer.sync_clip_index(updated, {"instagram": []})
+        self.assertIn('"instagram":{}', without_posts)
+        self.assertEqual(changed, ["superpowers"])
+
+    def test_duplicate_clip_on_different_skills_is_rejected(self):
+        page = '<script type="application/json" id="verified-clip-index">{}</script>'
+        url = "https://www.instagram.com/reel/Conflicting/"
+        with self.assertRaisesRegex(ValueError, "more than one skill"):
+            syncer.sync_clip_index(page, {"instagram": [syncer.Clip("rea", url), syncer.Clip("rea-video", url)]})
 
     def test_missing_card_is_not_silently_omitted(self):
         with self.assertRaisesRegex(ValueError, "missing from the skills page"):

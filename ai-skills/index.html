@@ -111,7 +111,7 @@
       </section>
       <section id="skills" aria-labelledby="skills-title">
         <h2 class="intro" id="skills-title">הסקילים בסדרה</h2>
-        <div class="find"><label for="skill-search">מחפשים סקיל?</label><input id="skill-search" type="search" placeholder="שם הכלי או מילת התגובה" autocomplete="off"></div>
+        <div class="find"><label for="skill-search">מחפשים סקיל?</label><input id="skill-search" type="search" placeholder="שם, מילת תגובה או קישור" dir="auto" autocomplete="off" aria-describedby="skill-count"></div>
         <p class="find-count" id="skill-count" role="status" aria-live="polite"></p>
         <div class="grid" id="skill-grid">
           <article id="superpowers"><span class="number">יום 01 / סוכנים</span><h3>Superpowers</h3><p>הסקילים עוזרים לסוכן להבין את המשימה, להכין תוכנית, לחלק את העבודה ולבדוק את התוצאה.</p><div class="card-links"><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">לריפו המקורי ב־GitHub ↗</a><a class="watch" href="https://www.instagram.com/reel/Dgo16SeTZuu/" rel="noopener noreferrer">Instagram ↗</a><a class="watch-tiktok" href="https://www.tiktok.com/@chazon.ai/video/7716282437818453268" rel="noopener noreferrer">TikTok ↗</a><a class="watch-youtube" href="https://www.youtube.com/shorts/x8ieCMCFHqI" rel="noopener noreferrer">YouTube ↗</a></div><details class="quickstart"><summary>איך מתחילים?</summary><p>ב־Codex App: פתחו Plugins, חפשו Superpowers ולחצו על +. בכלי אחר, פתחו את הוראות ההתקנה בריפו המקורי; ההתקנה נפרדת לכל כלי.</p></details></article>
@@ -164,6 +164,7 @@
     </main>
     <footer><p>Chazon Assistant · מאגר משאבים פתוח</p><p>הכלים שייכים ליוצרים שלהם. הקישורים מובילים לריפו המקורי.</p><p><a href="https://www.chazon.co.il/" rel="noopener noreferrer">על חזון והעבודה שלנו ↗</a></p></footer>
   </div>
+  <script type="application/json" id="verified-clip-index">{"instagram":{"https://www.instagram.com/reel/Dgo16SeTZuu/":"superpowers","https://www.instagram.com/reel/Dgp3OCDTX9N/":"superpowers","https://www.instagram.com/reel/DgqLz2tzmyF/":"superpowers","https://www.instagram.com/reel/Dgraz0Yziqo/":"frontend-design","https://www.instagram.com/reel/DgscAwlzzl0/":"frontend-design","https://www.instagram.com/reel/DgswnTMzGE8/":"frontend-design","https://www.instagram.com/reel/Dgt_mnHTU32/":"ui-ux-pro-max","https://www.instagram.com/reel/Dguvk2pTVLU/":"omniroute","https://www.instagram.com/reel/DgvAxNyz27s/":"ui-ux-pro-max","https://www.instagram.com/reel/DgvVXxqzKeI/":"ui-ux-pro-max","https://www.instagram.com/reel/DgwkTv6znEp/":"browser-use","https://www.instagram.com/reel/Dgx6IPvT_Ny/":"browser-use","https://www.instagram.com/reel/Dgxljx1Tzlo/":"browser-use","https://www.instagram.com/reel/DgzJI0-Tyl3/":"rea"},"tiktok":{"https://www.tiktok.com/@chazon.ai/video/7716281380149153025":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716282233488706837":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716282437818453268":"superpowers","https://www.tiktok.com/@chazon.ai/video/7716285720289201428":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716290317728615700":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716290911054892308":"frontend-design","https://www.tiktok.com/@chazon.ai/video/7716316135280364821":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716316705395313940":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716317610287156532":"ui-ux-pro-max","https://www.tiktok.com/@chazon.ai/video/7716321503574265094":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716323729160047892":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716323938007108884":"browser-use","https://www.tiktok.com/@chazon.ai/video/7716351823350730036":"rea","https://www.tiktok.com/@chazon.ai/video/7716353991340199169":"rea","https://www.tiktok.com/@chazon.ai/video/7716356397625036052":"rea"},"youtube":{"https://www.youtube.com/shorts/9KMWn4N5Bso":"frontend-design","https://www.youtube.com/shorts/U2mplhd--FY":"superpowers","https://www.youtube.com/shorts/X7IL1q_tBZQ":"superpowers","https://www.youtube.com/shorts/XZvF-5Q7Evk":"rea","https://www.youtube.com/shorts/a47eF9KoPRo":"frontend-design","https://www.youtube.com/shorts/gkFeAcgP2Pk":"omniroute","https://www.youtube.com/shorts/tMRBAp9pMkk":"frontend-design","https://www.youtube.com/shorts/x8ieCMCFHqI":"superpowers"}}</script>
   <script>
     const search = document.getElementById('skill-search');
     const grid = document.getElementById('skill-grid');
@@ -187,25 +188,69 @@
       .replace(/[-/\u05BE]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+
+    function clipKey(value) {
+      let url;
+      try { url = new URL(value); } catch { return null; }
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) return null;
+      const host = url.hostname.replace(/^(www\.|m\.)/, '');
+      if (host === 'instagram.com') {
+        const code = url.pathname.match(/^\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)\/?$/)?.[1];
+        return code ? `instagram:${code}` : null;
+      }
+      if (host === 'tiktok.com') {
+        const id = url.pathname.match(/^\/@chazon\.ai\/video\/(\d+)\/?$/i)?.[1];
+        return id ? `tiktok:${id}` : null;
+      }
+      if (host === 'youtube.com' || host === 'youtu.be') {
+        const id = host === 'youtu.be' ? url.pathname.slice(1).replace(/\/$/, '')
+          : url.pathname === '/watch' ? url.searchParams.get('v')
+          : url.pathname.match(/^\/shorts\/([\w-]+)\/?$/)?.[1];
+        return id && /^[\w-]{11}$/.test(id) ? `youtube:${id}` : null;
+      }
+      return null;
+    }
+
+    const cardByClip = new Map();
+    function indexClip(url, card) {
+      const key = clipKey(url);
+      if (!key || !card) return;
+      const previous = cardByClip.get(key);
+      cardByClip.set(key, previous === undefined || previous === card ? card : null);
+    }
+    for (const card of cards) {
+      for (const link of card.querySelectorAll('.watch, .watch-tiktok, .watch-youtube')) indexClip(link.href, card);
+    }
+    const verifiedClips = JSON.parse(document.getElementById('verified-clip-index').textContent);
+    for (const platform of Object.values(verifiedClips)) {
+      for (const [url, id] of Object.entries(platform)) indexClip(url, document.getElementById(id));
+    }
+
     function filterSkills() {
-      const query = normalize(search.value);
-      const keywordIds = commentKeywords.get(query) || [];
-      const keywordCards = keywordIds.map(id => document.getElementById(id)).filter(Boolean);
-      const ordered = [...keywordCards, ...cards.filter(card => !keywordCards.includes(card))];
-      const sharedKeyword = keywordCards.length > 1;
+      const input = search.value.trim().replace(/^["״“”]+|["״“”]+$/g, '').trim();
+      const query = normalize(input);
+      const linkSearch = /^https?:\/\//i.test(input);
+      const clipCard = linkSearch ? cardByClip.get(clipKey(input)) : null;
+      const keywordIds = linkSearch ? [] : commentKeywords.get(query) || [];
+      const matchingCards = clipCard ? [clipCard] : keywordIds.map(id => document.getElementById(id)).filter(Boolean);
+      const ordered = [...matchingCards, ...cards.filter(card => !matchingCards.includes(card))];
+      const sharedKeyword = matchingCards.length > 1;
       let visible = 0;
       for (const card of ordered) {
-        const matches = !query || keywordCards.includes(card) ||
-          (!sharedKeyword && normalize(`${card.id} ${card.textContent}`).includes(query));
+        const matches = !query || matchingCards.includes(card) ||
+          (!linkSearch && !sharedKeyword && normalize(`${card.id} ${card.textContent}`).includes(query));
         card.hidden = !matches;
         if (matches) visible += 1;
       }
       grid.append(...ordered);
-      const details = keywordCards.length === 1 && keywordCards[0].querySelector('details');
+      const details = matchingCards.length === 1 && matchingCards[0].querySelector('details');
       if (details) details.open = true;
-      count.textContent = sharedKeyword
+      count.textContent = clipCard ? 'מצאנו את הסקיל מהסרטון.' : sharedKeyword
         ? 'כמה פרקים השתמשו באותה מילה. בחרו את הכלי מהסרטון שלכם.'
         : `מוצגים ${visible} מתוך ${cards.length} סקילים`;
+      empty.textContent = linkSearch
+        ? 'נסו את הכתובת המלאה של הסרטון, את שם הכלי או את מילת התגובה.'
+        : 'לא נמצא סקיל בשם הזה. אפשר לנסות שם כלי אחר או לשאול בקהילה.';
       empty.hidden = visible !== 0;
     }
     search.value = new URLSearchParams(location.search).get('q') || '';
