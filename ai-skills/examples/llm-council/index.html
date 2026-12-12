@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a22">
+  <meta name="description" content="איך הופכים רעיון לחנות לניסוי ראשון. שלוש זוויות מתוך פרק מועצת היועצים של חזון, תוצאת בדיקה מקומית והפרומפט להתנסות.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/llm-council/">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <title>לפני שפותחים חנות | LLM Council של חזון</title>
+  <style>
+    @font-face {
+      font-family: Rubik;
+      src: url("../../../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    :root { color-scheme: dark; --ink: #fff4e7; --muted: #ddd0c6; --gold: #f2cfa1; --line: #504550; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 18% 5%, #3e3235, transparent 36rem), #191a22; color: var(--ink); font: 1rem/1.65 Rubik, system-ui, sans-serif; }
+    main { width: min(790px, calc(100% - 32px)); margin-inline: auto; padding-block: 20px 48px; }
+    a { color: var(--gold); text-underline-offset: .23em; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .back, .actions a { display: inline-flex; align-items: center; min-height: 44px; }
+    header { display: grid; gap: 16px; align-items: center; margin-block: 20px 24px; }
+    h1, h2, h3, p { margin-block-start: 0; }
+    h1 { font-size: clamp(2.05rem, 6.7vw, 3.5rem); line-height: 1.08; margin-block-end: 10px; }
+    h2 { font-size: clamp(1.2rem, 4.8vw, 1.55rem); line-height: 1.25; margin-block-end: 9px; }
+    h3 { line-height: 1.25; margin-block-end: 6px; font-size: 1.04rem; }
+    p, li, figcaption { color: var(--muted); }
+    p { margin-block-end: 9px; }
+    p:last-child { margin-block-end: 0; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 15px; }
+    figcaption { margin-block-start: 5px; font-size: .83rem; }
+    .panel { margin-block-end: 13px; padding: clamp(13px, 4.2vw, 25px); background: #29242d; border: 1px solid var(--line); border-radius: 18px; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px; }
+    .checks article { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #322c36; }
+    ol { padding-inline-start: 1.4em; }
+    li + li { margin-block-start: 7px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 11px; }
+    .actions a { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--line); }
+    .actions .primary { background: var(--gold); color: #241d1e; font-weight: 700; }
+    @media (min-width: 680px) { header { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../?q=llm-council#skills">← חזרה למאגר הסקילים</a>
+    <header>
+      <div>
+        <h1>מה בודקים לפני שפותחים חנות?</h1>
+        <p>בפרק של חזון העלינו רעיון לחנות עם Shopify ו־AliExpress. שלושה יועצים בדמו הסתכלו על אותו רעיון מזוויות שונות. כל אחד הוציא ממנו דבר אחד שאפשר לבדוק.</p>
+      </div>
+      <figure>
+        <img src="council-room.webp" width="720" height="704" alt="חזון ושלושה יועצים מאוירים סביב שולחן הדיון של 3D Lab.">
+        <figcaption>פריים מפרק המועצה של חזון.</figcaption>
+      </figure>
+    </header>
+
+    <section class="panel" aria-labelledby="three-checks">
+      <h2 id="three-checks">שלוש שאלות שהמועצה העלתה בפרק</h2>
+      <div class="checks">
+        <article><h3>נועה · ביקוש</h3><p>למי מיועד המוצר, ואיזה סימן שאפשר לבדוק היום מעיד שיש לו ביקוש?</p></article>
+        <article><h3>אורי · ספק ומשלוח</h3><p>מה אפשר לגלות מהזמנת דוגמה לעצמנו על האיכות, האריזה וזמן האספקה?</p></article>
+        <article><h3>מיה · עלויות</h3><p>אילו עלויות צריך למדוד כדי לדעת אם נשאר מרווח, כולל משלוח, עמלות והחזרות?</p></article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="local-test">
+      <h2 id="local-test">מה יצא מהבדיקה המקומית שלנו</h2>
+      <p>שלושה מודלים מקומיים ענו על אותה שאלה ואז דירגו את התשובות. שלושתם העדיפו את התשובה שהציעה להזמין דוגמה אחת ולמדוד איכות, זמן משלוח ומחיר סופי. התוצאה היא הצעה לבדיקה, ועדיין צריך לאסוף את הנתונים האלה.</p>
+      <p>ההרצה שלנו השתמשה בגרסה של <bdi>Karpathy LLM Council</bdi> עם <bdi>Ollama</bdi>. בפרק המחזנו שלוש זוויות. הסקיל המקושר עבור <bdi>Claude</bdi> מתאר חמישה יועצים, ביקורת הדדית וסיכום.</p>
+      <div class="actions">
+        <a href="https://github.com/karpathy/llm-council">לפרויקט של <bdi>Karpathy</bdi> ↗</a>
+        <a href="https://help.shopify.com/en/manual/products/dropshipping/creating-a-product-line/choosing-suppliers">למדריך הספקים של <bdi>Shopify</bdi> ↗</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="practice">
+      <h2 id="practice">נסו על רעיון שלכם</h2>
+      <ol>
+        <li>כתבו החלטה אחת שצריך לקבל, מי מושפע ממנה ומה כבר ידוע.</li>
+        <li>בקשו מהמועצה להפריד בין מידע שאפשר לאמת לבין הנחות, ולסכם את נקודות המחלוקת.</li>
+        <li>בחרו ניסוי אחד ובקשו להגדיר מה תמדדו ואיזו תוצאה תגרום לכם לעצור או להמשיך.</li>
+      </ol>
+      <div class="actions">
+        <a class="primary" href="../../?q=llm-council#council-prompt">לפרומפט להעתקה במאגר</a>
+        <a href="https://github.com/aiwithremy/claude-skills-llm-council">לסקיל המקורי ולהתקנה ב־GitHub ↗</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="follow">
+      <h2 id="follow">לניסוי הבא של חזון</h2>
+      <div class="actions"><a href="https://www.instagram.com/chazon.ai/">לעקוב אחרי <bdi>@chazon.ai</bdi> ↗</a></div>
+    </section>
+  </main>
+</body>
+</html>
