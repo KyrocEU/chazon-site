@@ -15,7 +15,8 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>מאגר הסקילים | Chazon Assistant</title>
   <script>
-    if (new URLSearchParams(location.search).get('guide') === 'making-motion') {
+    const oldMotionLink = !location.hash && location.search === '?q=making-motion';
+    if (new URLSearchParams(location.search).get('guide') === 'making-motion' || oldMotionLink) {
       location.replace(new URL('examples/making-motion/', location.href).href);
     }
   </script>
