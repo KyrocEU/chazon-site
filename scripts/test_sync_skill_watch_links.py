@@ -42,6 +42,28 @@ class SkillWatchSyncTests(unittest.TestCase):
             self.assertEqual([clip.url.rsplit('/', 1)[-1] for clip in clips],
                              ["AAAAABBBBB1", "AAAAABBBBB2", "AAAAABBBBB3"])
 
+    def test_youtube_sighting_can_verify_a_short_without_a_view_counter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            manifest = folder / "shorts.json"
+            metrics = folder / "views.csv"
+            vid = "AAAAABBBBB1"
+            name = "claude-lab-ep06-magen-launch"
+            url = f"https://www.youtube.com/shorts/{vid}"
+            manifest.write_text(json.dumps({"channel": syncer.YOUTUBE_CHANNEL,
+                "channel_id": syncer.YOUTUBE_CHANNEL_ID,
+                "shorts": [{"content_id": name, "url": url, "scheduled_at": "2026-12-13T09:00:00+02:00"}]}))
+            metrics.write_text("observed_at,content_id,video_id,source_url,views\n")
+            receipt = folder / f"{name}.json"
+            sighting = {"content_id": name, "video_id": vid, "source_url": url,
+                        "channel_id": syncer.YOUTUBE_CHANNEL_ID, "first_seen_at": "2026-12-13T09:00:25+02:00"}
+            receipt.write_text(json.dumps(sighting))
+            self.assertEqual(syncer.youtube_clips(manifest, metrics, folder), [syncer.Clip("magen-launch", url)])
+            for change in ({"video_id": "AAAAABBBBB2"}, {"channel_id": "other"},
+                           {"first_seen_at": "2026-12-13T08:59:00+02:00"}):
+                receipt.write_text(json.dumps({**sighting, **change}))
+                self.assertEqual(syncer.youtube_clips(manifest, metrics, folder), [])
+
     def test_platform_links_share_a_single_group_in_either_order(self):
         page = ('<article id="n8n-reel-format"><span class="number">בקרוב / אוטומציה</span>'
                 '<a href="https://github.com/n8n-io/n8n">GitHub</a></article>')
@@ -89,8 +111,8 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "d8-evening,instagram,published_verified,2026-12-14T18:30:00+02:00,https://www.instagram.com/reel/Real/\n"
                 "d8-night,instagram,published_verified,2026-12-14T21:30:00+02:00,https://www.instagram.com/reel/Format/\n"
                 "d9-morning,instagram,published_verified,2026-12-15T09:00:00+02:00,https://www.instagram.com/reel/Manim/\n"
-                "d9-evening,instagram,published_verified,2026-12-15T18:30:00+02:00,https://www.instagram.com/reel/REA/\n"
-                "d9-night,instagram,published_verified,2026-12-15T21:30:00+02:00,https://www.instagram.com/reel/Phoenix/\n"
+                "d9-evening,instagram,published_verified,2026-12-15T18:30:00+02:00,https://www.instagram.com/reel/AgentReach/\n"
+                "d9-night,instagram,published_verified,2026-12-15T21:30:00+02:00,https://www.instagram.com/reel/Rapier/\n"
                 "d10-morning,instagram,published_verified,2026-12-16T09:00:00+02:00,https://www.instagram.com/reel/Workflow/\n"
                 "d10-evening,instagram,published_verified,2026-12-16T18:30:00+02:00,https://www.instagram.com/reel/Handoff/\n"
                 "d10-night,instagram,published_verified,2026-12-16T21:30:00+02:00,https://www.instagram.com/reel/Blender/\n"
@@ -105,8 +127,8 @@ class SkillWatchSyncTests(unittest.TestCase):
                 "deep-agents": "https://www.instagram.com/reel/Real/",
                 "n8n-reel-format": "https://www.instagram.com/reel/Format/",
                 "manim": "https://www.instagram.com/reel/Manim/",
-                "rea-video": "https://www.instagram.com/reel/REA/",
-                "phoenix": "https://www.instagram.com/reel/Phoenix/",
+                "agent-reach": "https://www.instagram.com/reel/AgentReach/",
+                "rapier": "https://www.instagram.com/reel/Rapier/",
                 "github-agentic-workflows": "https://www.instagram.com/reel/Workflow/",
                 "agents-sdk": "https://www.instagram.com/reel/Handoff/",
                 "blender-skills": "https://www.instagram.com/reel/Blender/",

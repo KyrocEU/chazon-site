@@ -24,7 +24,6 @@ CARD_BY_DAY = {
     "d5": "rea",
     "d6": "playwright-mcp",
     "d8": "deep-agents",
-    "d9": "rea-video",
     "d10": "agents-sdk",
 }
 CARD_BY_SLOT = {
@@ -34,7 +33,8 @@ CARD_BY_SLOT = {
     "d8-morning": "deno",
     "d8-night": "n8n-reel-format",
     "d9-morning": "manim",
-    "d9-night": "phoenix",
+    "d9-evening": "agent-reach",
+    "d9-night": "rapier",
     "d10-morning": "github-agentic-workflows",
     "d10-night": "blender-skills",
     "d11-morning": "ollama-local",
@@ -112,7 +112,7 @@ def preferred_links(clips: list[Clip]) -> dict[str, str]:
     return {card: clip.url for card, clip in selected.items()}
 
 
-def youtube_clips(manifest: Path, observations: Path) -> list[Clip]:
+def youtube_clips(manifest: Path, observations: Path, evidence: Path | None = None) -> list[Clip]:
     channel = json.loads(manifest.read_text(encoding="utf-8"))
     if channel.get("channel") != YOUTUBE_CHANNEL or channel.get("channel_id") != YOUTUBE_CHANNEL_ID:
         raise ValueError("YouTube manifest does not match the Chazon business channel")
@@ -141,12 +141,26 @@ def youtube_clips(manifest: Path, observations: Path) -> list[Clip]:
         match = YOUTUBE_SHORT.fullmatch(url)
         content_id = entry.get("content_id", "")
         observation = public_shorts.get((content_id, match.group(1))) if match else None
-        if observation is None:
+        if observation is None and not (match and evidence and re.fullmatch(r"[a-z0-9-]{1,80}", content_id)
+                and youtube_sighting(evidence / f"{content_id}.json", entry, match.group(1))):
             continue
         card = CARD_BY_SPECIAL.get(content_id) or CARD_BY_SLOT.get(content_id) or CARD_BY_DAY.get(content_id.split("-")[0])
         if card:
-            clips.append(Clip(card, url, observation[1]))
+            clips.append(Clip(card, url, observation[1] if observation else -1))
     return clips
+
+
+def youtube_sighting(path: Path, entry: dict, video_id: str) -> bool:
+    try:
+        sighting = json.loads(path.read_text(encoding="utf-8"))
+        first_seen = datetime.fromisoformat(sighting["first_seen_at"])
+        scheduled = datetime.fromisoformat(entry["scheduled_at"]) if entry.get("scheduled_at") else None
+        return (first_seen.tzinfo is not None and (scheduled is None or first_seen >= scheduled)
+                and sighting.get("channel_id") == YOUTUBE_CHANNEL_ID
+                and sighting.get("content_id") == entry["content_id"]
+                and sighting.get("source_url") == entry["url"] and sighting.get("video_id") == video_id)
+    except (OSError, KeyError, TypeError, ValueError):
+        return False
 
 
 def sync_clip_index(page: str, platforms: dict[str, list[Clip]]) -> tuple[str, list[str]]:
@@ -213,15 +227,18 @@ def main() -> None:
     parser.add_argument("--ledger", type=Path, required=True)
     parser.add_argument("--youtube-manifest", type=Path)
     parser.add_argument("--youtube-observations", type=Path)
+    parser.add_argument("--youtube-publication-evidence", type=Path)
     parser.add_argument("--site", type=Path, default=SITE)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    if bool(args.youtube_manifest) != bool(args.youtube_observations):
+    if bool(args.youtube_manifest) != bool(args.youtube_observations) or (
+            args.youtube_publication_evidence and not args.youtube_manifest):
         parser.error("supply both the YouTube manifest and public observations")
     original = args.site.read_text(encoding="utf-8")
     platforms = {platform: ledger_clips(args.ledger, platform=platform) for platform in ("instagram", "tiktok")}
     if args.youtube_manifest:
-        platforms["youtube"] = youtube_clips(args.youtube_manifest, args.youtube_observations)
+        platforms["youtube"] = youtube_clips(args.youtube_manifest, args.youtube_observations,
+                                             args.youtube_publication_evidence)
     updated, added = original, []
     for platform, clips in platforms.items():
         updated, watch_cards = sync(updated, preferred_links(clips), platform=platform)
