@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="הפעילו שתי נפילות מאותה נקודה והשוו מה קורה עם ובלי גוף התנגשות ב־Rapier. ההדגמה משתמשת במידות השולחן מסצנת המעבדה של חזון.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/rapier/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>למה הכדור עבר דרך השולחן? | Rapier · חזון</title>
+  <style>
+    h1 { max-width: 15ch; }
+    .drops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 16px; }
+    .drop { margin: 0; min-width: 0; }
+    .drop svg { width: 100%; display: block; border: 1px solid var(--line); border-radius: 12px; background: var(--background); }
+    .drop figcaption { color: var(--muted); font-size: .93rem; text-align: center; margin-block: 5px; }
+    .ball { fill: #ffd798; stroke: #fff3d8; stroke-width: 1; }
+    .table { fill: #ac7158; }
+    .legs { fill: #59423f; }
+    .floor { stroke: #8797b0; stroke-width: 1; }
+    .collider { stroke: #81e0e0; stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .playback { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 13px; }
+    .playback button { min-width: 7em; }
+    .playback output { color: var(--gold); font-variant-numeric: tabular-nums; }
+    .timeline { margin-block: 10px; }
+    .timeline input { display: block; min-height: 36px; padding: 0; accent-color: var(--gold); }
+    button:disabled { cursor: default; opacity: .65; }
+  </style>
+  <script type="module" src="replay.js"></script>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="../../?q=rapier#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a></header>
+    <h1>למה הכדור <em>עבר דרך השולחן?</em></h1>
+    <p class="intro">למנוע פיזיקה צריך לתת צורה שאפשר להתנגש בה. השתמשנו במידות משטח השולחן מסצנת המועצה של חזון והרצנו את אותה נפילה פעמיים ב־<bdi>Rapier</bdi>.</p>
+
+    <section class="comparison" aria-labelledby="demo-title">
+      <h2 id="demo-title">אותה נפילה, שני מסלולים</h2>
+      <div class="drops" aria-hidden="true">
+        <figure class="drop">
+          <svg viewBox="0 0 140 150">
+            <path class="legs" d="M36 88h7v44h-7z M97 88h7v44h-7z"/>
+            <rect class="table" x="24" y="81" width="92" height="8" rx="2"/>
+            <path class="floor" d="M14 132h112"/>
+            <circle class="ball" id="ball-without" cx="70" cy="129.6" r="2.4"/>
+          </svg>
+          <figcaption>בלי גוף התנגשות</figcaption>
+        </figure>
+        <figure class="drop">
+          <svg viewBox="0 0 140 150">
+            <path class="legs" d="M36 88h7v44h-7z M97 88h7v44h-7z"/>
+            <rect class="table" x="24" y="81" width="92" height="8" rx="2"/>
+            <rect class="collider" x="24" y="81" width="92" height="8" rx="2"/>
+            <path class="floor" d="M14 132h112"/>
+            <circle class="ball" id="ball-with" cx="70" cy="78.6" r="2.4"/>
+          </svg>
+          <figcaption>עם גוף התנגשות</figcaption>
+        </figure>
+      </div>
+      <div id="controls" hidden>
+        <div class="playback">
+          <button type="button" id="play">נגן נפילה</button>
+          <output for="time" id="time-label" aria-live="off">0.00 שנ׳</output>
+        </div>
+        <div class="timeline">
+          <label for="time">זמן בסימולציה</label>
+          <input type="range" id="time" dir="ltr" min="0" max="2" step="0.01" value="0">
+        </div>
+      </div>
+      <p>בלי גוף התנגשות, הכדור עבר מתחת למשטח אחרי כ־0.37 שניות. עם גוף התנגשות, הוא נעצר עליו ונשאר שם עד סוף המדידה.</p>
+      <p class="fine">האנימציה מנגנת את הגבהים מההרצה המקומית ומחליקה את המעבר בין הדגימות. זו הדגמה פשוטה של כדור ומשטח במידות הסצנה.</p>
+      <div class="sources"><a href="table-drop.json" download>להורדת נתוני ההרצה ↗</a></div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">איך בודקים את זה בפרויקט?</h2>
+      <ol>
+        <li>הניחו כדור דינמי מעל המשטח ובדקו איפה הוא נעצר.</li>
+        <li>הוסיפו למשטח גוף התנגשות מלבני, באותו גובה ועובי שלו.</li>
+        <li>חזרו על ההרצה מאותה נקודה ובדקו את שתי התוצאות.</li>
+      </ol>
+      <div class="sources">
+        <a class="primary" href="https://github.com/pmndrs/react-three-rapier">ל־React Three Rapier ב־GitHub ↗</a>
+        <a href="https://rapier.rs/docs/user_guides/javascript/colliders/">לתיעוד של Rapier ↗</a>
+        <a href="../agent-reach/">איך מצאנו את ההגדרה בתיעוד ←</a>
+      </div>
+    </section>
+    <footer><p><a href="https://www.instagram.com/chazon.ai/">להדגמות הבאות של ‎@chazon.ai באינסטגרם ↗</a></p></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="כך השתמשנו ב־Agent Reach כדי לקרוא תיעוד פתוח, למצוא תשובה שאפשר לבדוק ולנסות אותה בסצנת התלת־ממד של חזון.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/agent-reach/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>הסוכן פתח את הקישור? | Agent Reach · חזון</title>
+  <style>
+    h1 { max-width: 15ch; }
+    .comparison p:last-child { margin-bottom: 0; }
+    code { color: var(--gold); overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="../../?q=agent-reach#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a></header>
+    <h1>הסוכן פתח את הקישור? <em>ככה בדקנו.</em></h1>
+    <p class="intro">בסצנת המעבדה של חזון כדור עבר דרך שולחן. נתנו ל־<bdi>Agent Reach</bdi> לקרוא את תיעוד <bdi>Rapier</bdi> ולמצוא מה צריך להוסיף כדי שהכדור ייעצר.</p>
+
+    <section class="comparison" aria-labelledby="source-title">
+      <h2 id="source-title">שאלה אחת שאפשר לבדוק</h2>
+      <p>״איזו צורה מוסיפים לשולחן מלבני כדי שמנוע הפיזיקה יזהה את המשטח?״</p>
+      <p>הדף שהכלי החזיר מתאר <bdi>colliders</bdi>, הצורות שמשמשות את המנוע לזיהוי מגע. עבור משטח מלבני, הדוגמה בתיעוד משתמשת ב־<bdi><code>ColliderDesc.cuboid</code></bdi>.</p>
+      <div class="sources"><a href="https://rapier.rs/docs/user_guides/javascript/colliders/#creation-and-insertion">פתחו את הקטע בתיעוד של Rapier ↗</a></div>
+    </section>
+
+    <section aria-labelledby="next-step">
+      <h2 id="next-step">מה קרה כשניסינו את זה?</h2>
+      <p>הרצנו את אותה נפילה פעמיים. בפעם הראשונה הכדור נפל לרצפה. בפעם השנייה הוספנו לשולחן את הצורה מהתיעוד והכדור נעצר על המשטח.</p>
+      <div class="sources"><a class="primary" href="../rapier/">להשוואה של שתי הנפילות ←</a></div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">נסו עם קישור משלכם</h2>
+      <ol>
+        <li>בחרו דף תיעוד ציבורי עם שאלה אחת שהתשובה לה נמצאת בו.</li>
+        <li>בקשו מהסוכן להחזיר את כתובת הדף, כותרת הסעיף והתשובה בשורה אחת.</li>
+        <li>פתחו את אותו סעיף ובדקו שהמקור באמת תומך בתשובה. אחר כך נסו את ההוראה על דוגמה קטנה.</li>
+      </ol>
+      <p class="fine">ההרצה של חזון השתמשה בקריאת דף ציבורי דרך Jina Reader. התמיכה במקורות אחרים תלויה בחיבור ובחשבון עבור כל מקור.</p>
+      <div class="sources"><a href="https://github.com/Panniantong/Agent-Reach">ל־Agent Reach ב־GitHub ↗</a></div>
+    </section>
+    <footer><p><a href="https://www.instagram.com/chazon.ai/">להדגמות הבאות של ‎@chazon.ai באינסטגרם ↗</a></p></footer>
+  </main>
+</body>
+</html>

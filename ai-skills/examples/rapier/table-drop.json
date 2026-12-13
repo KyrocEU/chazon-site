@@ -1,0 +1,266 @@
+{
+  "engine": "Rapier JavaScript 0.21.0",
+  "tabletop": {
+    "centerHeight": 0.79,
+    "thickness": 0.12,
+    "topHeight": 0.8500000000000001
+  },
+  "sphereRadius": 0.04,
+  "startY": 1.45,
+  "steps": 120,
+  "timeStep": 0.016666666666666666,
+  "withoutTable": {
+    "withTableCollider": false,
+    "firstStepBelowTable": 22,
+    "finalCenterY": 0.0399,
+    "trajectory": [
+      {
+        "seconds": 0.067,
+        "y": 1.4268
+      },
+      {
+        "seconds": 0.133,
+        "y": 1.3601
+      },
+      {
+        "seconds": 0.2,
+        "y": 1.2497
+      },
+      {
+        "seconds": 0.267,
+        "y": 1.0958
+      },
+      {
+        "seconds": 0.333,
+        "y": 0.8982
+      },
+      {
+        "seconds": 0.4,
+        "y": 0.657
+      },
+      {
+        "seconds": 0.467,
+        "y": 0.3723
+      },
+      {
+        "seconds": 0.533,
+        "y": 0.0439
+      },
+      {
+        "seconds": 0.6,
+        "y": 0.04
+      },
+      {
+        "seconds": 0.667,
+        "y": 0.0399
+      },
+      {
+        "seconds": 0.733,
+        "y": 0.0399
+      },
+      {
+        "seconds": 0.8,
+        "y": 0.0399
+      },
+      {
+        "seconds": 0.867,
+        "y": 0.0399
+      },
+      {
+        "seconds": 0.933,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.067,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.133,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.2,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.267,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.333,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.4,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.467,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.533,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.6,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.667,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.733,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.8,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.867,
+        "y": 0.0399
+      },
+      {
+        "seconds": 1.933,
+        "y": 0.0399
+      },
+      {
+        "seconds": 2,
+        "y": 0.0399
+      }
+    ]
+  },
+  "withTable": {
+    "withTableCollider": true,
+    "firstStepBelowTable": null,
+    "finalCenterY": 0.8899,
+    "trajectory": [
+      {
+        "seconds": 0.067,
+        "y": 1.4268
+      },
+      {
+        "seconds": 0.133,
+        "y": 1.3601
+      },
+      {
+        "seconds": 0.2,
+        "y": 1.2497
+      },
+      {
+        "seconds": 0.267,
+        "y": 1.0958
+      },
+      {
+        "seconds": 0.333,
+        "y": 0.8982
+      },
+      {
+        "seconds": 0.4,
+        "y": 0.89
+      },
+      {
+        "seconds": 0.467,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.533,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.6,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.667,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.733,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.8,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.867,
+        "y": 0.8899
+      },
+      {
+        "seconds": 0.933,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.067,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.133,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.2,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.267,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.333,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.4,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.467,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.533,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.6,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.667,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.733,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.8,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.867,
+        "y": 0.8899
+      },
+      {
+        "seconds": 1.933,
+        "y": 0.8899
+      },
+      {
+        "seconds": 2,
+        "y": 0.8899
+      }
+    ]
+  }
+}
