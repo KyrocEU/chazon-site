@@ -14,6 +14,11 @@
   <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>מאגר הסקילים | Chazon Assistant</title>
+  <script>
+    if (new URLSearchParams(location.search).get('guide') === 'making-motion') {
+      location.replace(new URL('examples/making-motion/', location.href).href);
+    }
+  </script>
   <style>
     @font-face{font-family:Rubik;src:url('../assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2') format('woff2');font-weight:300 900;font-display:swap}
     @font-face{font-family:Rubik;src:url('../assets/rubik-latin-wght-normal-CnQIisVs.woff2') format('woff2');font-weight:300 900;font-display:swap}
