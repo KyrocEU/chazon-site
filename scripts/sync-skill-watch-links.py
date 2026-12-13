@@ -44,6 +44,7 @@ CARD_BY_SPECIAL = {
     "community-making-motion-recap": "making-motion",
     "community-making-motion-trend-part-1": "making-motion",
     "community-making-motion-trend-part-2": "making-motion",
+    "community-making-motion-trend-original": "making-motion",
     "claude-lab-ep02-omniroute": "omniroute",
     "claude-lab-ep05-find-skills-impeccable": "find-skills-impeccable",
     "claude-lab-ep06-magen-launch": "magen-launch",
