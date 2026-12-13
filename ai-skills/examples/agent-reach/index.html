@@ -11,6 +11,11 @@
     h1 { max-width: 15ch; }
     .comparison p:last-child { margin-bottom: 0; }
     code { color: var(--gold); overflow-wrap: anywhere; }
+    .proof { margin-block: 16px; }
+    .proof div { border-inline-start: 2px solid var(--line); padding-inline-start: 12px; }
+    .proof div + div { margin-block-start: 12px; }
+    .proof dt { font-weight: 700; }
+    .proof dd { margin: 3px 0 0; }
   </style>
 </head>
 <body>
@@ -22,8 +27,15 @@
     <section class="comparison" aria-labelledby="source-title">
       <h2 id="source-title">שאלה אחת שאפשר לבדוק</h2>
       <p>״איזו צורה מוסיפים לשולחן מלבני כדי שמנוע הפיזיקה יזהה את המשטח?״</p>
-      <p>הדף שהכלי החזיר מתאר <bdi>colliders</bdi>, הצורות שמשמשות את המנוע לזיהוי מגע. עבור משטח מלבני, הדוגמה בתיעוד משתמשת ב־<bdi><code>ColliderDesc.cuboid</code></bdi>.</p>
-      <div class="sources"><a href="https://rapier.rs/docs/user_guides/javascript/colliders/#creation-and-insertion">פתחו את הקטע בתיעוד של Rapier ↗</a></div>
+      <p>הדף שהכלי החזיר מסביר איך מוסיפים צורה שמשמשת את המנוע לזיהוי מגע. כשפתחנו את המקור, הלשונית של התלת־ממד הציגה את אותה פקודה עם מידה שלישית.</p>
+      <dl class="proof">
+        <div><dt>מה הופיע בפלט של Agent Reach</dt><dd><bdi><code>ColliderDesc.cuboid(0.5, 0.2)</code></bdi></dd></div>
+        <div><dt>מה ראינו בלשונית Example 3D במקור</dt><dd><bdi><code>ColliderDesc.cuboid(0.5, 0.2, 0.1)</code></bdi></dd></div>
+      </dl>
+      <div class="sources">
+        <a href="https://rapier.rs/docs/user_guides/javascript/colliders/#creation-and-insertion">פתחו את הקטע בתיעוד של Rapier ↗</a>
+        <a href="source-check.json" download>הורידו את תוצאת הבדיקה</a>
+      </div>
     </section>
 
     <section aria-labelledby="next-step">
