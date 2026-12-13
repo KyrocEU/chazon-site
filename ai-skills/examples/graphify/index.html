@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ראו איך Graphify מצא את המסלול מאנימציית Manim של חזון אל הפונקציה שקוראת את נתוני הצפייה. כולל קובץ גרף שאפשר לבדוק בעצמכם.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/graphify/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>מאיפה הגיע הנתון? | Graphify · חזון</title>
+  <style>
+    h1 { max-width: 16ch; }
+    .intro code, .path code { color: var(--gold); }
+    .path { padding: 0; list-style: none; margin-block: 18px 0; }
+    .path li { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--line); }
+    .path li + li { padding-block-start: 11px; }
+    .path summary { cursor: pointer; padding: 8px 0; }
+    .path p { margin: 0; padding-block-end: 8px; }
+    .path details[open] summary { color: var(--gold); }
+    .path code, p code { overflow-wrap: anywhere; }
+    pre { border: 1px solid var(--line); border-radius: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    footer { margin-block-start: 30px; border-block-start: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="../../?q=graphify#skills"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a></header>
+    <h1>מאיפה הגיע <em>הנתון בגרף?</em></h1>
+    <p class="intro">בפרק <bdi>Manim</bdi> הצגנו זמני צפייה מתשעה סרטונים של חזון. העברנו ל־<bdi>Graphify</bdi> שלושה קובצי קוד של תהליך ההפקה ושאלנו איפה האנימציה קוראת את המדידות. הוא מצא שני חיבורים והחזיר את השורות בקוד.</p>
+    <div class="sources">
+      <a class="primary" href="https://github.com/Graphify-Labs/graphify">ל־Graphify ב־GitHub ↗</a>
+      <a href="../manim-retention/">לגרף הצפייה של חזון ↗</a>
+    </div>
+
+    <section class="comparison" aria-labelledby="result-heading">
+      <h2 id="result-heading">המסלול שקיבלנו</h2>
+      <p>פתחו כל שלב כדי לראות מה הוא עושה בקוד.</p>
+      <ol class="path">
+        <li><details name="source-step" open>
+          <summary>סצנת הגרף <bdi><code>ChazonRetention</code></bdi></summary>
+          <p>זו הסצנה שמרכיבה את התרשים שהופיע בסרטון. הקישור הראשון מוביל למתודה שנמצאת בתוכה, ב־<bdi><code>retention.py:74</code></bdi>.</p>
+        </details></li>
+        <li><details name="source-step">
+          <summary>בניית הסצנה <bdi><code>construct()</code></bdi></summary>
+          <p>ב־<bdi><code>retention.py:76</code></bdi> המתודה קוראת לפונקציה שמטעינה את המדגם. זו קריאה ישירה ש־Graphify מצא בקוד.</p>
+        </details></li>
+        <li><details name="source-step">
+          <summary>טעינת המדגם <bdi><code>read_sample()</code></bdi></summary>
+          <p>הפונקציה קוראת את המדידות ומחזירה את תשעת הערכים, את תאריך המדידה ואת מספר הסרטונים שבהם זמן הצפייה הממוצע היה מתחת לשלוש שניות.</p>
+        </details></li>
+      </ol>
+      <p class="fine">שני החיבורים סומנו <bdi>EXTRACTED</bdi>. Graphify חילץ אותם ממבנה הקוד. את פעולת הפונקציה בדקנו מול הקוד עצמו.</p>
+    </section>
+
+    <section aria-labelledby="try-heading">
+      <h2 id="try-heading">בדקו את המסלול בעצמכם</h2>
+      <p>המפה המקורית כללה 57 צמתים ו־130 חיבורים. הקובץ להורדה כולל את שלושת הצמתים ושני החיבורים של ההדגמה. שמרו אותו בשם <bdi><code>path-graph.json</code></bdi> והריצו את הפקודה מהתיקייה שבה שמרתם אותו.</p>
+      <div class="sources"><a href="path-graph.json" download>הורדת קובץ הגרף</a><a href="https://github.com/Graphify-Labs/graphify#readme">הוראות ההתקנה ↗</a></div>
+      <pre dir="ltr"><code>uvx --python 3.12 --from graphifyy==0.9.129 graphify path ChazonRetention read_sample --graph path-graph.json</code></pre>
+      <p class="fine">את המפה של חזון יצרנו במצב <bdi><code>--code-only</code></bdi>. בפרויקט משלכם, אפשר לבנות מפה מקומית של קובצי הקוד דרך <bdi><code>graphify extract . --code-only</code></bdi>.</p>
+    </section>
+    <footer><p><a href="https://www.instagram.com/chazon.ai/">לעוד הדגמות של ‎@chazon.ai באינסטגרם ↗</a></p></footer>
+  </main>
+</body>
+</html>

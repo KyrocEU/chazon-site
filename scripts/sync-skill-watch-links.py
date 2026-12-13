@@ -48,6 +48,7 @@ CARD_BY_SPECIAL = {
     "claude-lab-ep02-omniroute": "omniroute",
     "claude-lab-ep05-find-skills-impeccable": "find-skills-impeccable",
     "claude-lab-ep06-magen-launch": "magen-launch",
+    "claude-lab-graphify": "graphify",
 }
 DAY_BY_CARD = {card: day for day, card in CARD_BY_DAY.items()}
 DAY_BY_CARD.update({card: slot.split("-")[0] for slot, card in CARD_BY_SLOT.items()})

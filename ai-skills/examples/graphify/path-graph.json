@@ -1,0 +1,63 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "schema_version": 1,
+    "graphify_version": "0.9.129"
+  },
+  "nodes": [
+    {
+      "id": "retention_chazonretention",
+      "label": "ChazonRetention",
+      "_callable": true,
+      "_origin": "ast",
+      "file_type": "code",
+      "norm_label": "chazonretention",
+      "source_file": "retention.py",
+      "source_location": "L73"
+    },
+    {
+      "id": "retention_chazonretention_construct",
+      "label": ".construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "file_type": "code",
+      "norm_label": ".construct()",
+      "source_file": "retention.py",
+      "source_location": "L74"
+    },
+    {
+      "id": "retention_read_sample",
+      "label": "read_sample()",
+      "_callable": true,
+      "_origin": "ast",
+      "file_type": "code",
+      "norm_label": "read_sample()",
+      "source_file": "retention.py",
+      "source_location": "L63"
+    }
+  ],
+  "links": [
+    {
+      "source": "retention_chazonretention",
+      "target": "retention_chazonretention_construct",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "retention.py",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "retention_chazonretention_construct",
+      "target": "retention_read_sample",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "retention.py",
+      "source_location": "L76",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}
