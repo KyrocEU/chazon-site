@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="איך מחליפים חפץ בסרטון קיים ב־Higgsfield Genjutsu. ארבעה צעדים בעברית ופרומפט שאפשר להעתיק.">
+  <link rel="canonical" href="https://kyroceu.github.io/chazon-site/ai-skills/examples/genjutsu/">
+  <link rel="stylesheet" href="../lighthouse/style.css">
+  <title>החלפת אובייקטים בווידאו עם Genjutsu · חזון</title>
+  <style>
+    main { max-width: 720px; }
+    header { margin-block-end: 28px; }
+    h1 { max-width: none; }
+    .steps { padding-inline-start: 1.45em; }
+    .steps li { padding-inline-start: .25em; margin-block: 12px; }
+    .steps li::marker { color: var(--gold); font-weight: 700; }
+    .prompt { padding: 14px 16px; background: var(--background); border-inline-start: 3px solid var(--gold); border-radius: 8px; }
+    .prompt p { margin: 0; text-align: left; }
+    .prompt-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-block-start: 12px; }
+    .prompt-actions[hidden] { display: none; }
+    .prompt-actions button { min-height: 44px; }
+    .hero-action { display: inline-flex; padding: 8px 15px; min-height: 44px; align-items: center; font-weight: 700; border: 1px solid var(--line); border-radius: 9px; }
+    .tip { margin-block-start: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../"><img src="../../chazon-mark.png" width="37" height="37" alt="">מאגר הסקילים של חזון</a>
+    </header>
+    <h1>איך מחליפים חפץ בסרטון עם <bdi>Genjutsu</bdi>?</h1>
+    <p class="intro">יש לכם שוט טוב ורוצים להחליף רק את מה שמופיע בו? <bdi>Objects swap</bdi> של <bdi>Higgsfield</bdi> מיועד להחלפה נקודתית תוך שמירה על התנועה והצילום.</p>
+    <a class="hero-action" href="https://higgsfield.ai/genjutsu">לפתוח את <bdi>&nbsp;Genjutsu</bdi> ↗</a>
+
+    <section aria-labelledby="steps">
+      <h2 id="steps">ארבעה צעדים</h2>
+      <ol class="steps">
+        <li>ב־<bdi>Higgsfield</bdi> פתחו <bdi>Video → Create Video</bdi>, בחרו במודל <bdi>Higgsfield Genjutsu</bdi> ואז במצב <bdi>Objects swap</bdi>.</li>
+        <li>העלו את הווידאו המקורי. לניסיון ראשון בחרו שוט אחד פשוט של <bdi>4–8</bdi> שניות. הכלי מקבל קליפים באורך <bdi>4–30</bdi> שניות.</li>
+        <li>הוסיפו תמונת רפרנס ברורה של החפץ החדש. הפעילו את <bdi>Prompt</bdi> וכתבו איזה חפץ להחליף, איפה הוא מופיע ומה חשוב לשמור.</li>
+        <li>לחצו <bdi>Generate</bdi>. צפו בכל הקליפ ובדקו שהחפץ זז עם היד, שהאצבעות מופיעות מעליו כשהן מסתירות אותו ושהצל נשאר טבעי.</li>
+      </ol>
+    </section>
+
+    <section class="comparison" aria-labelledby="try">
+      <h2 id="try">דוגמה לניסיון ראשון</h2>
+      <p>צלמו שוט קצר שבו אתם מרימים כוס לבנה, והעלו תמונה של הספל שרוצים להכניס במקומה.</p>
+      <div class="prompt" dir="ltr">
+        <p id="swap-prompt" lang="en">Replace only the white cup in my right hand with the blue mug from the reference image. Keep the original camera movement, hand motion, lighting, and background. Keep my fingers in front of the mug wherever they overlap.</p>
+      </div>
+      <div class="prompt-actions" id="copy-actions" hidden>
+        <button type="button" id="copy-prompt">להעתיק את הפרומפט</button>
+        <output id="copy-result" role="status"></output>
+      </div>
+      <p class="tip"><strong>אם הקצוות קופצים</strong>, נסו קליפ קצר יותר ותמונת רפרנס בזווית דומה לחפץ המקורי.</p>
+    </section>
+
+    <p class="fine"><a href="https://higgsfield.ai/creator-hub/help-center/tools/how-do-i-use-genjutsu">המדריך הרשמי של <bdi>Higgsfield</bdi></a></p>
+  </main>
+  <script>
+    if (navigator.clipboard?.writeText) {
+      const copyActions = document.getElementById('copy-actions');
+      const status = document.getElementById('copy-result');
+      copyActions.hidden = false;
+      document.getElementById('copy-prompt').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('swap-prompt').textContent.trim());
+          status.textContent = 'הפרומפט הועתק.';
+        } catch {
+          status.textContent = 'אפשר לסמן את הטקסט ולהעתיק ידנית.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
