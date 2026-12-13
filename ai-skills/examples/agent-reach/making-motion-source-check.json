@@ -1,0 +1,20 @@
+{
+  "tool": "Agent Reach",
+  "action": "public page read",
+  "backend": "jina",
+  "checked_at": "2026-12-13T07:17:14.607443+00:00",
+  "returned_title": "איך נותנים תנועה לדמות? | Chazon 3D Lab",
+  "returned_url": "https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/",
+  "returned_excerpt": "הזזנו את היד בין שתי תנוחות ובדקנו שוב את אותו שוט. בבדיקה ב־Blender היד חצתה את הגוף או הבגד ב־18 מתוך 49 פריימים לפני התיקון, ובאפס אחריו.",
+  "verified_directly": {
+    "section_url": "https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/#hand-gesture",
+    "measurements_url": "https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/hand-measurements.json",
+    "measurements_sha256": "723dc58ce52ea35660103331a63e4546a538bb624420d2ab7138b81c9b7f97b6",
+    "inspected_frames": 49,
+    "overlap_frames_before": 18,
+    "overlap_frames_after": 0,
+    "comparison_frame": 38,
+    "before_image_url": "https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/hand-before.jpg",
+    "after_image_url": "https://kyroceu.github.io/chazon-site/ai-skills/examples/making-motion/hand-after.jpg"
+  }
+}
