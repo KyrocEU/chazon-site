@@ -66,7 +66,7 @@ async function setupReplay() {
     setTime(seconds);
   });
 
-  setTime(0);
+  setTime(duration);
   document.querySelector('#controls').hidden = false;
 }
 

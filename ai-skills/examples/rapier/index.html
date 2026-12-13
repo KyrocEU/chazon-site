@@ -59,27 +59,29 @@
       <div id="controls" hidden>
         <div class="playback">
           <button type="button" id="play">נגן נפילה</button>
-          <output for="time" id="time-label" aria-live="off">0.00 שנ׳</output>
+          <output for="time" id="time-label" aria-live="off">2.00 שנ׳</output>
         </div>
         <div class="timeline">
           <label for="time">זמן בסימולציה</label>
-          <input type="range" id="time" dir="ltr" min="0" max="2" step="0.01" value="0">
+          <input type="range" id="time" dir="ltr" min="0" max="2" step="0.01" value="2">
         </div>
       </div>
       <p>בלי גוף התנגשות, הכדור עבר מתחת למשטח אחרי כ־0.37 שניות. עם גוף התנגשות, הוא נעצר עליו ונשאר שם עד סוף המדידה.</p>
       <p class="fine">האנימציה מנגנת את הגבהים מההרצה המקומית ומחליקה את המעבר בין הדגימות. זו הדגמה פשוטה של כדור ומשטח במידות הסצנה.</p>
-      <div class="sources"><a href="table-drop.json" download>להורדת נתוני ההרצה ↗</a></div>
+      <div class="sources"><a href="table-drop.json" download>להורדת נתוני ההרצה</a></div>
     </section>
 
     <section aria-labelledby="try">
       <h2 id="try">איך בודקים את זה בפרויקט?</h2>
+      <p>התרגיל כולל את הסקריפט שהפיק את שני המסלולים, את גרסת Rapier ששימשה אותנו ואת נתוני ההשוואה. חלצו את הקובץ ופעלו לפי ההוראות להרצה עם <bdi>Node.js</bdi>.</p>
+      <div class="sources"><a class="primary" href="chazon-rapier-table-drop.zip" download>הורידו את התרגיל להרצה</a></div>
       <ol>
         <li>הניחו כדור דינמי מעל המשטח ובדקו איפה הוא נעצר.</li>
         <li>הוסיפו למשטח גוף התנגשות מלבני, באותו גובה ועובי שלו.</li>
         <li>חזרו על ההרצה מאותה נקודה ובדקו את שתי התוצאות.</li>
       </ol>
       <div class="sources">
-        <a class="primary" href="https://github.com/pmndrs/react-three-rapier">ל־React Three Rapier ב־GitHub ↗</a>
+        <a href="https://github.com/pmndrs/react-three-rapier">ל־React Three Rapier ב־GitHub ↗</a>
         <a href="https://rapier.rs/docs/user_guides/javascript/colliders/">לתיעוד של Rapier ↗</a>
         <a href="../agent-reach/">איך מצאנו את ההגדרה בתיעוד ←</a>
       </div>
