@@ -1,0 +1,339 @@
+{
+  "observed_at": "2026-12-13T00:14:53.811041+00:00",
+  "ollama_version": "0.40.21",
+  "schema_documentation": "https://docs.ollama.com/capabilities/structured-outputs",
+  "cases_per_model": 5,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "problem": {
+        "type": "string",
+        "enum": [
+          "lighting_flicker",
+          "object_intersection",
+          "other"
+        ]
+      },
+      "shot_person": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "evidence": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "problem",
+      "shot_person",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "think": false,
+    "temperature": 0,
+    "seed": 41,
+    "num_ctx": 4096
+  },
+  "system": {
+    "chip": "Apple M5",
+    "unified_memory_gb": 16
+  },
+  "scope": "Five cases per model. Four Chazon editing notes and one constructed control. Three cases are shown. Duration is the median of responses two through five.",
+  "models": [
+    {
+      "model": "qwen3.5:0.8b-q8_0",
+      "schema_passed": 5,
+      "content_passed": 1,
+      "runner": {
+        "size": 1087121652,
+        "size_vram": 1087121652,
+        "context_length": 4096
+      },
+      "median_warm_ms": 301.8,
+      "examples": [
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה",
+            "evidence": "לא טוב בתאורה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "object_intersection",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "object_intersection",
+            "shot_person": "Shmuel",
+            "evidence": "היד שלו השמאלית"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה",
+            "evidence": "התאורה יציבה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": false,
+            "shot_person": true,
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:2b-q4_K_M",
+      "schema_passed": 5,
+      "content_passed": 4,
+      "runner": {
+        "size": 1626865662,
+        "size_vram": 1626865662,
+        "context_length": 4096
+      },
+      "median_warm_ms": 544.5,
+      "examples": [
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "null",
+            "evidence": "לא טוב בתאורה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "object_intersection",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "object_intersection",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית עוברת את המסך"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": "מיה",
+            "evidence": "התאורה יציבה"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "schema_passed": 5,
+      "content_passed": 4,
+      "runner": {
+        "size": 3152229169,
+        "size_vram": 3152229169,
+        "context_length": 4096
+      },
+      "median_warm_ms": 1176.0,
+      "examples": [
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה",
+            "evidence": "לא טוב בתאורה משתגעת"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "object_intersection",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "object_intersection",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית עוברת את המסך"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": "null",
+            "evidence": "התאורה יציבה עכשיו"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:4b",
+      "schema_passed": 5,
+      "content_passed": 3,
+      "runner": {
+        "size": 4065449488,
+        "size_vram": 4065449488,
+        "context_length": 4096
+      },
+      "median_warm_ms": 1015.6,
+      "examples": [
+        {
+          "id": "mia",
+          "note": "לא טוב בתאורה משתגעת כשרואים רק את מיה",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "lighting_flicker",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "lighting_flicker",
+            "shot_person": null,
+            "evidence": "משתגעת"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "hand",
+          "note": "היד שלו השמאלית עוברת את המסך",
+          "source": "chazon_feedback",
+          "expected": {
+            "problem": "object_intersection",
+            "shot_person": null
+          },
+          "ticket": {
+            "problem": "object_intersection",
+            "shot_person": null,
+            "evidence": "היד שלו השמאלית עוברת את המסך"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": true,
+            "verbatim": true
+          }
+        },
+        {
+          "id": "resolved",
+          "note": "בשוט של מיה התאורה יציבה עכשיו ואין פליקרים.",
+          "source": "control",
+          "expected": {
+            "problem": "other",
+            "shot_person": "מיה"
+          },
+          "ticket": {
+            "problem": "other",
+            "shot_person": "null",
+            "evidence": "התאורה יציבה עכשיו"
+          },
+          "checks": {
+            "schema": true,
+            "problem": true,
+            "shot_person": false,
+            "verbatim": true
+          }
+        }
+      ]
+    }
+  ]
+}
