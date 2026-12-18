@@ -1,0 +1,370 @@
+{
+  "id": "ChazonLabSocial3",
+  "name": "Chazon | One reel to four destinations",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "e1c05187-2488-4e21-8727-4df40b8b8859",
+      "name": "Start",
+      "position": [
+        0,
+        20
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "7a54aa17-94a6-4eb3-b4eb-e929f53aceb6",
+      "name": "Reel + cover",
+      "position": [
+        200,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"id\": \"bakery-01\",\n    \"video\": \"square.mp4\",\n    \"ratio\": \"1:1\",\n    \"approved\": true,\n    \"cover\": \"bakery-cover.jpg\",\n    \"title\": \"מי אמר שפותחים בשבע?\",\n    \"caption\": \"שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.\",\n    \"text_by_channel\": {\n      \"youtube\": \"איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון.\"\n    }\n  },\n  {\n    \"id\": \"bakery-01\",\n    \"video\": \"bakery-reel.mp4\",\n    \"ratio\": \"9:16\",\n    \"approved\": true,\n    \"cover\": \"bakery-cover.jpg\",\n    \"title\": \"מי אמר שפותחים בשבע?\",\n    \"caption\": \"שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.\",\n    \"text_by_channel\": {\n      \"youtube\": \"איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון.\"\n    }\n  },\n  {\n    \"id\": \"bakery-01\",\n    \"video\": \"bakery-reel.mp4\",\n    \"ratio\": \"9:16\",\n    \"approved\": true,\n    \"cover\": \"bakery-cover.jpg\",\n    \"title\": \"מי אמר שפותחים בשבע?\",\n    \"caption\": \"שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.\",\n    \"text_by_channel\": {\n      \"youtube\": \"איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון.\"\n    }\n  }\n].map(json=>({json}));"
+      }
+    },
+    {
+      "id": "497d7ecd-da8f-46c9-a1c3-9eed6986be25",
+      "name": "Check 9:16",
+      "position": [
+        400,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// n8n Code node • Run Once for All Items\nconst results=[];\nfor(const {json:x} of $input.all()){\n const fields=['id','title','video','cover','caption'];\n const reject=why=>results.push({json:{id:x.id||'',ratio:x.ratio||'',platform:'-',decision:why}});\n if(x.ratio!=='9:16'){reject('reexport');continue;}\n if(!fields.every(k=>typeof x[k]==='string' && x[k].trim())){reject('missing_asset');continue;}\n if(x.approved!==true){reject('hold');continue;}\n for(const platform of ['instagram','tiktok','facebook','youtube']){\n  const caption=(x.text_by_channel?.[platform]||x.caption).trim();\n  const next={id:x.id,ratio:x.ratio,platform,decision:'review',video:x.video,cover:x.cover,caption,title:x.title};\n  results.push({json:next});\n }\n}\nreturn results;\n"
+      }
+    },
+    {
+      "id": "bf1918ba-65ff-4f15-8cd6-bf28a8b2ddae",
+      "name": "Queue once",
+      "position": [
+        600,
+        20
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH journal AS (SELECT $1::jsonb AS r),\nadded AS (\n INSERT INTO chazon_lab.reel_queue (clip_id,platform,video,cover,caption,title)\n SELECT r->>'id',r->>'platform',r->>'video',r->>'cover',r->>'caption',r->>'title'\n FROM journal WHERE r->>'decision'='review' AND r->>'ratio'='9:16'\n ON CONFLICT(clip_id,platform) DO NOTHING\n RETURNING clip_id\n)\nSELECT r->>'id' AS clip, r->>'platform' AS platform,\n r->>'video' AS video, r->>'cover' AS cover, r->>'caption' AS caption, r->>'title' AS title,\n CASE WHEN r->>'decision'<>'review' THEN r->>'decision'\n      WHEN EXISTS(SELECT 1 FROM added) THEN 'ready_for_review'\n      ELSE 'duplicate_skipped' END AS result\nFROM journal;\n",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      }
+    },
+    {
+      "id": "e8a87a28-4156-40a8-9784-dc41ff29abf0",
+      "name": "Ready?",
+      "position": [
+        0,
+        382
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6f365c51-896b-4534-9d3a-b28e69ba87a5",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "ready_for_review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "52a8325c-11c2-43fa-82ba-ff388673331d",
+      "name": "Channels",
+      "position": [
+        240,
+        324
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0679fd3e-1072-482b-a9d3-02d35b6cca68",
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "instagram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Instagram"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6f45cc77-3bb1-4428-845a-dc2ed39b468a",
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "tiktok",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "TikTok"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d208b68a-e976-4496-b3c8-7cad216cea87",
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "facebook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ed4a310d-b3ff-490c-9fd2-0efa91c24da7",
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "youtube",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "YouTube"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c6e50289-ab91-4ca7-a592-b8f4a260f614",
+      "name": "Hold or skip",
+      "position": [
+        205,
+        688
+      ],
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "dc811f68-0455-4755-b386-261dc3a8d1ca",
+      "name": "Instagram Reel",
+      "position": [
+        600,
+        205
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:{channel:'instagram',type:'REEL',clip:r.clip,video:r.video,caption:r.caption,cover:r.cover,state:r.result}}));"
+      }
+    },
+    {
+      "id": "89f32f18-9ed7-488b-9c30-3d8d9e319966",
+      "name": "TikTok",
+      "position": [
+        600,
+        371
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:{channel:'tiktok',type:'VIDEO',clip:r.clip,video:r.video,caption:r.caption,cover:r.cover,state:r.result}}));"
+      }
+    },
+    {
+      "id": "91423e8d-b8eb-4609-97b0-b75754a0ecea",
+      "name": "Facebook Reel",
+      "position": [
+        600,
+        537
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:{channel:'facebook',type:'REEL',clip:r.clip,video:r.video,caption:r.caption,cover:r.cover,state:r.result}}));"
+      }
+    },
+    {
+      "id": "99e6023b-fe7b-46f6-b913-93785e2fdb6b",
+      "name": "YouTube Short",
+      "position": [
+        600,
+        703
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:{channel:'youtube',type:'SHORT',clip:r.clip,video:r.video,title:r.title,description:r.caption,thumbnail_source:r.cover,state:r.result}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Reel + cover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel + cover": {
+      "main": [
+        [
+          {
+            "node": "Check 9:16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 9:16": {
+      "main": [
+        [
+          {
+            "node": "Queue once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue once": {
+      "main": [
+        [
+          {
+            "node": "Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready?": {
+      "main": [
+        [
+          {
+            "node": "Channels",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold or skip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Channels": {
+      "main": [
+        [
+          {
+            "node": "Instagram Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Facebook Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "YouTube Short",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

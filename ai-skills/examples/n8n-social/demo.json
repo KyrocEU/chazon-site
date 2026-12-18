@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bakery-01",
+    "video": "square.mp4",
+    "ratio": "1:1",
+    "approved": true,
+    "cover": "bakery-cover.jpg",
+    "title": "מי אמר שפותחים בשבע?",
+    "caption": "שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.",
+    "text_by_channel": {
+      "youtube": "איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון."
+    }
+  },
+  {
+    "id": "bakery-01",
+    "video": "bakery-reel.mp4",
+    "ratio": "9:16",
+    "approved": true,
+    "cover": "bakery-cover.jpg",
+    "title": "מי אמר שפותחים בשבע?",
+    "caption": "שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.",
+    "text_by_channel": {
+      "youtube": "איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון."
+    }
+  },
+  {
+    "id": "bakery-01",
+    "video": "bakery-reel.mp4",
+    "ratio": "9:16",
+    "approved": true,
+    "cover": "bakery-cover.jpg",
+    "title": "מי אמר שפותחים בשבע?",
+    "caption": "שעה אחת, שלוש טיוטות. תגיבו ״טיוטה״ לתבנית.",
+    "text_by_channel": {
+      "youtube": "איך מעדכנים שעת פתיחה בשלוש טיוטות? תגיבו ״טיוטה״ לפרומפט מהסרטון."
+    }
+  }
+]

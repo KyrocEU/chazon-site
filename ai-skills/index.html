@@ -160,6 +160,16 @@
               <div class="prompt-actions"><button type="button" hidden class="button" id="copy-design-prompt">העתקת הבקשה</button><span role="status" id="design-copy-status"></span></div>
             </details>
           </article>
+          <article id="n8n-social">
+            <span class="number"><bdi>3D Lab</bdi> / אוטומציה</span>
+            <h3><bdi>n8n</bdi> · ריל אחד, ארבע טיוטות</h3><p>כך אנחנו מכינים סרטון לאינסטגרם, לטיקטוק, לפייסבוק וליוטיוב. הורידו את התהליך שמחזיר סרטון ריבועי לתיקון ומדלג על כפילויות.</p>
+            <div class="card-links"><a href="examples/n8n-social/">למדריך ולהורדת האוטומציה ←</a><a href="https://github.com/KyrocEU/chazon-site/tree/gh-pages/ai-skills/examples/n8n-social" rel="noopener noreferrer">לקבצים ב־GitHub ↗</a></div>
+          </article>
+          <article id="bakery-drafts">
+            <span class="number">3D Lab / טיוטה</span>
+            <h3>ChatGPT · שלוש טיוטות</h3><p>איך מונעים משעת פתיחה ישנה להשתרבב לפוסט? פרומפט אחד ושלוש טיוטות שונות לאינסטגרם, לפייסבוק ולת׳רדס.</p>
+            <div class="card-links"><a href="examples/bakery-drafts/">להעתקת הפרומפט ולדוגמה ←</a><a href="https://github.com/KyrocEU/chazon-site/tree/gh-pages/ai-skills/examples/bakery-drafts" rel="noopener noreferrer">לקבצים ב־GitHub ↗</a></div>
+          </article>
           <article id="lighthouse-performance">
             <span class="number">בדיקת מהירות</span>
             <h3>Web Quality Skills × Lighthouse</h3>
@@ -313,9 +323,10 @@
     const count = document.getElementById('skill-count');
     const empty = document.getElementById('no-results');
     const commentKeywords = new Map([
+      ['טיוטה', ['bakery-drafts']],
       ['סקיל', ['playwright-mcp', 'browser-use', 'ui-ux-pro-max', 'frontend-design', 'superpowers', 'remotion']],
       ['חקירה', ['rea']], ['מסלול', ['omniroute']], ['מסלןל', ['omniroute']], ['כתוביות', ['faster-whisper']],
-      ['מסמך', ['docling']], ['אוטומציה', ['openreply']], ['גלילה', ['review-animations']], ['שאלות', ['grilling']],
+      ['מסמך', ['docling']], ['אוטומציה', ['n8n-social', 'openreply']], ['גלילה', ['review-animations']], ['שאלות', ['grilling']],
       ['מעניין', ['making-motion']], ['מענין', ['making-motion']],
       ['מהירות', ['lighthouse-performance']],
       ['עיצוב', ['gstack-design-review']], ['מועצה', ['llm-council']], ['חיפוש', ['openhands']],
